@@ -1,3 +1,11 @@
 User-agent: *
 Allow: /
-Sitemap: https://impulsestudiocl.github.io/joyer-a-ramces/sitemap.xml
+Disallow: /administracion.html
+Disallow: /gestion.html
+Disallow: /herramientas/
+Disallow: /diagnostico.html
+Disallow: /pago.html
+Disallow: /pago-resultado.html
+Disallow: /seguimiento.html
+Disallow: /cotizacion-recibida.html
+Sitemap: https://solucarmas.cl/sitemap.xml

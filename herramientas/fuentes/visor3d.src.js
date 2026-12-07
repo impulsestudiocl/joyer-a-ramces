@@ -33,13 +33,13 @@ function tune(root) {
       if (role === 'gem') {
         const g = new MeshPhysicalMaterial({
           color: m.color.clone(), metalness: 0, roughness: Math.min(m.roughness, .06),
-          transmission: .55, thickness: .8, ior: m.userData.ior || 1.9, specularIntensity: 1,
+          transmission: .66, thickness: .65, ior: m.userData.ior || 1.9, specularIntensity: 1,
           clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 2.1, transparent: false
         });
-        if ('dispersion' in g) g.dispersion = .35;
+        if ('dispersion' in g) g.dispersion = .12;
         g.name = m.name; m.dispose(); return g;
       }
-      if (role === 'metal') { m.envMapIntensity = 1.35; if (!m.metalnessMap) m.metalness = Math.max(m.metalness, .96); }
+      if (role === 'metal') { m.envMapIntensity = 1.5; if (!m.metalnessMap) m.metalness = Math.max(m.metalness, .96); }
       return m;
     });
     o.material = Array.isArray(o.material) ? out : out[0];
@@ -63,7 +63,7 @@ const LIGHTS = {
 export async function mountViewer(holder, { src, hdSrc, lite = false, name = 'joya', reduceMotion = false, onProgress, controlled = false, lighting = 'neutra' } = {}) {
   if (!webglAvailable()) throw new Error('WebGL no disponible');
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, lite ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, lite ? 1.5 : 3));
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   const canvas = renderer.domElement;
@@ -74,7 +74,7 @@ export async function mountViewer(holder, { src, hdSrc, lite = false, name = 'jo
   const scene = new Scene();
   const pmrem = new PMREMGenerator(renderer);
   const room = new RoomEnvironment();
-  const env = pmrem.fromScene(room, .035).texture; room.dispose?.();
+  const env = pmrem.fromScene(room, lite ? .035 : .012, .1, 100, { size: lite ? 256 : 512 }).texture; room.dispose?.();
   scene.environment = env;
   // luces de estudio: principal, contraluz y ambiente (los presets solo cambian color e intensidad, nunca la geometría)
   const key = new DirectionalLight(0xffffff, 1.6); key.position.set(2, 3, 2.5); scene.add(key);
@@ -111,7 +111,7 @@ export async function mountViewer(holder, { src, hdSrc, lite = false, name = 'jo
     camera.near = dist / 100; camera.far = dist * 20; camera.updateProjectionMatrix();
     home = new Vector3(dist * .55, dist * .32, dist * .78);
     camera.position.copy(home); controls.target.set(0, 0, 0);
-    controls.minDistance = dist * .35; controls.maxDistance = dist * 2.2; controls.update();
+    controls.minDistance = dist * .20; controls.maxDistance = dist * 2.2; controls.update();
     shadow.position.y = -size.y / 2 - r * .02; shadow.scale.setScalar(Math.max(size.x, size.z) * 1.6 || r);
   }
 
@@ -172,7 +172,7 @@ export async function mountViewer(holder, { src, hdSrc, lite = false, name = 'jo
     async loadHD(cb) {
       if (hd || !hdSrc) return false;
       const o = await load(hdSrc, cb); if (disposed) { disposeTree(o); return false; }
-      const pos = camera.position.clone(); setModel(o); camera.position.copy(pos); controls.update(); hd = true; return true;
+      const pos = camera.position.clone(); setModel(o); camera.position.copy(pos); controls.update(); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 3)); resize(); hd = true; return true;
     },
     dispose() {
       disposed = true; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();

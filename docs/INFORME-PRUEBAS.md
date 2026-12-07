@@ -1,3 +1,11 @@
+# Pruebas V6 + Ultra 3D (7 de diciembre de 2026)
+
+- Los siete GLB nuevos tienen cabecera glTF 2.0 válida y longitud declarada igual al tamaño del archivo.
+- Flujos funcionales: 32/32 correctos, sin errores de consola.
+- Accesibilidad (axe, movimiento reducido): sin infracciones en inicio, catálogo, guías y ficha.
+- Ultra HD (Chrome con renderizado por software): en escritorio el estudio carga `anillo-7.glb` Ultra y cambia a `aros-25.glb` Ultra; en 390 px carga `anillo-7-lite.glb` y el botón «Ultra HD» carga la versión completa; la ficha de escritorio carga el modelo Ultra. Los únicos errores de consola fueron las fotos remotas de joyeriaramces.cl, bloqueadas desde el entorno de pruebas.
+- No medido: tiempo de descarga real de 30 a 50 MB por modelo ni uso de memoria en equipos reales.
+
 # Informe de pruebas · Ramce’s
 
 ## Pruebas de la V6 «Cinematográfica» (7 de diciembre de 2026)

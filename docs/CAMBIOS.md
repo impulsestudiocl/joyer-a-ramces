@@ -1,3 +1,13 @@
+# V6 + Ultra 3D (7 de diciembre de 2026)
+
+Se integró el paquete «Ramces Ultra 3D» entregado por Alonso:
+
+- **Modelos:** los siete GLB de alta definición en `assets/3d/` (anillo-6, anillo-7, anillo-8, anillo-32, anillo-36, aros-25, colgante-63) se reemplazaron por versiones refinadas de 29 a 50 MB cada una (600 mil a 900 mil vértices). Los `-lite.glb` no cambian. Detalle en `docs/informe-geometria-ultra3d.json`.
+- **Cuándo se cargan:** en escritorio el estudio 3D y las fichas abren la versión Ultra HD al activar el 3D. En teléfonos y equipos con poca memoria se abre la versión ligera y el botón «Ultra HD» la carga bajo pedido. La joya protagonista de la portada sigue usando la versión ligera.
+- **Visor:** gemas con más transmisión y menos dispersión, metal con más reflejo, resolución de hasta 3× en pantallas densas, entorno de mayor resolución en escritorio y acercamiento máximo mayor. Los cambios se aplicaron en `assets/js/visor3d.js` y también en su fuente `herramientas/fuentes/visor3d.src.js` para que una recompilación no los pierda.
+- **Interfaz:** botón «Ultra HD» nuevo en el estudio; en la ficha el botón «Alta definición» pasa a llamarse «Ultra HD» y muestra un aviso si la carga falla.
+- Los modelos siguen siendo representaciones digitales aproximadas, no escaneos de las joyas.
+
 # V6 «Cinematográfica» · experiencia inmersiva (7 de diciembre de 2026)
 
 Pedido: transformar la V5 en una experiencia cinematográfica e inmersiva, inspirada en joyerías de lujo y en las presentaciones de producto guiadas por desplazamiento, sin copiar ninguna marca. Debía ser elegante, con secciones que alternan claro y oscuro, luz ambiental detrás de las joyas, 3D bajo demanda y diseño pensado primero para el teléfono.

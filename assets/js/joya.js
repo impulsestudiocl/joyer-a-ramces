@@ -1,4 +1,5 @@
 /* Ficha de producto: galería con zoom, visor 3D bajo demanda, WhatsApp contextual, reserva y relacionados */
+import { toggleFullscreen } from './nucleo.js';
 import { $, $$, catalog, cardHTML, esc, icon, rail, reveal, url, addRecent, recent, isFav, toggleFav, openWa, waProductText, productLine, openDialog, toast, reduceMotion, absUrl, onListChange } from './nucleo.js';
 import { productHTML, galleryItems } from './plantillas.js';
 
@@ -88,8 +89,14 @@ function gallery(p) {
   }
   b3d.addEventListener('click', () => set3d(true));
   bPhoto.addEventListener('click', () => { $('.sprite360', stage)?.remove(); set3d(false); show(idx) });
+  ctr.addEventListener('click', e => {
+    const l = e.target.closest('[data-light]'); if (!l || !viewer) return;
+    viewer.setLighting(l.dataset.light); stage.dataset.light = l.dataset.light;
+    $$('[data-light]', ctr).forEach(x => x.setAttribute('aria-pressed', x === l));
+  });
   ctr.addEventListener('click', async e => {
     const b = e.target.closest('[data-v3]'); if (!b || !viewer) return;
+    if (b.dataset.v3 === 'fs') { toggleFullscreen(stage, b); return }
     const a = b.dataset.v3;
     if (a === 'reset') viewer.reset();
     if (a === 'rotate') { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); viewer.autoRotate(on) }
@@ -172,3 +179,5 @@ function related(p, data) {
   const rb = $('#recent');
   if (rb && rv.length) { rb.hidden = false; rb.querySelector('.rail-track').innerHTML = rv.map((q, i) => cardHTML(q, i, { compare: false })).join(''); rail(rb) }
 }
+
+/* Pantalla completa del escenario (fotos o 3D). Si el navegador no lo permite, no hace nada. */

@@ -27,14 +27,19 @@ export function cardImage(p) {
 }
 export const metalLabel = p => p.material ? p.material.split(' · ')[0] : (p.categoria === 'Relojes' ? (p.marca ? 'Relojería · ' + p.marca : 'Relojería') : 'Material a confirmar');
 
+export const metalKey = p => p.metal === 'oro' ? 'oro' : p.metal === 'plata' ? 'plata' : (p.categoria === 'Relojes' ? 'reloj' : 'otro');
+
 export function cardHTML(p, i = 0, { compare = true, fav = false, cmp = false } = {}) {
   const img = cardImage(p);
   const alt = img.cut ? p._img[0] : p._img[1];
-  const badges = [p.modelo3d?.activo ? `<span class="tag dark">${icon('cube')}3D</span>` : '', p.destacado ? '<span class="tag">Selección</span>' : ''].join('');
-  return `<article class="card" style="--i:${i % 12}" data-id="${esc(p.id)}">
-  <a class="card-media" href="${esc(p._url)}" tabindex="-1" aria-hidden="true"><span class="skeleton"></span>${alt ? `<img class="alt" src="${esc(alt.s)}" alt="" loading="lazy" decoding="async" width="400" height="${Math.round(400 * alt.h / alt.w)}" referrerpolicy="no-referrer">` : ''}<img class="main${img.cut ? ' cut' : ''}" src="${esc(img.src)}" ${img.srcset ? `srcset="${esc(img.srcset)}" sizes="(max-width:640px) 48vw, (max-width:1180px) 32vw, 300px"` : ''} alt="${esc(p.nombre)}" loading="lazy" decoding="async" width="400" height="500" referrerpolicy="no-referrer"></a>
+  const badges = [p.modelo3d?.activo ? `<span class="tag t3d">${icon('cube')}3D</span>` : '', p.destacado ? '<span class="tag">Selección</span>' : ''].join('');
+  return `<article class="card" style="--i:${i % 12}" data-id="${esc(p.id)}" data-metal="${metalKey(p)}">
+  <div class="card-visual">
+  <a class="card-media" href="${esc(p._url)}" tabindex="-1" aria-hidden="true"><span class="skeleton"></span>${alt ? `<img class="alt" src="${esc(alt.s)}" alt="" loading="lazy" decoding="async" width="400" height="${Math.round(400 * alt.h / alt.w)}" referrerpolicy="no-referrer">` : ''}<img class="main${img.cut ? ' cut' : ''}" src="${esc(img.src)}" ${img.srcset ? `srcset="${esc(img.srcset)}" sizes="(max-width:640px) 48vw, (max-width:1180px) 32vw, 340px"` : ''} alt="${esc(p.nombre)}" loading="lazy" decoding="async" width="400" height="500" referrerpolicy="no-referrer"></a>
   <div class="card-badges">${badges}</div>
   <button class="fav-btn" type="button" data-fav="${esc(p.id)}" aria-pressed="${fav}" aria-label="${fav ? 'Quitar de' : 'Guardar en'} mi lista: ${esc(p.nombre)}">${icon('heart')}</button>
+  <div class="card-quick"><button type="button" data-quick="${esc(p.id)}" aria-label="Vista rápida: ${esc(p.nombre)}">${icon('expand')}<span>Vista rápida</span></button><button type="button" class="q-wa" data-wa="${esc(p.id)}" aria-label="Consultar ${esc(p.nombre)} por WhatsApp">${icon('chat')}</button></div>
+  </div>
   <div class="card-body">
     <span class="card-meta">${esc(p.categoria)} · ${esc(metalLabel(p))}</span>
     <h3 class="card-title"><a href="${esc(p._url)}">${esc(p.nombre)}</a></h3>
@@ -71,7 +76,7 @@ export function productHTML(p, { root = '', related = [], fechaTexto = '' } = {}
   const notes = (p.notas || []).map(n => `<li>${esc(n)}</li>`).join('');
   const isRing = p.categoria === 'Anillos';
   return `<nav class="crumbs" aria-label="Ruta de navegación"><ol><li><a href="${root}">Inicio</a></li><li><a href="${root}catalogo/">Catálogo</a></li><li><a href="${root}catalogo/?cat=${encodeURIComponent(p.categoria)}">${esc(p.categoria)}</a></li><li aria-current="page">${esc(p.nombre)}</li></ol></nav>
-<div class="product" data-id="${esc(p.id)}">
+<div class="product" data-id="${esc(p.id)}" data-metal="${metalKey(p)}">
   <div class="gallery">
     <div class="thumbs" aria-label="Imágenes de la joya">${thumbs}</div>
     <div class="stage" id="stage">
@@ -80,7 +85,7 @@ export function productHTML(p, { root = '', related = [], fechaTexto = '' } = {}
       <span class="img-label tag" id="imgLabel">${esc(first.label)}</span>
       <div class="stage-tools"><button type="button" id="expandBtn" aria-label="Ampliar imagen">${icon('expand')}</button></div>
       ${has3d ? `<div class="view-switch" role="group" aria-label="Tipo de vista"><button type="button" id="photoMode" aria-pressed="true">${icon('image')}Fotos</button><button type="button" id="mode3d" aria-pressed="false">${icon('cube')}Ver en 3D</button></div>
-      <div class="controls3d" id="controls3d" hidden><button type="button" data-v3="reset">Reencuadrar</button><button type="button" data-v3="rotate" aria-pressed="true">Giro automático</button><button type="button" data-v3="hd" aria-pressed="false">Alta definición</button></div>
+      <div class="controls3d" id="controls3d" hidden><button type="button" data-v3="reset">Reencuadrar</button><button type="button" data-v3="rotate" aria-pressed="true">Giro automático</button><button type="button" data-v3="hd" aria-pressed="false">Alta definición</button><button type="button" data-v3="fs">Pantalla completa</button><span class="light-switch" role="group" aria-label="Iluminación del estudio"><button type="button" data-light="calida" aria-pressed="false">Cálida</button><button type="button" data-light="neutra" aria-pressed="true">Neutra</button><button type="button" data-light="fria" aria-pressed="false">Fría</button></span></div>
       <div class="loader3d" id="loader3d"><span class="ring"></span><small id="loaderText">Preparando estudio 3D…</small></div>` : ''}
     </div>
   </div>

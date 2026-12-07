@@ -56,7 +56,7 @@ const ICONS = {
 const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${Object.entries(ICONS).map(([k, v]) => `<symbol id="i-${k}" viewBox="0 0 24 24">${v}</symbol>`).join('')}</defs></svg>`;
 
 /* ---------- Imágenes representativas por categoría ---------- */
-const CAT_IMG = { Anillos: 'anillo-38', Aros: 'aros-24', Colgantes: 'colgante-63', Pulseras: 'pulsera-7' };
+const CAT_IMG = { Anillos: 'anillo-38', Aros: 'aros-24', Colgantes: 'colgante-62', Pulseras: 'pulsera-7' };
 function catThumb(cat, root) {
   const slug = CAT_IMG[cat];
   if (slug) return { src: `${root}assets/img/oficial-recortado/${slug}-480.webp`, cut: true };
@@ -83,7 +83,7 @@ ${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n<meta property="
 <meta property="og:locale" content="es_CL">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-${ogImg ? `<meta property="og:image" content="${esc(ogImg)}">\n<meta name="twitter:card" content="summary_large_image">\n` : ''}<meta name="theme-color" content="#fbfaf8">
+${ogImg ? `<meta property="og:image" content="${esc(ogImg)}">\n<meta name="twitter:card" content="summary_large_image">\n` : ''}<meta name="theme-color" content="#120b0f">
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${root}assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -95,7 +95,7 @@ ${extra}${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j
 }
 
 function header(root, current) {
-  const cats = CATS.map(c => { const t = catThumb(c, root); return `<a class="mega-cat" href="${root}catalogo/?cat=${encodeURIComponent(c)}"><span class="thumb"><img src="${esc(t.src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"${t.cut ? '' : ' class="photo"'}></span><span><b>${esc(c)}</b><small><span data-count="${esc(c)}">${count(p => p.categoria === c)}</span> piezas</small></span></a>` }).join('');
+  const cats = CATS.map(c => { const t = catThumb(c, root); return `<a class="mega-cat" href="${root}catalogo/?cat=${encodeURIComponent(c)}" data-preview="${esc(t.src)}" data-cut="${t.cut ? 1 : 0}" data-label="${esc(c)}" data-desc="${esc(CAT_DESC[c] || '')}"><span class="thumb"><img src="${esc(t.src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"${t.cut ? '' : ' class="photo"'}></span><span><b>${esc(c)}</b><small><span data-count="${esc(c)}">${count(p => p.categoria === c)}</span> piezas</small></span></a>` }).join('');
   const f1 = bySlug.get('colgante-63'), f2 = bySlug.get('aros-25');
   const feat = (p, slug, eyebrow) => `<a class="mega-card" href="${root}joyas/${p.id}/"><img src="${root}assets/img/oficial-recortado/${slug}-480.webp" alt="" loading="lazy" decoding="async"><span><small>${eyebrow}</small>${esc(p.nombre)}</span></a>`;
   const nav = (href, label, key) => `<a href="${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`;
@@ -131,7 +131,7 @@ ${sprite}
         <a href="${root}guias/#tallas">Medir talla de anillo</a>
         <button type="button" class="link" data-open-gift style="border:0;padding:8px 0;justify-content:flex-start">Asistente de regalos</button>
       </div></div>
-      <div><h2>Destacados</h2><div class="mega-feature">${f1 ? feat(f1, 'colgante-63', 'Plata 925') : ''}${f2 ? feat(f2, 'aros-25', 'Oro 18k') : ''}</div></div>
+      <div><h2>Vista previa</h2><a class="mega-preview" id="megaPreview" href="${root}catalogo/?cat=Colgantes"><span class="mp-img"><img src="${root}assets/img/oficial-recortado/colgante-62-480.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="mp-txt"><small>Colección</small><b>Colgantes</b><em>${esc(CAT_DESC.Colgantes)}</em></span></a><div class="mega-feature">${f1 ? feat(f1, 'colgante-63', 'Plata 925') : ''}${f2 ? feat(f2, 'aros-25', 'Oro 18k') : ''}</div></div>
     </div>
   </div>
 </header>
@@ -144,6 +144,7 @@ ${sprite}
     <button type="button" data-open-gift>Regalos <small>asistente</small></button>
     <button type="button" data-open-list>Mi lista <small><span data-fav-count hidden>0</span></small></button>
     <a href="${root}#visita">Visítanos <small>Pasaje Matte</small></a>
+    <button type="button" data-open-search>Buscar <small>nombre, piedra o código</small></button>
   </nav>
   <div class="m-cats">${CATS.map(c => { const t = catThumb(c, root); return `<a href="${root}catalogo/?cat=${encodeURIComponent(c)}"><img src="${esc(t.src)}" alt="" loading="lazy" referrerpolicy="no-referrer"${t.cut ? '' : ' class="photo"'}>${esc(c)}</a>` }).join('')}</div>
   <div class="m-foot"><a class="btn wa block" href="${wa('Hola, quisiera hacer una consulta.')}" data-wa-text="Hola, quisiera hacer una consulta." target="_blank" rel="noopener">${icon('chat')} Escribir por WhatsApp</a><small class="muted">${esc(cfg.horario.map(h => `${h.dias} ${h.abre}–${h.cierra}`).join(' · '))}</small></div>
@@ -202,152 +203,223 @@ const storeLD = () => ({
   sameAs: [cfg.instagram, cfg.sitioOficial]
 });
 
-/* ================= PORTADA ================= */
+/* ================= PORTADA (V6 «Cinematográfica») ================= */
+/* Luz ambiental por joya del hero: el color acompaña a cada pieza (no altera la fotografía) */
+const GLOW = { 'aros-24': '#c9a063', 'colgante-63': '#8fa6c9', 'pulsera-7': '#d8b676', 'aros-25': '#c2834a', 'colgante-62': '#a98bc2', 'anillo-38': '#9fb0c8' };
+const cutSrc = (slug, root = '') => ({ src: `${root}assets/img/oficial-recortado/${slug}.webp`, set: `${root}assets/img/oficial-recortado/${slug}-480.webp 480w, ${root}assets/img/oficial-recortado/${slug}.webp 1000w` });
+
 function buildHome() {
   const root = '';
   const L = prep(root);
   const byId = new Map(L.map(p => [p.id, p]));
+  const P = slug => byId.get(bySlug.get(slug)?.id);
+  const total = all.length, n3d = count(p => p.modelo3d?.activo);
   const heroP = cfg.heroRecortes.map(s => bySlug.get(s)).filter(Boolean);
+
+  /* ---- 1. Hero ---- */
   const scenes = heroP.map((p, i) => {
-    const slug = p.fuente.slug;
-    return `<figure class="hero-scene${i === 0 ? ' active' : ''}" aria-hidden="${i !== 0}">
-        <span class="hero-shadow" aria-hidden="true"></span>
-        <img src="assets/img/oficial-recortado/${slug}.webp" srcset="assets/img/oficial-recortado/${slug}-480.webp 480w, assets/img/oficial-recortado/${slug}.webp 1000w" sizes="(max-width:640px) 70vw, (max-width:980px) 50vw, 520px" alt="${esc(p.nombre)}" width="1000" height="1000" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span class="glint"></span>
-        <figcaption class="hero-caption"><small>${esc(metalLabel(p))}</small><a href="joyas/${p.id}/" ${i ? 'tabindex="-1"' : ''}>${esc(p.nombre)}</a></figcaption>
+    const slug = p.fuente.slug, c = cutSrc(slug);
+    return `<figure class="hc-scene${i === 0 ? ' active' : ''}" data-glow="${GLOW[slug] || '#c9a063'}" aria-hidden="${i !== 0}">
+        <div class="hc-jewel"><img src="${c.src}" srcset="${c.set}" sizes="(max-width:640px) 78vw, (max-width:1180px) 52vh, 60vh" alt="${esc(p.nombre)}" width="1000" height="1000" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span class="hc-sheen" aria-hidden="true" style="-webkit-mask-image:url(assets/img/oficial-recortado/${slug}-480.webp);mask-image:url(assets/img/oficial-recortado/${slug}-480.webp)"></span></div>
+        <div class="hc-reflect" aria-hidden="true"><img src="${cutSrc(slug).src.replace('.webp', '-480.webp')}" alt="" loading="lazy" decoding="async"></div>
       </figure>`;
   }).join('');
-  const words = heroP.map((p, i) => `<span class="hero-word${i === 0 ? ' active' : ''}">${esc(p.categoria)}</span>`).join('');
+  const captions = heroP.map((p, i) => `<a class="hc-cap${i === 0 ? ' active' : ''}" href="joyas/${p.id}/" ${i ? 'tabindex="-1" aria-hidden="true"' : ''}><small>${esc(p.categoria)} · ${esc(metalLabel(p))}</small><span>${esc(p.nombre)}</span></a>`).join('');
   const dots = heroP.map((p, i) => `<button class="hero-dot" type="button" aria-label="Escena ${i + 1}: ${esc(p.nombre)}" aria-current="${i === 0}"><i></i></button>`).join('');
-  const total = all.length, n3d = count(p => p.modelo3d?.activo);
+  const mark = [...'RAMCE’S'].map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join('');
+
+  /* ---- 2. Colecciones (mosaico asimétrico) ---- */
+  const TILE = {
+    Colgantes: { a: 'col', tone: 'plum', slug: 'colgante-62' }, Anillos: { a: 'ani', tone: 'champ', slug: 'anillo-38' },
+    Aros: { a: 'aro', tone: 'obs', slug: 'aros-24' }, Pulseras: { a: 'pul', tone: 'ivory', slug: 'pulsera-7' },
+    Relojes: { a: 'rel', tone: 'mist' }, Cadenas: { a: 'cad', tone: 'sand' }, Conjuntos: { a: 'con', tone: 'blush' }, Piochas: { a: 'pio', tone: 'champ2' }
+  };
+  const tiles = CATS.map((c, i) => {
+    const t = TILE[c] || { a: '', tone: 'ivory' }; const n = count(p => p.categoria === c);
+    const img = t.slug ? (() => { const s = cutSrc(t.slug); return `<img class="cut" src="${s.src.replace('.webp', '-480.webp')}" srcset="${s.set}" sizes="(max-width:640px) 60vw, 30vw" alt="" loading="lazy" decoding="async">` })()
+      : (() => { const th = catThumb(c, root); return `<img class="photo" src="${esc(th.src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` })();
+    return `<a class="tile tile-${t.a} tone-${t.tone}" href="catalogo/?cat=${encodeURIComponent(c)}" data-reveal="mask" style="--d:${i % 4}">
+      <span class="tile-media">${img}</span><span class="tile-glow" aria-hidden="true"></span>
+      <span class="tile-txt"><small data-count="${esc(c)}" data-suffix="piezas" data-one="pieza">${n} ${n === 1 ? 'pieza' : 'piezas'}</small><b>${esc(c)}</b><em>${esc(CAT_DESC[c] || '')}</em><span class="tile-cta">Explorar ${icon('arrow-r')}</span></span>
+    </a>`;
+  }).join('');
+
+  /* ---- 3–7. Listas ---- */
   const destacados = L.filter(p => p.destacado);
   const oro = L.filter(p => p.metal === 'oro' && ['Anillos', 'Aros'].includes(p.categoria)).slice(0, 12);
-  const plata = L.filter(p => p.metal === 'plata' && p.categoria === 'Colgantes').slice(0, 12);
-  const tiles = CATS.map((c, i) => { const t = catThumb(c, root); const n = count(p => p.categoria === c); return `<a class="cat-tile reveal" style="--d:${i}" href="catalogo/?cat=${encodeURIComponent(c)}"><span class="cat-orb"><img src="${esc(t.src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"${t.cut ? '' : ' class="photo"'}></span><b>${esc(c)}</b><small data-count="${esc(c)}" data-suffix="piezas" data-one="pieza">${n} ${n === 1 ? 'pieza' : 'piezas'}</small></a>` }).join('');
+  const plata = L.filter(p => p.metal === 'plata' && p.categoria === 'Colgantes').slice(0, 9);
+
+  /* ---- 4. Joya protagonista (anillo-7, con modelo 3D) ---- */
+  const hp = P('anillo-7');
+  const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+  const specs = hp ? [['Material', metalLabel(hp)], ['Piedra central', hp.piedras?.length ? cap(hp.piedras[0]) + ' ovalado' : ''], ['Peso publicado', hp.medidas?.peso], ['Talla publicada', hp.medidas?.talla], ['Código', hp.codigo]].filter(s => s[1]) : [];
+  const protag = hp ? `
+<section class="protag" id="protagonista" data-scrub aria-labelledby="t-prot" data-glb="${esc(hp.modelo3d.glbLigero)}" data-name="${esc(hp.nombre)}">
+  <div class="protag-sticky">
+    <span class="protag-dawn" aria-hidden="true"></span>
+    <span class="protag-light" aria-hidden="true"></span>
+    <div class="protag-stage">
+      <span class="protag-halo" aria-hidden="true"></span>
+      <div class="protag-sprite" role="img" aria-label="${esc(hp.nombre)}: rotación generada desde su modelo 3D aproximado" style="background-image:url(${esc(hp.modelo3d.sprite360)})"></div>
+      <div class="protag-3d" aria-hidden="true"></div>
+      <span class="protag-floor" aria-hidden="true"></span>
+    </div>
+    <header class="protag-head"><p class="eyebrow">La joya protagonista</p><h2 id="t-prot">Solitario con <em>zafiro</em> central</h2><p class="protag-sub">${esc(hp.nombre)}</p></header>
+    <ol class="protag-specs">${specs.map(([k, v], i) => `<li data-at="${(.2 + i * .11).toFixed(2)}"><small>${esc(k)}</small><b>${esc(v)}</b></li>`).join('')}</ol>
+    <div class="protag-cta" data-at=".78"><a class="btn light" href="joyas/${hp.id}/">Ver la ficha</a><a class="btn outline light" href="joyas/${hp.id}/#3d">${icon('cube')} Girarla en 3D</a><p class="protag-note">Rotación generada a partir de una representación 3D aproximada. Datos según la ficha oficial; precio y disponibilidad se consultan con la tienda.</p></div>
+    <div class="protag-progress" aria-hidden="true"><i></i></div>
+  </div>
+</section>` : '';
+
+  /* ---- 6. Estudio Ramce’s ---- */
   const models = L.filter(p => p.modelo3d?.activo);
-  const modelItem = p => { const im = cardImage(p); return `<a class="model-item" href="joyas/${p.id}/#3d"><img src="${esc(im.src)}" alt="" loading="lazy" referrerpolicy="no-referrer"><span><b>${esc(p.nombre)}</b><small>${esc(metalLabel(p))} · modelo aproximado</small></span><span class="arrow">${icon('arrow-r')}</span></a>` };
-  const studioP = byId.get(bySlug.get('anillo-7')?.id);
-  // relato «el oficio»: piezas reales con recorte oficial
-  const storyItems = [
-    { slug: 'aros-25', n: '01', t: 'Oro 18k', d: 'Aleación con 75 % de oro, la ley que indican las piezas de oro del catálogo: anillos, aros, pulseras y piochas para usar todos los días o guardar para siempre.', href: 'catalogo/?metal=Oro', cta: 'Ver joyas de oro' },
-    { slug: 'colgante-63', n: '02', t: 'Plata 925', d: 'Plata de ley con 92,5 % de plata, varias veces descrita en las fichas como plata italiana. Santos, medallas, símbolos y piezas con circones.', href: 'catalogo/?metal=Plata', cta: 'Ver joyas de plata' },
-    { slug: 'pulsera-8', n: '03', t: 'Hechuras especiales', d: 'La tienda se presenta en Instagram con «joyas hechuras especiales». Si buscas algo que no está en el catálogo, cuéntalo por WhatsApp y te dirán qué es posible.', wa: 'Hola, quisiera consultar por una hechura especial.', cta: 'Consultar una hechura' }
-  ].map(s => ({ ...s, p: bySlug.get(s.slug) })).filter(s => s.p);
-  const storyFigs = storyItems.map((s, i) => `<figure class="story-fig${i === 0 ? ' active' : ''}" data-k="${i}"><img src="assets/img/oficial-recortado/${s.slug}.webp" srcset="assets/img/oficial-recortado/${s.slug}-480.webp 480w, assets/img/oficial-recortado/${s.slug}.webp 1000w" sizes="(max-width:980px) 80vw, 40vw" alt="${esc(s.p.nombre)}" loading="lazy" decoding="async"><figcaption><a href="joyas/${s.p.id}/">${esc(s.p.nombre)}</a><small>${esc(metalLabel(s.p))} · fotografía oficial, fondo retirado</small></figcaption></figure>`).join('');
-  const storySteps = storyItems.map((s, i) => `<article class="story-step" data-k="${i}"><figure class="story-fig-m" aria-hidden="true"><img src="assets/img/oficial-recortado/${s.slug}-480.webp" alt="" loading="lazy" decoding="async"></figure><span class="n">${s.n}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>${s.wa ? `<a class="link" href="${wa(s.wa)}" data-wa-text="${esc(s.wa)}" target="_blank" rel="noopener">${esc(s.cta)}</a>` : `<a class="link" href="${s.href}">${esc(s.cta)}</a>`}</article>`).join('');
-  const main = `
-<section class="hero" aria-label="Presentación">
-  <div class="hero-words" aria-hidden="true">${words}</div>
-  <div class="shell hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow reveal">Joyería · Pasaje Matte, Santiago</p>
-      <h1>Oro 18k y plata, <em>para los momentos que se quedan</em></h1>
-      <p class="lead reveal">${esc(cfg.trayectoria)}. Explora las piezas publicadas por la tienda, guarda tus favoritas y consúltalas por WhatsApp.</p>
-      <div class="hero-ctas reveal"><a class="btn" href="catalogo/">Explorar el catálogo</a><button class="btn outline" type="button" data-open-gift>${icon('gift')} Buscar un regalo</button></div>
+  const poster = p => { const l = (p._local || [])[0]; return l ? { src: l.src, kind: l.tipo } : { src: cardImage(p).src, kind: 'oficial' } };
+  const KIND = { recorte: 'Fotografía oficial, fondo retirado', render: 'Render ilustrativo', retoque: 'Imagen retocada, ilustrativa', oficial: 'Fotografía oficial' };
+  const order = ['anillo-7', 'aros-25', 'colgante-63', 'anillo-6', 'anillo-8', 'anillo-32', 'anillo-36'];
+  models.sort((a, b) => order.indexOf(a.fuente.slug) - order.indexOf(b.fuente.slug));
+  const m0 = models[0];
+  const modelBtn = (p, i) => { const po = poster(p); return `<li><button type="button" class="model-pick" data-model="${i}" aria-pressed="${i === 0}" data-glb="${esc(p.modelo3d.glbLigero)}" data-hd="${esc(p.modelo3d.glb)}" data-poster="${esc(po.src)}" data-kind="${esc(KIND[po.kind] || '')}" data-href="joyas/${p.id}/" data-name="${esc(p.nombre)}"><img src="${esc(po.src.replace('.webp', '-480.webp'))}" alt="" loading="lazy" decoding="async"><span><b>${esc(p.nombre)}</b><small>${esc(metalLabel(p))}</small></span></button></li>` };
+  const estudio = m0 ? `
+<section class="estudio" id="estudio" aria-labelledby="t-3d">
+  <div class="shell estudio-grid">
+    <div class="estudio-stage" id="estudioStage" data-light="neutra">
+      <span class="estudio-spot" aria-hidden="true"></span><span class="estudio-floor" aria-hidden="true"></span>
+      <img class="estudio-poster" id="estudioPoster" src="${esc(poster(m0).src)}" alt="${esc(m0.nombre)} (${esc(KIND[poster(m0).kind])})" loading="lazy" decoding="async">
+      <div class="estudio-canvas" id="estudioCanvas"></div>
+      <div class="loader3d" id="estudioLoader"><span class="ring"></span><small>Encendiendo el estudio…</small></div>
+      <button class="btn light estudio-start" type="button" data-estudio-start>${icon('cube')} Encender el estudio 3D</button>
+      <div class="estudio-tools" id="estudioTools" hidden>
+        <div class="seg" role="group" aria-label="Tipo de vista"><button type="button" data-est-view="foto" aria-pressed="false">${icon('image')}<span>Foto</span></button><button type="button" data-est-view="3d" aria-pressed="true">${icon('cube')}<span>3D</span></button></div>
+        <div class="seg" role="group" aria-label="Iluminación del estudio"><button type="button" data-est-light="calida" aria-pressed="false">Cálida</button><button type="button" data-est-light="neutra" aria-pressed="true">Neutra</button><button type="button" data-est-light="fria" aria-pressed="false">Fría</button></div>
+        <div class="seg"><button type="button" data-est-rotate aria-pressed="true" aria-label="Giro automático">${icon('sparkle')}<span>Giro</span></button><button type="button" data-est-fs aria-label="Pantalla completa">${icon('expand')}</button></div>
+      </div>
+      <p class="estudio-label" id="estudioLabel">${esc(KIND[poster(m0).kind])} · el modelo 3D es una representación digital aproximada</p>
     </div>
-    <div class="hero-stage">
-      <span class="hero-ring" aria-hidden="true"></span><span class="hero-ring r2" aria-hidden="true"></span>
-      ${scenes}
-      <span class="hero-photo-note">Fotografías oficiales · fondo retirado digitalmente</span>
-    </div>
-  </div>
-  <div class="hero-bottom">
-    <div class="shell">
-      <div class="hero-facts"><div><b data-count="total">${total}</b><span>joyas publicadas</span></div><div><b>+36</b><span>años en el rubro</span></div><div><b data-count="3d">${n3d}</b><span>con vista 3D</span></div></div>
-      <div class="hero-controls"><span class="hero-count" aria-hidden="true"><b>01</b> / ${String(heroP.length).padStart(2, '0')}</span><div class="hero-dots">${dots}</div><button class="hero-pause" type="button" aria-pressed="false" aria-label="Pausar escenas"></button></div>
-    </div>
-  </div>
-</section>
-
-<section class="values" aria-label="Servicios de la tienda">
-  <div class="shell values-row">
-    <div class="value reveal">${icon('store')}<span><b>Retiro en tienda</b><small>Pasaje Matte, local 344</small></span></div>
-    <div class="value reveal">${icon('truck')}<span><b>Envíos coordinados</b><small>RM y regiones, por WhatsApp</small></span></div>
-    <a class="value reveal" href="guias/#tallas">${icon('ring')}<span><b>Talla de anillo</b><small>Mídela con nuestra guía</small></span></a>
-    <button class="value reveal" type="button" data-open-list>${icon('heart')}<span><b>Lista de interés</b><small>Consulta varias en un mensaje</small></span></button>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="t-cats">
-  <div class="shell">
-    <div class="section-head center reveal"><p class="eyebrow">Colecciones</p><h2 id="t-cats" class="split-title">Encuentra tu pieza</h2><a class="link" href="catalogo/">Ver las ${total} joyas</a></div>
-    <div class="cats">${tiles}</div>
-  </div>
-</section>
-
-<section class="section tight" aria-label="Selección">
-  <div class="shell">${railHTML('', 'Selección <em>Ramce’s</em>', 'Piezas elegidas del catálogo oficial.', destacados.map((p, i) => cardHTML(p, i, { compare: false })).join(''), { fill: 'destacados', link: '<a class="link" href="catalogo/?extra=' + encodeURIComponent('Selección Ramce’s') + '">Ver todas</a>' })}</div>
-</section>
-
-<section class="story" aria-labelledby="t-story">
-  <div class="shell story-grid">
-    <div class="story-visual">${storyFigs}<span class="story-index" aria-hidden="true"><b>01</b><i></i>0${storyItems.length}</span></div>
-    <div class="story-steps">
-      <header class="story-head"><p class="eyebrow">El oficio</p><h2 id="t-story" class="split-title">Materiales nobles, piezas que <em>perduran</em></h2></header>
-      ${storySteps}
-    </div>
-  </div>
-</section>
-
-<section class="section tight" aria-label="Oro 18k">
-  <div class="shell">${railHTML('', 'Anillos y aros en <em>oro 18k</em>', 'Según lo publicado en cada ficha oficial.', oro.map((p, i) => cardHTML(p, i, { compare: false })).join(''), { fill: 'oro', link: '<a class="link" href="catalogo/?metal=Oro">Ver oro</a>' })}</div>
-</section>
-
-<section class="section studio on-dark" aria-labelledby="t-3d">
-  <div class="shell split">
-    <div class="studio-stage reveal"><span class="orbit"></span><span class="orbit o2"></span>${studioP ? `<img src="assets/img/render3d/anillo-7.webp" alt="Render 3D aproximado de ${esc(studioP.nombre)}" loading="lazy" decoding="async">` : ''}<span class="studio-hint" aria-hidden="true">${icon('cube')} 360°</span></div>
-    <div>
-      <p class="eyebrow">Estudio 3D</p>
+    <div class="estudio-copy">
+      <p class="eyebrow">Estudio Ramce’s</p>
       <h2 id="t-3d" class="split-title">Gira la joya antes de <em>visitarnos</em></h2>
-      <p class="lead">${n3d} piezas tienen un modelo 3D que puedes girar y acercar. Son <strong>representaciones aproximadas</strong> hechas a partir de fotografías: la pieza real puede variar en medidas, color y acabado.</p>
-      <div class="model-list">${models.map(modelItem).join('')}</div>
+      <p class="lead"><span data-count="3d">${n3d}</span> piezas tienen un modelo 3D que puedes girar, acercar y ver con luz cálida, neutra o fría. Son <strong>representaciones digitales aproximadas</strong>: la pieza real puede variar en medidas, color y acabado.</p>
+      <ul class="model-picks" aria-label="Elegir joya del estudio">${models.map(modelBtn).join('')}</ul>
+      <a class="link" id="estudioLink" href="joyas/${m0.id}/">Abrir la ficha de esta joya</a>
     </div>
   </div>
-</section>
+</section>` : '';
 
-<section class="section tight" aria-label="Plata">
-  <div class="shell">${railHTML('', 'Colgantes de <em>plata</em>', 'Santos, medallas y símbolos en plata.', plata.map((p, i) => cardHTML(p, i, { compare: false })).join(''), { fill: 'plata', link: '<a class="link" href="catalogo/?cat=Colgantes&amp;metal=Plata">Ver colgantes</a>' })}</div>
-</section>
+  /* ---- 8. Regalos: ocasiones ---- */
+  const OCC = [['cumpleanos', 'Cumpleaños', 'pulsera-7'], ['aniversario', 'Aniversario', 'aros-24'], ['compromiso', 'Compromiso', 'anillo-38'], ['bautizo', 'Bautizo o comunión', 'colgante-67'], ['graduacion', 'Graduación', 'pulsera-8'], ['agradecer', 'Para agradecer', 'colgante-61']];
+  const occ = OCC.map(([k, t, slug], i) => `<button class="occ" type="button" data-open-gift data-gift-ocasion="${k}" data-reveal="up" style="--d:${i}"><span class="occ-img"><img src="assets/img/oficial-recortado/${slug}-480.webp" alt="" loading="lazy" decoding="async"></span><b>${esc(t)}</b><span class="occ-go">${icon('arrow-r')}</span></button>`).join('');
 
-<section class="gift-band" aria-labelledby="t-gift">
-  <div class="shell gift-grid">
-    <div class="gift-copy reveal">
-      <p class="eyebrow">Asistente de regalos</p>
-      <h2 id="t-gift" class="split-title">Un regalo pensado en <em>seis preguntas</em></h2>
-      <p class="lead">Cuéntanos la ocasión, el tipo de joya y el estilo. Te sugerimos piezas reales del catálogo y puedes enviar la selección por WhatsApp para confirmar precio y disponibilidad.</p>
-      <button class="btn" type="button" data-open-gift>${icon('gift')} Empezar</button>
-    </div>
-    <figure class="gift-visual"><img src="assets/img/oficial-recortado/pulsera-7.webp" srcset="assets/img/oficial-recortado/pulsera-7-480.webp 480w, assets/img/oficial-recortado/pulsera-7.webp 1000w" sizes="(max-width:980px) 80vw, 46vw" alt="" loading="lazy" decoding="async"><figcaption>Fotografía oficial · fondo retirado</figcaption></figure>
+  /* ---- 9. Historia: capítulos ---- */
+  const chapters = [
+    { slug: 'aros-25', n: 'I', t: 'Oro 18k', d: 'Aleación con 75 % de oro, la ley que indican las piezas de oro del catálogo: anillos, aros, pulseras y piochas para usar todos los días o guardar para siempre.', href: 'catalogo/?metal=Oro', cta: 'Ver joyas de oro', tone: 'warm' },
+    { slug: 'colgante-63', n: 'II', t: 'Plata 925', d: 'Plata de ley con 92,5 % de plata, varias veces descrita en las fichas como plata italiana. Santos, medallas, símbolos y piezas con circones.', href: 'catalogo/?metal=Plata', cta: 'Ver joyas de plata', tone: 'cool' },
+    { slug: 'pulsera-8', n: 'III', t: 'Hechuras especiales', d: 'En Instagram, la tienda se presenta con hechuras especiales, argollas, letras de oro y piochas. Si buscas algo que no está en el catálogo, cuéntalo por WhatsApp y te dirán qué es posible.', wa: 'Hola, quisiera consultar por una hechura especial.', cta: 'Consultar una hechura', tone: 'wine' }
+  ].map(s => ({ ...s, p: bySlug.get(s.slug) })).filter(s => s.p);
+  const chapterHTML = chapters.map((s, i) => { const c = cutSrc(s.slug); return `<article class="chapter${i % 2 ? ' flip' : ''}">
+      <figure class="chapter-fig tone-${s.tone}" data-reveal="mask"><span class="chapter-n" aria-hidden="true">${s.n}</span><img src="${c.src.replace('.webp', '-480.webp')}" srcset="${c.set}" sizes="(max-width:980px) 80vw, 40vw" alt="${esc(s.p.nombre)}" loading="lazy" decoding="async" data-speed="${i % 2 ? '-.08' : '.1'}"><figcaption>${esc(s.p.nombre)} · fotografía oficial, fondo retirado</figcaption></figure>
+      <div class="chapter-txt" data-reveal="up"><span class="eyebrow">Capítulo ${s.n}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>${s.wa ? `<a class="link" href="${wa(s.wa)}" data-wa-text="${esc(s.wa)}" target="_blank" rel="noopener">${esc(s.cta)}</a>` : `<a class="link" href="${s.href}">${esc(s.cta)}</a>`}</div>
+    </article>` }).join('');
+
+  const main = `
+<section class="hero-c" data-tone="dark" aria-label="Presentación">
+  <div class="hc-ambient" aria-hidden="true"><span class="hc-glow"></span><span class="hc-beam"></span><span class="hc-vignette"></span></div>
+  <p class="hc-mark" aria-hidden="true">${mark}</p>
+  <div class="hc-stage">${scenes}</div>
+  <div class="hc-copy">
+    <p class="eyebrow" data-reveal="up">Joyería · Pasaje Matte, Santiago</p>
+    <h1 class="split-title">Oro 18k y plata, <em>para los momentos que se quedan</em></h1>
+    <div class="hero-ctas" data-reveal="up" style="--d:4"><a class="btn light" href="catalogo/">Explorar el catálogo</a><button class="btn outline light" type="button" data-open-gift>${icon('gift')} Buscar un regalo</button></div>
   </div>
+  <div class="hc-bar">
+    <div class="hc-caps" aria-live="polite">${captions}</div>
+    <a class="hc-scroll" href="#colecciones" aria-label="Bajar a las colecciones"><span>Desliza</span><i aria-hidden="true"></i></a>
+    <div class="hero-controls"><span class="hero-count" aria-hidden="true"><b>01</b> / ${String(heroP.length).padStart(2, '0')}</span><div class="hero-dots">${dots}</div><button class="hero-pause" type="button" aria-pressed="false" aria-label="Pausar escenas"></button></div>
+  </div>
+  <div class="hc-facts"><span><b data-count="total">${total}</b> joyas</span><span><b>+36</b> años en el rubro</span><span><b data-count="3d">${n3d}</b> en 3D</span></div>
+  <p class="hc-note">Fotografías oficiales · fondo retirado digitalmente</p>
 </section>
 
-<section class="section" id="historia" aria-labelledby="t-hist">
+<section class="colecciones" id="colecciones" aria-labelledby="t-cats">
   <div class="shell">
-    <div class="section-head center reveal"><p class="eyebrow">La joyería</p><h2 id="t-hist" class="split-title">Oficio en el centro de <em>Santiago</em></h2><p class="muted">Lo que la tienda publica sobre sí misma, sin agregar datos que no podamos verificar.</p></div>
-    <div class="facts reveal"><div><b data-countup="36" data-prefix="+">+36</b><span>años en el rubro, según el sitio oficial</span></div><div><b>18k</b><span>oro, junto a piezas de plata 925</span></div><div><b data-count="total" data-countup="${total}">${total}</b><span>joyas publicadas en el catálogo</span></div><div><b>344</b><span>local en Pasaje Matte, Ahumada 341</span></div></div>
-    <p class="source-note">Fuentes: <a href="${esc(cfg.sitioOficial)}" target="_blank" rel="noopener">joyeriaramces.cl</a> y la biografía pública de <a href="${esc(cfg.instagram)}" target="_blank" rel="noopener">@joyeriaramces</a>, revisadas el ${esc(fechaTexto)}. La tienda no publica un año de fundación, por eso no lo indicamos.</p>
+    <header class="sec-head"><div><p class="eyebrow" data-reveal="up">Colecciones</p><h2 id="t-cats" class="split-title">Encuentra tu <em>pieza</em></h2></div><p class="muted" data-reveal="up">Ocho colecciones publicadas por la tienda, de los santos en plata a los relojes. <a class="link" href="catalogo/">Ver las <span data-count="total">${total}</span> joyas</a></p></header>
+    <div class="mosaic">${tiles}</div>
   </div>
 </section>
 
-<section class="section visit-section" id="visita" aria-labelledby="t-visit">
-  <div class="shell visit">
-    <div class="visit-card reveal">
-      <p class="eyebrow">Visítanos</p>
-      <h2 id="t-visit">Pasaje Matte, <em>Santiago centro</em></h2>
-      <dl>
-        <dt>Dirección</dt><dd>${esc(cfg.direccion.calle)}, ${esc(cfg.direccion.comuna)}</dd>
-        ${cfg.horario.map(h => `<dt>${esc(h.dias)}</dt><dd>${h.abre} a ${h.cierra}</dd>`).join('')}
-        <dt>WhatsApp</dt><dd>${esc(cfg.telefonoTexto)}</dd>
-        <dt>Correo</dt><dd><a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a></dd>
-      </dl>
-      <div class="btns"><a class="btn light" href="${esc(cfg.mapaEnlace)}" target="_blank" rel="noopener">${icon('pin')} Cómo llegar</a><a class="btn outline light" href="${wa('Hola, quisiera coordinar una visita a la tienda.')}" data-wa-text="Hola, quisiera coordinar una visita a la tienda." target="_blank" rel="noopener">${icon('chat')} Coordinar visita</a></div>
+<section class="seleccion" aria-label="Selección">
+  <div class="shell">${railHTML('', 'Selección <em>Ramce’s</em>', 'Piezas elegidas del catálogo oficial. Toca «Vista rápida» para verlas sin salir de aquí.', destacados.map((p, i) => cardHTML(p, i, { compare: false })).join(''), { fill: 'destacados', link: '<a class="link" href="catalogo/?extra=' + encodeURIComponent('Selección Ramce’s') + '">Ver todas</a>' })}</div>
+</section>
+${protag}
+<section class="metal-sec oro" aria-labelledby="t-oro">
+  <div class="shell">
+    <div class="metal-intro">
+      <span class="metal-word" aria-hidden="true" data-speed="-.12">18k</span>
+      <figure class="metal-fig" data-reveal="zoom"><img src="assets/img/oficial-recortado/aros-25.webp" srcset="${cutSrc('aros-25').set}" sizes="(max-width:980px) 70vw, 34vw" alt="Aros Mapuche en oro 18k" loading="lazy" decoding="async" data-speed=".08"><figcaption>Aros Mapuche · fotografía oficial, fondo retirado</figcaption></figure>
+      <div class="metal-copy"><p class="eyebrow" data-reveal="up">Oro 18k</p><h2 id="t-oro" class="split-title">La calidez del <em>oro</em></h2><p class="lead" data-reveal="up">Anillos y aros en oro 18k, según lo publicado en cada ficha oficial. <span data-count="metal:oro">${count(p => p.metal === 'oro')}</span> piezas de oro en el catálogo.</p><a class="btn" href="catalogo/?metal=Oro" data-reveal="up">Ver joyas de oro</a></div>
     </div>
-    <div class="map-facade reveal" id="mapFacade" data-src="${esc(cfg.mapaEmbed)}">
-      <div><span class="pin" aria-hidden="true"></span><p><b>${esc(cfg.direccion.calle)}</b></p><button class="btn sm" type="button" data-load-map>Cargar mapa interactivo</button><p class="small muted" style="margin-top:10px">El mapa se carga desde Google Maps solo si lo pides.</p></div>
+    ${railHTML('', 'Anillos y aros en <em>oro</em>', '', oro.map((p, i) => cardHTML(p, i, { compare: false })).join(''), { fill: 'oro', link: '<a class="link" href="catalogo/?metal=Oro">Ver oro</a>' })}
+  </div>
+</section>
+${estudio}
+<section class="metal-sec plata" aria-labelledby="t-plata">
+  <div class="shell">
+    <div class="metal-intro flip">
+      <span class="metal-word" aria-hidden="true" data-speed="-.12">925</span>
+      <figure class="metal-fig" data-reveal="zoom"><img src="assets/img/oficial-recortado/colgante-63.webp" srcset="${cutSrc('colgante-63').set}" sizes="(max-width:980px) 70vw, 34vw" alt="Colgante Árbol de la Vida en plata 925" loading="lazy" decoding="async" data-speed=".08"><figcaption>Colgante Árbol de la Vida · fotografía oficial, fondo retirado</figcaption></figure>
+      <div class="metal-copy"><p class="eyebrow" data-reveal="up">Plata 925</p><h2 id="t-plata" class="split-title">El brillo frío de la <em>plata</em></h2><p class="lead" data-reveal="up">Santos, medallas y símbolos en plata de ley. <span data-count="metal:plata">${count(p => p.metal === 'plata')}</span> piezas de plata en el catálogo.</p><a class="btn" href="catalogo/?cat=Colgantes&amp;metal=Plata" data-reveal="up">Ver colgantes de plata</a></div>
+    </div>
+    <div class="plata-grid" data-grid-fill="plata">${plata.map((p, i) => cardHTML(p, i, { compare: false })).join('')}</div>
+  </div>
+</section>
+
+<section class="regalos" aria-labelledby="t-gift">
+  <div class="shell">
+    <header class="sec-head light"><div><p class="eyebrow" data-reveal="up">Asistente de regalos</p><h2 id="t-gift" class="split-title">Un regalo que <em>se recuerda</em></h2></div><div><p data-reveal="up">Elige la ocasión y responde unas preguntas con imágenes. Te sugerimos piezas reales del catálogo y puedes enviarlas por WhatsApp para confirmar precio y disponibilidad.</p><button class="btn light" type="button" data-open-gift data-reveal="up">${icon('gift')} Empezar el asistente</button></div></header>
+    <div class="occs">${occ}</div>
+    <p class="regalos-note">Imágenes: fotografías oficiales con fondo retirado. Son referencias visuales, no recomendaciones cerradas.</p>
+  </div>
+</section>
+
+<section class="historia" id="historia" aria-labelledby="t-hist">
+  <div class="shell">
+    <p class="eyebrow" data-reveal="up">La joyería</p>
+    <h2 id="t-hist" class="visually-hidden">Oficio en el centro de Santiago</h2>
+    <p class="hist-lead" data-scrub-words>Desde el Pasaje Matte, en pleno centro de Santiago, Ramce’s acompaña regalos, compromisos y recuerdos. Más de 36 años en el rubro, entre oro 18k, plata y hechuras especiales.</p>
+    <div class="chapters">${chapterHTML}</div>
+    <div class="facts" data-reveal="up"><div><b data-countup="36" data-prefix="+">+36</b><span>años en el rubro, según el sitio oficial</span></div><div><b>18k</b><span>oro, junto a piezas de plata 925</span></div><div><b data-count="total" data-countup="${total}">${total}</b><span>joyas publicadas en el catálogo</span></div><div><b>344</b><span>local en Pasaje Matte, Ahumada 341</span></div></div>
+    <p class="source-note">Fuentes: <a href="${esc(cfg.sitioOficial)}" target="_blank" rel="noopener">joyeriaramces.cl</a> y la biografía pública de <a href="${esc(cfg.instagram)}" target="_blank" rel="noopener">@joyeriaramces</a>, revisadas el ${esc(fechaTexto)}. La tienda no publica un año de fundación, por eso no lo indicamos. Las imágenes son fotografías de productos; no usamos fotos del local porque no tenemos fotografías auténticas publicadas.</p>
+  </div>
+</section>
+
+<section class="visita" id="visita" aria-labelledby="t-visit">
+  <div class="shell">
+    <div class="visit">
+      <div class="visit-card" data-reveal="up">
+        <p class="eyebrow">Visítanos</p>
+        <h2 id="t-visit">Pasaje Matte, <em>Santiago centro</em></h2>
+        <dl>
+          <dt>Dirección</dt><dd>${esc(cfg.direccion.calle)}, ${esc(cfg.direccion.comuna)}</dd>
+          ${cfg.horario.map(h => `<dt>${esc(h.dias)}</dt><dd>${h.abre} a ${h.cierra}</dd>`).join('')}
+          <dt>WhatsApp</dt><dd>${esc(cfg.telefonoTexto)}</dd>
+          <dt>Correo</dt><dd><a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a></dd>
+        </dl>
+        <div class="btns"><a class="btn light" href="${esc(cfg.mapaEnlace)}" target="_blank" rel="noopener">${icon('pin')} Cómo llegar</a><a class="btn outline light" href="${wa('Hola, quisiera coordinar una visita a la tienda.')}" data-wa-text="Hola, quisiera coordinar una visita a la tienda." target="_blank" rel="noopener">${icon('chat')} Coordinar visita</a></div>
+      </div>
+      <div class="map-facade" id="mapFacade" data-src="${esc(cfg.mapaEmbed)}" data-reveal="up">
+        <div><span class="pin" aria-hidden="true"></span><p><b>${esc(cfg.direccion.calle)}</b></p><button class="btn sm" type="button" data-load-map>Cargar mapa interactivo</button><p class="small muted" style="margin-top:10px">El mapa se carga desde Google Maps solo si lo pides.</p></div>
+      </div>
+    </div>
+    <div class="values-row">
+      <div class="value">${icon('store')}<span><b>Retiro en tienda</b><small>Pasaje Matte, local 344</small></span></div>
+      <div class="value">${icon('truck')}<span><b>Envíos coordinados</b><small>RM y regiones, por WhatsApp</small></span></div>
+      <a class="value" href="guias/#tallas">${icon('ring')}<span><b>Talla de anillo</b><small>Mídela con nuestra guía</small></span></a>
+      <button class="value" type="button" data-open-list>${icon('heart')}<span><b>Lista de interés</b><small>Consulta varias en un mensaje</small></span></button>
     </div>
   </div>
 </section>`;
+  const h0 = cfg.heroRecortes[0];
   write('index.html', page({
-    root, path: '', current: 'inicio', bodyAttrs: 'class="has-hero" data-page="inicio"', extra: `<link rel="preload" as="image" href="assets/img/oficial-recortado/${cfg.heroRecortes[0]}.webp" imagesrcset="assets/img/oficial-recortado/${cfg.heroRecortes[0]}-480.webp 480w, assets/img/oficial-recortado/${cfg.heroRecortes[0]}.webp 1000w" imagesizes="(max-width:640px) 70vw, (max-width:980px) 50vw, 520px" fetchpriority="high">\n`,
+    root, path: '', current: 'inicio', bodyAttrs: 'class="has-hero" data-page="inicio"', extra: `<link rel="preload" as="image" href="assets/img/oficial-recortado/${h0}.webp" imagesrcset="${cutSrc(h0).set}" imagesizes="(max-width:640px) 78vw, (max-width:1180px) 52vh, 60vh" fetchpriority="high">\n`,
     title: `${cfg.nombre} · Joyas de oro 18k y plata en Santiago centro`,
     desc: `Catálogo de ${total} joyas de oro 18k y plata de Ramce’s Joyería, Pasaje Matte (Ahumada 341, Santiago). Consulta precio y disponibilidad por WhatsApp.`,
     image: 'assets/img/oficial-recortado/aros-24.webp',
@@ -362,7 +434,7 @@ function buildCatalog() {
   const L = prep(root);
   const first = L.filter(p => p.destacado).concat(L.filter(p => !p.destacado)).slice(0, 12);
   const main = `
-<section class="page-hero">
+<section class="page-hero dark" data-tone="dark">
   <div class="shell">
     <nav class="crumbs" aria-label="Ruta de navegación"><ol><li><a href="../">Inicio</a></li><li aria-current="page">Catálogo</li></ol></nav>
     <h1 id="pageTitle">Todas las joyas</h1>

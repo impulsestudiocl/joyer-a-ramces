@@ -1,3 +1,65 @@
+# V6 «Cinematográfica» · experiencia inmersiva (7 de diciembre de 2026)
+
+Pedido: transformar la V5 en una experiencia cinematográfica e inmersiva, inspirada en joyerías de lujo y en las presentaciones de producto guiadas por desplazamiento, sin copiar ninguna marca. Debía ser elegante, con secciones que alternan claro y oscuro, luz ambiental detrás de las joyas, 3D bajo demanda y diseño pensado primero para el teléfono.
+
+**Qué se conservó:** las 257 joyas y sus fichas generadas, las rutas y el SEO, las fotos oficiales, la búsqueda, los filtros, los favoritos, el comparador, la solicitud de reserva por WhatsApp (nunca reserva confirmada), la guía de tallas, los 7 modelos 3D, los datos de contacto, el logotipo y la compatibilidad con GitHub Pages. No se agregaron dependencias: todo es HTML, CSS y JavaScript propios, más three.js ya incluido en el visor.
+
+## Identidad visual
+
+- Paleta: obsidiana (#0e0a0c), ciruela profunda (#3b1d2c, #1c0f16), burdeos (#5a1a2b), champán (#d9c29a), oro (#b8955f), marfil cálido (#f6f0e7) y un gris plata frío para la sección de plata.
+- Las secciones alternan tonos al bajar: portada oscura, colecciones en marfil, joya protagonista en obsidiana (con una transición de claro a oscuro ligada al desplazamiento), oro en champán, estudio 3D en ciruela, plata en gris frío, regalos en burdeos, historia en marfil y pie premium oscuro.
+- El encabezado detecta el tono de la sección que tiene debajo y cambia entre vidrio claro y vidrio oscuro.
+
+## Portada
+
+1. **Hero cinematográfico** a pantalla completa: joya protagonista grande y centrada, reflejo espejado, destello de luz recortado a la silueta de la joya, haz y halo de luz del color de cada pieza (dorado, plata fría, lila…), logotipo RAMCE’S gigante que entra letra por letra, profundidad con el cursor, salida con acercamiento al bajar, indicador de desplazamiento, cifras, controles y pausa. En el teléfono se puede deslizar entre joyas.
+2. **Colecciones en mosaico asimétrico**: las 8 categorías con fondo, composición y ubicación de texto propias. Al pasar el cursor: acercamiento, cambio de luz, el nombre gana protagonismo y aparece «Explorar». Las fotos reales se presentan enmarcadas, sin mezclar su fondo.
+3. **Selección Ramce’s**: carrusel con tarjetas nuevas.
+4. **La joya protagonista** (nuevo): sección fija de 3,8 pantallas con el anillo solitario con zafiro. La joya aparece, gira, se acerca, la luz pasa de dorada a azul zafiro, aparecen sus datos verificados (oro 18k, zafiro ovalado, 4,5 g, N° 15, RC-2832) y al final se desplaza a la izquierda con los accesos a la ficha y al 3D. En escritorio usa la geometría real del modelo 3D (carga diferida); en el teléfono, una secuencia de 16 imágenes generadas desde el mismo modelo. Con «reducir movimiento» se muestra estática.
+5. **Oro 18k**: sección champán con «18k» gigante en parallax, los aros Mapuche y el carrusel de oro.
+6. **Estudio Ramce’s** (nuevo): espacio oscuro con foco y piso de luz. Selector de las 7 joyas con 3D, iluminación cálida, neutra o fría, giro automático, pantalla completa y cambio foto ↔ 3D con transición. El 3D se carga solo al pulsar «Encender el estudio 3D». Siempre se indica que es una representación digital aproximada.
+7. **Plata 925**: sección gris frío con «925» gigante y una rejilla asimétrica (pieza destacada grande).
+8. **Regalos**: banda burdeos con seis ocasiones ilustradas que abren el asistente con la ocasión ya elegida.
+9. **Historia**: un párrafo que se ilumina palabra por palabra al leerlo, tres capítulos editoriales (oro 18k, plata 925, hechuras especiales) con imágenes a distinta velocidad, y las cifras animadas. Solo usa fotos de productos: no hay fotos auténticas del local publicadas.
+10. **Visítanos** con los servicios (retiro, envíos, talla, lista) y el pie premium.
+
+## Navegación y experiencia
+
+- **Encabezado progresivo**: transparente sobre la portada, se vuelve vidrio de forma gradual en los primeros 240 px y adopta el tono de cada sección.
+- **Mega menú con vista previa**: al pasar por una categoría, la imagen grande y la descripción cambian con una transición.
+- **Menú móvil a pantalla completa**, oscuro, con revelado circular, enlaces grandes, acceso a búsqueda y categorías con imagen.
+- **Vista rápida** (nuevo) en todas las tarjetas: galería con miniaturas, flechas, deslizar, pantalla completa, datos publicados, WhatsApp, favoritos y enlace a la ficha o al 3D, sin salir de la página.
+- **Tarjetas**: fondo según el metal (champán para oro, gris frío para plata), destello de luz al pasar el cursor, accesos rápidos flotantes y animación de anillo al guardar en favoritos.
+- **Asistente de regalos visual**: 7 pasos con imágenes (ocasión, **destinatario** nuevo, tipo con fotos reales de cada categoría, metal con muestras de color, estilo, piedras y presupuesto), barra de progreso, resumen de respuestas y transiciones hacia adelante y atrás. El presupuesto sigue sin filtrar: solo va en el mensaje de WhatsApp.
+- **Catálogo**: franja oscura cinematográfica con el logotipo de fondo y categorías en píldoras; buscador y orden redondeados.
+- **Ficha**: escenario teñido según el metal; en 3D, fondo de estudio que cambia con la luz cálida, neutra o fría, y botón de pantalla completa (con alternativa para iPhone, que no permite pantalla completa nativa).
+
+## Motor de animación
+
+- Nuevo módulo `assets/js/escena.js`, sin dependencias: apariciones (`data-reveal`: subir, cortina, acercar, desenfoque), parallax (`data-speed`), secciones fijas con avance de 0 a 1 (`data-scrub`) y texto que se ilumina (`data-scrub-words`).
+- Todo usa `transform` y `opacity`, se calcula en un solo `requestAnimationFrame` y solo para lo visible. Nunca se bloquea ni se secuestra el desplazamiento nativo.
+- No se usó GSAP: el motor propio cubre lo necesario y evita una dependencia externa.
+- Con «reducir movimiento», no hay parallax ni escenas automáticas, y las secciones fijas muestran su estado final.
+
+## Archivos modificados
+
+| Archivo | Cambio |
+|---|---|
+| `herramientas/generar-sitio.mjs` | Nueva portada, mega menú con vista previa, menú móvil con búsqueda, franja oscura del catálogo |
+| `herramientas/sitio.config.json` | El quinto recorte del hero pasa a ser el colgante mariposa (el anillo en estuche no lucía en fondo oscuro) |
+| `assets/css/ramces.css` | Nueva identidad, secciones de la portada y capa V6 (encabezado por tonos, menús, tarjetas, vista rápida, asistente, catálogo, ficha) |
+| `assets/js/escena.js` | **Nuevo**: motor de escenas por desplazamiento |
+| `assets/js/inicio.js` | Hero, joya protagonista, estudio 3D, carruseles y rejilla |
+| `assets/js/nucleo.js` | Vista rápida, pantalla completa, encabezado por tonos, vista previa del mega menú, apariciones `data-reveal` |
+| `assets/js/regalos.js` | Asistente visual de 7 pasos |
+| `assets/js/plantillas.js` | Tarjeta con accesos rápidos y metal; controles de luz y pantalla completa en la ficha |
+| `assets/js/joya.js` | Iluminación y pantalla completa del visor de la ficha |
+| `herramientas/fuentes/visor3d.src.js` y `assets/js/visor3d.js` | Iluminación de estudio, cambio de modelo sin recargar y modo guiado por desplazamiento |
+| `index.html`, `catalogo/`, `guias/`, `joyas/*`, `404.html` | Regenerados con el generador |
+| `docs/capturas/*.webp`, `docs/pruebas/*.mjs` | Capturas y pruebas de la V6 |
+
+---
+
 # V5 «Galería» · rediseño visual (7 de diciembre de 2026)
 
 Pedido: cambiar la página de forma radical, con animaciones y transiciones cuidadas, imágenes de calidad y un resultado limpio, sin saturación. Referencias estéticas: Pandora y Swarovski.

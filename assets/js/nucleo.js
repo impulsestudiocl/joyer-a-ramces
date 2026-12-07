@@ -137,6 +137,8 @@ export function bindCardActions(root = document) {
       if (p) openWa(waProductText(p));
       return;
     }
+    const q = e.target.closest('[data-quick]');
+    if (q) { e.preventDefault(); openQuick(q.dataset.quick); return }
     const cmp = e.target.closest('[data-compare]');
     if (cmp) {
       e.preventDefault();
@@ -148,7 +150,7 @@ export function bindCardActions(root = document) {
 /* ---------- Aparición progresiva ---------- */
 let io;
 export function reveal(root = document) {
-  const els = $$('.reveal:not(.in), .words:not(.in)', root);
+  const els = $$('.reveal:not(.in), .words:not(.in), [data-reveal]:not(.in)', root);
   if (!('IntersectionObserver' in window) || reduceMotion.matches) { els.forEach(e => e.classList.add('in')); return }
   io ||= new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target) } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
   els.forEach(e => io.observe(e));
@@ -204,12 +206,25 @@ function header() {
     ticking = false;
     const y = scrollY;
     body.classList.toggle('scrolled', y > 40);
+    // transformación progresiva sobre la portada (0 → 1 en los primeros 240 px) y tono de la sección bajo el encabezado
+    document.documentElement.style.setProperty('--hdr', Math.min(1, y / 240).toFixed(3));
+    toneUnderHeader();
     if (y < 260 || y < lastY - 6 || body.classList.contains('menu-open') || $('.header')?.contains(document.activeElement)) body.classList.remove('header-hidden');
     else if (y > lastY + 6) body.classList.add('header-hidden');
     if (Math.abs(y - lastY) > 6) lastY = y;
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll) } }, { passive: true }); onScroll();
   $('.header')?.addEventListener('focusin', () => body.classList.remove('header-hidden'));
+  // vista previa del mega menú: al pasar por una categoría cambia la imagen grande
+  const prev = $('#megaPreview');
+  if (prev) $$('.mega-cat').forEach(a => {
+    const set = () => {
+      if (prev.dataset.cur === a.dataset.label) return; prev.dataset.cur = a.dataset.label;
+      prev.classList.add('swap'); prev.href = a.href;
+      setTimeout(() => { const im = $('img', prev); im.src = a.dataset.preview; im.classList.toggle('photo', a.dataset.cut !== '1'); $('b', prev).textContent = a.dataset.label; $('em', prev).textContent = a.dataset.desc; prev.classList.remove('swap') }, 160);
+    };
+    a.addEventListener('pointerenter', set); a.addEventListener('focus', set);
+  });
 
   const mega = $('#mega'), toggle = $('#megaToggle');
   if (mega && toggle) {
@@ -232,12 +247,21 @@ function header() {
     panel.inert = true;
     mb.addEventListener('click', openM); scrim.addEventListener('click', closeM);
     $$('[data-close-menu]', panel).forEach(b => b.addEventListener('click', closeM));
-    panel.addEventListener('click', e => { if (e.target.closest('a')) closeM() });
+    panel.addEventListener('click', e => { if (e.target.closest('a,[data-open-search],[data-open-gift],[data-open-list]')) closeM() });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('open')) { closeM(); mb.focus() } });
   }
   // ocultar botón flotante cuando el pie de página está visible
   const foot = $('.footer');
   if (foot && 'IntersectionObserver' in window) new IntersectionObserver(([e]) => body.classList.toggle('hide-float', e.isIntersecting)).observe(foot);
+}
+
+/* El encabezado adopta el tono de la sección que tiene debajo (oscuro sobre secciones oscuras) */
+let toneEls;
+function toneUnderHeader() {
+  toneEls ||= $$('[data-tone=dark], .protag, .estudio, .regalos, .footer');
+  const y = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 70) / 2;
+  const dark = toneEls.some(el => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom > y });
+  document.body.classList.toggle('hdr-dark', dark);
 }
 
 /* ---------- Búsqueda instantánea con autocompletado ---------- */
@@ -392,6 +416,70 @@ async function compareTray() {
   onListChange(render); render();
 }
 
+/* ---------- Pantalla completa (con alternativa CSS donde el navegador no la permite, p. ej. iPhone) ---------- */
+export function toggleFullscreen(el, btn) {
+  const native = !!el.requestFullscreen;
+  const on = native ? (document.fullscreenElement === el || el.classList.contains('pseudo-fs')) : el.classList.contains('pseudo-fs');
+  const pseudo = v => { el.classList.toggle('pseudo-fs', v); document.documentElement.style.overflow = v ? 'hidden' : '' };
+  if (on) { if (document.fullscreenElement === el) document.exitFullscreen?.(); pseudo(false) }
+  else if (native) el.requestFullscreen().catch(() => pseudo(true));
+  else pseudo(true);
+  if (btn) { btn.setAttribute('aria-pressed', !on); if (!btn.querySelector('svg')) btn.textContent = on ? 'Pantalla completa' : 'Salir de pantalla completa' }
+  if (!el._fsBound) {
+    el._fsBound = true;
+    document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement !== el && !el.classList.contains('pseudo-fs') && btn) { btn.setAttribute('aria-pressed', 'false'); if (!btn.querySelector('svg')) btn.textContent = 'Pantalla completa' } });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && el.classList.contains('pseudo-fs')) { pseudo(false); btn?.setAttribute('aria-pressed', 'false') } });
+  }
+}
+
+/* ---------- Vista rápida: galería, datos publicados y WhatsApp sin salir de la página ---------- */
+export async function openQuick(id) {
+  const data = await catalog(); const p = data.byId.get(id); if (!p) return;
+  const { galleryItems, specsRows } = await import('./plantillas.js');
+  const items = galleryItems(p); let i = 0;
+  const thumbs = items.map((it, k) => `<button type="button" data-qg="${k}" aria-current="${k === 0}" aria-label="Imagen ${k + 1}: ${esc(it.label)}"><img src="${esc(it.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer"${it.cut ? ' class="cut"' : ''}></button>`).join('');
+  const has3d = p.modelo3d?.activo;
+  const html = `<div class="quick" data-metal="${esc(p.metal || 'otro')}">
+    <div class="quick-gallery">
+      <figure class="quick-stage" id="qStage"><img id="qImg" src="${esc(items[0]?.src || '')}" alt="${esc(p.nombre)}" referrerpolicy="no-referrer"${items[0]?.cut ? ' class="cut"' : ''}><figcaption class="tag" id="qLabel">${esc(items[0]?.label || '')}</figcaption>
+        ${items.length > 1 ? `<button class="q-nav prev" type="button" data-qstep="-1" aria-label="Imagen anterior">${icon('arrow-l')}</button><button class="q-nav next" type="button" data-qstep="1" aria-label="Imagen siguiente">${icon('arrow-r')}</button>` : ''}
+        <button class="q-fs" type="button" data-qfs aria-label="Ver en pantalla completa" aria-pressed="false">${icon('expand')}</button></figure>
+      ${items.length > 1 ? `<div class="quick-thumbs">${thumbs}</div>` : ''}
+    </div>
+    <div class="quick-info">
+      <span class="card-meta">${esc(p.categoria)} · ${esc(metalLabel(p))}</span>
+      <h3 class="quick-title">${esc(p.nombre)}</h3>
+      <p class="quick-price"><b>${esc(p.precioTexto || 'Consultar precio')}</b><small>Precio y disponibilidad se confirman por WhatsApp.</small></p>
+      <table class="specs"><caption class="visually-hidden">Características publicadas</caption><tbody>${specsRows(p)}</tbody></table>
+      <div class="quick-cta">
+        <button class="btn wa block" type="button" data-wa="${esc(p.id)}">${icon('chat')} Consultar por WhatsApp</button>
+        <div class="cta-row"><button class="btn outline sm" type="button" data-fav="${esc(p.id)}" aria-pressed="${isFav(p.id)}">${icon('heart')} Mi lista</button><a class="btn outline sm" href="${esc(p._url)}${has3d ? '#3d' : ''}">${has3d ? icon('cube') + ' Ver en 3D' : 'Ficha completa'}</a></div>
+        ${has3d ? `<a class="link" href="${esc(p._url)}">Ver ficha completa</a>` : ''}
+      </div>
+    </div>
+  </div>`;
+  const d = openDialog({ title: 'Vista rápida', html, wide: true, label: `Vista rápida: ${p.nombre}` });
+  d.classList.add('quick-modal');
+  const img = $('#qImg', d), lab = $('#qLabel', d);
+  const show = k => {
+    i = (k + items.length) % items.length; const it = items[i];
+    img.classList.add('swap');
+    const n = new Image(); n.referrerPolicy = 'no-referrer'; n.src = it.src;
+    const done = () => { img.src = it.src; img.classList.toggle('cut', !!it.cut); lab.textContent = it.label; requestAnimationFrame(() => img.classList.remove('swap')) };
+    n.decode ? n.decode().then(done, done) : (n.onload = done);
+    $$('[data-qg]', d).forEach((b, j) => b.setAttribute('aria-current', j === i));
+  };
+  d.addEventListener('click', e => {
+    const g = e.target.closest('[data-qg]'); if (g) show(+g.dataset.qg);
+    const st = e.target.closest('[data-qstep]'); if (st) show(i + +st.dataset.qstep);
+    const fs = e.target.closest('[data-qfs]'); if (fs) toggleFullscreen($('#qStage', d), fs);
+  });
+  d.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1) });
+  let x0 = null; const stg = $('#qStage', d);
+  stg.addEventListener('touchstart', e => { x0 = e.touches[0].clientX }, { passive: true });
+  stg.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)) });
+}
+
 /* ---------- Inicialización común ---------- */
 /* ---------- Imágenes: aparecen con suavidad al terminar de cargar ---------- */
 function imageFades() {
@@ -408,7 +496,7 @@ export function init() {
   updateFavCount(); onListChange(updateFavCount);
   addEventListener('storage', updateFavCount);
   $$('[data-open-list]').forEach(b => b.addEventListener('click', openList));
-  $$('[data-open-gift]').forEach(b => b.addEventListener('click', async () => (await import('./regalos.js')).openGift()));
+  $$('[data-open-gift]').forEach(b => b.addEventListener('click', async () => (await import('./regalos.js')).openGift({ ocasion: b.dataset.giftOcasion || '' })));
   // enlaces de WhatsApp genéricos con texto dinámico
   $$('[data-wa-text]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openWa(a.dataset.waText) }));
   $$('.split-title').forEach(splitWords);

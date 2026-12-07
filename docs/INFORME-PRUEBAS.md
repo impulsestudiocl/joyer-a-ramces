@@ -1,4 +1,24 @@
-# Informe de pruebas · Ramce’s V4
+# Informe de pruebas · Ramce’s
+
+## Pruebas de la V6 «Cinematográfica» (7 de diciembre de 2026)
+
+Chrome sin interfaz con Playwright contra un servidor local, con WebGL por software (SwiftShader). Scripts en `docs/pruebas/`.
+
+| Prueba | Resultado |
+|---|---|
+| Flujos funcionales (`flows.mjs`, actualizado para el asistente de 7 pasos) | 32 de 32 correctos, sin errores de consola |
+| Desbordes horizontales (`smoke.mjs`, 320, 375, 390, 430, 768, 1024, 1440 y 1920 px × 5 páginas) | Sin desbordes ni errores en las 40 combinaciones |
+| Accesibilidad (`axe.mjs` con movimiento reducido y `axe-con-movimiento.mjs` sin reducirlo, WCAG 2.1 AA) | Sin infracciones en inicio, catálogo, guías y ficha |
+| Joya protagonista | Verificada en 4 puntos del recorrido en escritorio (modelo 3D) y en el teléfono (secuencia de imágenes) |
+| Estudio Ramce’s | Encendido del 3D, cambio de luz y selector verificados en capturas |
+| Vista rápida, mega menú, menú móvil, asistente visual, ficha en 3D | Verificados en capturas |
+
+**Limitaciones:**
+- El equipo de pruebas no tiene acceso a joyeriaramces.cl. En las capturas, las fotos oficiales remotas se reemplazaron por recortes locales, por eso algunas tarjetas muestran una joya distinta a su nombre. Los recortes locales, el 3D y el diseño sí son los reales.
+- No se probó en Safari ni en iOS reales. `@property` (transición del color de luz), las View Transitions y `:has()` son mejoras progresivas: si un navegador no las soporta, la página sigue funcionando sin ese efecto.
+- No se midió el rendimiento en un teléfono de gama media real. La joya protagonista usa imágenes en el teléfono (no 3D) para cuidar el rendimiento.
+
+---
 
 ## Pruebas de la V5 «Galería» (7 de diciembre de 2026)
 

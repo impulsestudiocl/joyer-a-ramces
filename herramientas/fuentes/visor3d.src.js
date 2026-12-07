@@ -1,8 +1,11 @@
-/* Visor 3D de Ramce's (three.js). Se empaqueta con esbuild en assets/js/visor3d.js.
-   Carga bajo demanda, GLB con compresión Meshopt, materiales PBR, sombra de contacto, liberación de memoria. */
+/* Visor 3D de Ramce's (three.js r187). Se empaqueta con esbuild en assets/js/visor3d.js:
+     npm i three@0.187.0 esbuild && npx esbuild visor3d.src.js --bundle --format=esm --minify --outfile=../../assets/js/visor3d.js
+   Carga bajo demanda, GLB con compresión Meshopt, materiales PBR, sombra de contacto, liberación de memoria.
+   V6: iluminación de estudio (cálida, neutra, fría), cambio de modelo sin recrear el visor y modo «controlado»
+   en que la cámara la mueve el desplazamiento de la página (sección «La joya protagonista»). */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, PMREMGenerator, ACESFilmicToneMapping, SRGBColorSpace,
-  Box3, Vector3, Group, Mesh, PlaneGeometry, MeshBasicMaterial, CanvasTexture, MeshPhysicalMaterial, Color
+  Box3, Vector3, Group, Mesh, PlaneGeometry, MeshBasicMaterial, CanvasTexture, MeshPhysicalMaterial, Color, DirectionalLight, HemisphereLight, Spherical
 } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
@@ -51,7 +54,13 @@ function disposeTree(root) {
   });
 }
 
-export async function mountViewer(holder, { src, hdSrc, lite = false, name = 'joya', reduceMotion = false, onProgress } = {}) {
+const LIGHTS = {
+  calida: { key: 0xffd7a3, rim: 0xffb27a, sky: 0xfff1dc, ground: 0x3a2418, env: 1.05, exp: 1.12 },
+  neutra: { key: 0xffffff, rim: 0xf2f2f2, sky: 0xffffff, ground: 0x2a2a2a, env: 1.0, exp: 1.05 },
+  fria:   { key: 0xd6e4ff, rim: 0x9fb8ff, sky: 0xe6efff, ground: 0x1c2233, env: .95, exp: 1.0 }
+};
+
+export async function mountViewer(holder, { src, hdSrc, lite = false, name = 'joya', reduceMotion = false, onProgress, controlled = false, lighting = 'neutra' } = {}) {
   if (!webglAvailable()) throw new Error('WebGL no disponible');
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, lite ? 1.5 : 2));
@@ -67,11 +76,24 @@ export async function mountViewer(holder, { src, hdSrc, lite = false, name = 'jo
   const room = new RoomEnvironment();
   const env = pmrem.fromScene(room, .035).texture; room.dispose?.();
   scene.environment = env;
+  // luces de estudio: principal, contraluz y ambiente (los presets solo cambian color e intensidad, nunca la geometría)
+  const key = new DirectionalLight(0xffffff, 1.6); key.position.set(2, 3, 2.5); scene.add(key);
+  const rim = new DirectionalLight(0xffffff, 1.1); rim.position.set(-3, 1.5, -2.5); scene.add(rim);
+  const hemi = new HemisphereLight(0xffffff, 0x222222, .35); scene.add(hemi);
+  let lightTarget = LIGHTS[lighting] || LIGHTS.neutra;
+  const lerpLights = k => {
+    key.color.lerp(new Color(lightTarget.key), k); rim.color.lerp(new Color(lightTarget.rim), k);
+    hemi.color.lerp(new Color(lightTarget.sky), k); hemi.groundColor.lerp(new Color(lightTarget.ground), k);
+    scene.environmentIntensity += (lightTarget.env - scene.environmentIntensity) * k;
+    renderer.toneMappingExposure += (lightTarget.exp - renderer.toneMappingExposure) * k;
+  };
+  lerpLights(1);
 
   const camera = new PerspectiveCamera(32, 1, .01, 100);
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true; controls.dampingFactor = .08; controls.enablePan = false;
-  controls.autoRotate = !reduceMotion; controls.autoRotateSpeed = 1.6; controls.rotateSpeed = .8;
+  controls.autoRotate = !reduceMotion && !controlled; controls.autoRotateSpeed = 1.2; controls.rotateSpeed = .8;
+  if (controlled) { controls.enableRotate = false; controls.enableZoom = false; }
 
   const stageGroup = new Group(); scene.add(stageGroup);
   const shTex = shadowTexture();
@@ -117,6 +139,7 @@ export async function mountViewer(holder, { src, hdSrc, lite = false, name = 'jo
     if (disposed) return;
     raf = requestAnimationFrame(tick);
     if (!visible || document.hidden) return;
+    if (!reduceMotion) lerpLights(.06); else lerpLights(1);
     controls.update(); renderer.render(scene, camera);
   }
   controls.addEventListener('start', () => { controls.autoRotate = false; holder.dispatchEvent(new CustomEvent('v3:interact')); });
@@ -127,8 +150,23 @@ export async function mountViewer(holder, { src, hdSrc, lite = false, name = 'jo
   if (disposed) { disposeTree(obj); return null; }
   setModel(obj); tick();
 
+  const sph = new Spherical();
   return {
     get hd() { return hd; },
+    canvas,
+    /* iluminación de estudio: 'calida' | 'neutra' | 'fria' (transición suave) */
+    setLighting(n) { lightTarget = LIGHTS[n] || LIGHTS.neutra; if (reduceMotion) lerpLights(1); },
+    /* cambia la joya sin recrear el contexto WebGL */
+    async switchModel(url, hdUrl, cb) {
+      const o = await load(url, cb); if (disposed) { disposeTree(o); return false; }
+      setModel(o); hd = !hdUrl || url === hdUrl; hdSrc = hdUrl; return true;
+    },
+    /* modo controlado: ángulo horizontal (rad), elevación (0–1) y acercamiento (1 = encuadre normal) */
+    setView(theta = 0, lift = .35, zoom = 1) {
+      if (!home) return;
+      sph.setFromVector3(home); sph.theta += theta; sph.phi = Math.PI / 2 - lift * .9; sph.radius = home.length() / zoom;
+      camera.position.setFromSpherical(sph); camera.lookAt(0, 0, 0); controls.update();
+    },
     reset() { if (home) { camera.position.copy(home); controls.target.set(0, 0, 0); controls.update(); } },
     autoRotate(on) { controls.autoRotate = !!on; return controls.autoRotate; },
     async loadHD(cb) {

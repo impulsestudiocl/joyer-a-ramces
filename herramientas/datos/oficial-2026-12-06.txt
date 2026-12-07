@@ -1,0 +1,265 @@
+# Export compacto de la Store API pública de WooCommerce (https://joyeriaramces.cl/wp-json/wc/store/v1/products), 2026-12-06.
+# Campos: id § slug § nombre corto § ids categoría § descripción § imágenes
+# Códigos imagen: AAMM/sufijo -> AAAA/MM/1000sufijo ; sin marca = miniaturas 400x711/800x1422 ; "b" = 400x533/800x1067 ; "nombre:h400:h800" explícito ; [h400:h800] explícito
+# |P925 = " | Calidad: Plata Italiana 925"
+3703§colgante-69§Co§85,69§Santo San Expedito | Peso: 2.5gr | Largo: 2cm |P925§2311/548377 2311/548376 2311/548375
+3699§colgante-68§Co§85,69§Cara de Cristo | Peso: 1.5gr | Largo: 3cm |P925§2311/548374 2311/548373 2311/548372
+3695§colgante-67§Co§85,69§Virgen Niña | Peso: 1.9gr | Largo. 3cm |P925§2311/548337 2311/548338 2311/548339
+3691§colgante-66§Co§85,69§Pentagrama envuelto en Serpiente | Peso: 6.3gr | Largo: 4cm |P925§2311/548224 2311/548226 2311/548225
+3687§colgante-65§Co§85,69§Pentagrama con Serpiente | Largo: 3cm | Peso: 6gr |P925§2311/548170 2311/548171 2311/548169
+3683§colgante-64§Co§85,69§Pentagrama con Tentagrama | Largo: 3cm | Peso:5.4gr |P925§2311/548143 2311/548142 2311/548144
+3679§colgante-63§Co§85,69§Árbol de la Vida | Peso: 1.5gr | Largo: 3cm |P925§2311/548136 2311/548138 2311/548137
+3675§colgante-62§Co§85,69§Mariposa Facetado | Peso: 3.1gr | Largo: 4cm |P925§2311/548129 2311/548130 2311/548131
+3671§colgante-61§Co§85,69§Mano de Fatima | Peso: 2gr | Largo: 2cm |P925§2311/548126 2311/548128 2311/548127
+3667§colgante-60§Co§85,69§San Benito | Peso: 7.7gr | Largo: 4cm |P925§2311/548095 2311/548097 2311/548101 2311/548096
+3662§colgante-59§Co§85,69§Placa con Niña ( incluye grabado) | Peso: 1.5gr | Largo: 4cm |P925§2311/548092 2311/548091 2311/548088
+3658§colgante-58§Co§85,69§Placa con Niño (incluye grabado) | Peso: 1.5gr | Largo: 4cm |P925§2311/548040 2311/548041 2311/548042
+3654§colgante-57§Co§85,69§Huella de Animalito | Peso: 1gr | Largo: 2cm |P925§2311/548029 2311/548035 2311/548030
+3650§colgante-56§Co§85,69§Niña | Largo: 2cm | Peso: 1.3gr |P925§2311/548015 2311/548016 2311/548017
+3646§colgante-55§Co§85,69§Cruz Con Cristo, Macizo | Peso:33.6gr | Largo: 9cm |P925§2311/547995 2311/547994 2311/547999
+3642§colgante-54§Co§85,69§Cruz con Cristo | Peso:0.9gr | Largo: 3cm |P925§2311/547971 2311/547972 2311/547973
+3638§colgante-53§Co§85,69§Prendedor con Santo para bebe (incluye grabado) | Peso: 2.7gr |P925§2311/547967 2311/547970
+3635§colgante-52§Co§85,69§Colgante con Piedras Crisopacia, Zafiro y Rubí ( no son naturales) | Peso: 7.1gr | Largo: 3cm |P925§2311/544586 2311/544587 2311/544588
+3631§colgante-51§Co§85,69§Bebe (niña) Gateando | Peso:2.2gr | Largo: 2cm |P925§2311/544552 2311/544554 2311/544553
+3627§colgante-50§Co§85,69§Familia de Gatitos | Peso: 3.6gr | Largo: 3cm |P925§2311/544550 2311/544551 2311/544549
+3623§colgante-49§Co§85,69§Cruz Con Circon | Peso: 1.1gr | Largo: 2.5cm |P925§2311/544537 2311/544538 2311/544539
+3619§colgante-48§Co§85,69§Nudo de Bruja | Peso: 3.4gr | Largo: 4cm |P925§2311/544518 2311/544519 2311/544520
+3615§colgante-47§Co§85,69§Divino Niño | Peso: 2.8gr | Largo: 3cm |P925§2311/542283 2311/542284 2311/542285
+3611§colgante-46§Co§85,69§Cara de Cristo de Perfil | Peso: 10.2gr | Largo: 4cm | Calidad: Plata Chilena 980§2311/542282 2311/542281 2311/542280
+3607§colgante-45§Co§85,69§Virgen del Carmen | Peso: 3gr | Largo: 3cm |P925§2311/542274 2311/542276 2311/542275
+3603§colgante-44§Co§85,69§Nudo de Brujas | Peso: 3.5gr | Largo: 4cm |P925§2311/542273 2311/542271 2311/542272
+3599§colgante-43§Co§85,69§Espíritu Santo | Peso: 1.8gr | Largo: 2cm |P925§2311/542268 2311/542270 2311/542269
+3595§colgante-42§Co§85,69§Estrella de David Facetado | Peso:2.1gr | Largo: 2cm |P925§2311/542213 2311/542214 2311/542212
+3591§colgante-41§Co§85,69§Cruz con Cristo Facetado corte espejo | Peso: 2.7gr | Largo: 3cm |P925§2311/542198 2311/542197 2311/542196
+3587§colgante-40§Co§85,69§Zapatilla de Fútbol | Peso: 1.8gr | Largo: 2cm |P925§2311/542185 2311/542184 2311/542186
+3583§colgante-39§Co§85,69§Birrete para Graduación (incluye grabado) | Peso: 1.9gr | Largo: 2cm |P925§2311/542166 2311/542168 2311/542167
+3579§colgante-38§Co§85,69§Elefante Plata Envejecida | Peso: 3.7gr | Largo: 2cm |P925§2311/542162 2311/542160 2311/542161
+3574§colgante-37§Co§85,69§Mariposa Plata Envejecida | Peso: 5.3gr | Largo: 3cm |P925§2311/542147 2311/542146 2311/1000542145-1:711:1422
+3569§colgante-36§Co§85,69§Cruz con Cristo y Valier. | apeso: 4.6gr | Largo: 4cm |P925§2311/542143 2311/542144 2311/542142
+3565§colgante-35§Co§85,69§Cara de Cristo con Contra Argolla | Peso: 8.7gr | Largo: 5cm | Calidad: Plata Chilena 980§2311/542140 2311/542139 2311/1000542141-1:711:1422
+3560§colgante-34§Co§85,69§Cruz Nudo | Peso: 4gr | Largo: 4cm |P925§2311/542118 2311/542119 2311/542120
+3556§colgante-33§Co§85,69§Virgen de Guadalupe | Peso: 11.7gr | Largo: 5cm |P925§2311/542095 2311/542093 2311/542094
+3552§colgante-32§Co§85,69§Colgante Dragón en Plata Envejecida | Peso: 10.6gr |P925§2311/542089 2311/542087 2311/542090
+3548§cruz§Cruz§85,69§Cruz de Caravaca | Peso: 4.2gr | Calidad: Plata 924§2311/542046 2311/542045 2311/542047 2311/542044
+3543§reloj-30§Re§70§Reloj Uniswx juvenil correa de forma con fondo negro. | Modelo: Casio§2311/540246 2311/540245 2311/540247 2311/540244
+3538§reloj-29§Re§70§Reloj de Caballero con correa metálica dorada fondo azul. | Modelo: Casio§2311/540237 2311/540238 2311/540240 2311/540239
+3532§reloj-28§Re§70§Reloj de Caballero estilo Calculadora con correa metálica Plateada y fondo gris. | Modelo: Casio§2311/540228 2311/540229 2311/540230 2311/540231 2311/540232
+3526§reloj-27§Re§70§Reloj de Caballero con correa de cuero café, fondo negro, números romanos y esfera cobrizo. | Modelo: Casio§2311/540225 2311/540224 2311/540222 2311/1000540223-1:711:1422
+3521§reloj-26§Re§§Reloj de Caballero correa metálica Plateado con fondo blanco y esfera azul | Modelo: Casio§2311/540217 2311/540216 2311/540218 2311/540219
+3516§reloj-25§Re§70§Reloj de Caballero estilo ochentero con correa metálica Plateado y fondo Militar. | Modelo: Casio§2311/540207 2311/540211 2311/540210 2311/540212
+3511§reloj-24§Re§70§Reloj de Caballero estilo ochentero correa dorada. | Modelo: Casio§2311/540199 2311/540201 2311/540203 2311/540202
+3506§reloj-23§Re§70§Reloj de Dama correa metálica y fondo Plateado | Modelo: Casio§2311/540190 2311/540188 2311/540189 2311/540192
+3501§reloj-22§Re§70§Reloj de Dama correa metálica Plateada y Fondo negro. | Modelo: Casio§2311/540174 2311/540177 2311/540175 2311/540176
+3496§reloj-21§Re§70§Reloj de Dama correa de cuero, forma Rectangular con fondo Blanco. | Modelo: Casio§2311/540162 2311/540165 2311/540163 2311/540164
+3491§reloj-20§Re§70§Reloj de Dama correa metálica Plateado. Fondo negro | Modelo: Casio§2311/540159 2311/540160 2311/540161 2311/540158
+3486§reloj-19§Re§§Reloj de Dama correa cuero rojiza. Fondo y esfera Dorada. | Modelo: Casio§2311/540156 2311/540157 2311/540155 2311/540154
+3481§reloj-18§Re§70§Reloj de Dama Correa de cuero negro . Fondo negro y números romanos. | Modelo: Casio§2311/540153 2311/540150 2311/540152 2311/540151
+3476§reloj-17§Re§70§Reloj de Dama correa metálica Plateada, fondo Negro. | Modelo: Casio§2311/540134 2311/540135 2311/540136 2311/540137
+3471§reloj-16§Re§70§Reloj de Dama con correa color café, Fondo blanco figura Pinguino y esfera Dorada. | Modelo: Casio§2311/540130 2311/540133 2311/540131 2311/540132
+3466§reloj-15§Re§70§Reloj de Dama correa color café fondo Negro y esfera Dorado | Modelo: Casio§2311/540127 2311/540129 2311/540128 2311/540126
+3461§reloj-14§Re§70§Reloj de Dama correa de cuero con fondo Blanco | Modelo: Casio§2311/540112 2311/540115 2311/540113 2311/540114
+3456§reloj-13§Re§70§Reloj de Dama correa Plateada con fondo Negro. | Modelo: Casio§2311/540108 2311/540110 2311/540109 2311/540111
+3451§reloj-12§Re§70§Reloj de Dama con correa Dorado y fondo Blanco. | Modelo: Casio§2311/540104 2311/540106 2311/540107 2311/540105
+3446§reloj-11§Re§70§Reloj correa Dorada con fondo Blamco | Modelo: Casio§2311/540073 2311/540071 2311/540070 2311/540072
+3441§reloj-10§Re§70§Reloj estilo Ochentero color dorado. | Modelo: Casio§2311/540062 2311/540060 2311/540061 2311/540063
+3436§reloj-9§Re§70§Reloj de Dama con correa y esfera dorada. Fondo blanco y circon al rededor de la esfera. | Modelo: Citizen§2311/540030 2311/540027 2311/540028 2311/540029
+3431§reloj-8§Re§70§Reloj de Caballero Correa y esfera Dorada con fondo Negro | Modelo: Citizen§2311/540003 2311/540002 2311/540001 2311/540004
+3426§reloj-7§Re§70§Reloj de Dama Correa plateada con Dorado. Fondo negro con circon | Modelo: Citizen§2311/539999 2311/539997 2311/539998 2311/540000
+3421§reloj-6§Re§70§Reloj de Dama Tornazul con correa Plateada | Modelo: Citizen§2311/539991 2311/539992 2311/539990 2311/539993
+3416§reloj-5§Re§70§Reloj Unisex con Correa Plateado y fondo Blanco | Modelo: Citizen§2311/539984 2311/539985 2311/539986 2311/539988
+3411§reloj-4§Re§70§Reloj de Dama con fondo Azul y Correa Cobriza, esfera de Circon | Modelo: Citizen§2311/539969 2311/539967 2311/539971 2311/539968
+3406§reloj-3§Re§70§Reloj de Caballero Cuadrado | Modelo: Festina§2311/539929 2311/539930 2311/539928 2311/539927
+3401§reloj-2§Re§70§Reloj de Dama Plateado con Dorado y esfera con Circon | Modelo: Festina§2311/539910 2311/539912 2311/539911 2311/539909 2311/539908
+3395§reloj§Re§70§Reloj de Dama con esfera de Circon | Modelo: Festina§2311/539902 2311/539905 2311/539904 2311/539906 2311/539903
+3389§piocha-4§Piocha§84,69§Piocha Petate con placa Rectangular (incluye grabado) | Peso: 9.4gr | Largo: 23cm |P925§2311/534102 2311/534106 2311/534107
+3385§piocha-3§Piocha§84,69§Piocha Cartier Con placa Rectangular (incluye grabado) | Largo: 23cm | Peso:12gr |P925§2311/534100 2311/534101 2311/534099
+3381§piocha-2§Piocha§84,69§Piocha Groumet con placa Rectangular (incluye grabado) | Peso:3.9gr | Largo: 19cm |P925§2311/534110 2311/534108 2311/534109
+3377§piocha§Piocha§84,69§Pincha Cartier. ( Incluye Grabado) | Peso:23.4gr | Largo: 22cm |P925§2311/534009 2311/534042 2311/534041
+3372§anillo-40§An§73,69§Anillo Forma de Flor con incrustaciones de Circon bañado en Rodio | Peso: 4.8gr | Medida:N°12 |P925§2311/533956 2311/533960 2311/533957 2311/533958 2311/533959
+3366§anillo-39§An§73,69§Anillo Rectangular con incrustaciones de Circon bañado en Rodio | Medida: N°15 | Peso: 6.1gr |P925§2311/533950 2311/533952 2311/533948 2311/533946
+3361§anillo-38§An§73,69§Anillo forma de Lazo con incrustaciones de Circon con baño de Rodio | Medida: N°15 | Peso:3.3gr |P925§2311/533932 2311/533930 2311/533934 2311/533931 2311/533933
+3355§anillo-37§An§73,69§Anillo en forma de Rombo con Flor e incrustaciones de circon bañado en Rodio. | Medida: N°18 | Peso: 3.7gr |P925§2311/533882 2311/533881 2311/533883 2311/533884 2311/533885
+3346§anillo-36§An§73,69§Anillo Forma de Flor con incrustaciones de Circon, bañado en Rodio. | Peso: 3.6gr | Medida:N°14 |P925§2311/533868 2311/533870 2311/533869
+3342§anillo-35§An§73,69§Anillo Solitario Con Circon Central de 4mm e incrustaciones de circon. | Medida: N°15 | Peso:3.5gr |P925§2311/533862 2311/533865 2311/533864 2311/533863 2311/533861 2311/533866
+3335§anillo-34§An§73,69§Anillo media Bolita con incrustaciones de Circon, bañado en Rodio. | Medida: N°21 | Peso: 3,1gr |P925§2311/533857 2311/533858 2311/533859 2311/533860
+3329§anillo-33§An§73,69§Anillo Corona Con Amatista y Circon | Peso: 2.6gr | Medida: N° 16 |P925§2310/530261 2310/530260 2310/530259 2310/530262
+3328§anillo-32§An§73,69§Anillo Corona Con Amatista y Circon | Peso: 2.6gr | Medida: N° 16 |P925§2310/530261 2310/530260 2310/530259 2310/530262
+3323§anillo-31§An§73,69§Anillo con forma de Gatito | Peso: 3gr | Medida: N°18 |P925§2310/530235 2310/530237 2310/530236 2310/530234
+3318§anillo-30§An§73,69§Anillo Arbol de la Vida | Medida: N°14 | Peso: 2.1gr |P925§2310/530233 2310/530230 2310/530231 2310/530232
+3313§anillo-29§An§73,69§Anillo Cintillo con 5 Zafiro | Medida: N°16 | Peso:2.4gr |P925§2310/530222 2310/530225 2310/530221 2310/530227
+3308§anillo-28§An§73,69§Anillo Plata Envejecida con Onix central y Marquesitas | Peso: 4gr | Medida: N°22 |P925§2310/530193 2310/530192 2310/530194 2310/530197
+3303§anillo-27§An§73,69§Anillo Tu y Yo Plata Envejecida con Rubí, Esmeraldina e incrustaciones de Marquesitas | Medida: N°16 | Peso: 4.3gr | Cálidad: Plata Italiana 925§2310/530166 2310/530168 2310/530169 2310/530167
+3298§anillo-26§An§73,69§Anillo Plata Envejecida en forma de Flor con Esmeraldina y Marquesitas | Medida: N°22 | Peso: 2.9gr |P925§2310/530147 2310/530144 2310/1000530145-1:711:1422 2310/1000530146-2:711:1422
+3290§anillo-25§An§73,69§Anillo Plata Envejecida en forma de Flor con Rubí y Marquesitas | Medida: N °18 | Peso: 3.3gr |P925§2310/530116 2310/530115 2310/530117 2310/530114
+3285§anillo-24§An§73,69§Anillo Con Zafiro Central y Marquesitas. Plata envejecida | Medida: N°18 | Peso: 4.7gr |P925§2310/530064 2310/530066 2310/530067 2310/530065
+3280§anillo-23§An§73,69§Anillo Solitario Con Circon central de 8mm | Medida: N°12 | Peso:2.6gr |P925§2310/530047 2310/530049 2310/530050 2310/530048
+3275§anillo-22§An§73,69§Anillo Anti estrés con bolitas de 3mm | Medida: N° 15 | Peso: 2.6gr |P925§2310/530041 2310/530042 2310/530039 2310/530040
+3270§anillo-21§An§73,69§Anillo Con Corazón en Onix e incrustaciones de Circon. | Peso: 2.8gr | Medida: N° 12 |P925§2310/530032 2310/530033 2310/530031 2310/530034
+3264§anillo-20§An§73,69§Anillo Solitario Con Esmeraldina central e incrustaciones de Circon. | Medida: N°16 | Peso: 4.4gr |P925§2310/530006 2310/530004 2310/530003 2310/530005
+3260§anillo-19§An§73,69§Anillo Solitario Con Zafiro Central e incrustaciones de Circon | Peso: 4.4gr | Medida: N° 17 |P925§2310/529996 2310/529998 2310/529997
+3256§anillo-18§An§73,69§Anillo Lady con Zafiro central y Circon | Medida: N°16 | Peso: 2.5gr |P925§2310/529989 2310/529988 2310/529987
+3252§anillo-17§An§73,69§Anillo abierto en forma de Rombo con Crisopacia e incrustaciones de circon. | Peso:2.3gr | Medida: N°14 |P925§2310/529979 2310/529978 2310/529980
+3248§anillo-16§An§73,69§Anillo en forma de asombro fon Rubí e incrustaciones de Circon | Peso: 2.3gr | Medida: N°15 |P925§2310/529975 2310/529977 2310/529976
+3244§anillo-15§An§73,69§Anillo con Amatista en forma de hoja con incrustaciones de circon. | Peso: 2.4gr |P925 | Medida: N°12§2310/529879 2310/529920 2310/1000529879-1:711:1422
+3239§aros-34§Ar§83,69§Aros Punto de Luz con Circon modelo Abridor |P925§2310/527848 2310/527852
+3236§aros-33§Ar§83,69§Aros con Corazón e inscrutacion de Circon. Modelo Abridor |P925§2310/527846 2310/527844
+3233§aros-32§Ar§83,69§Aros forma de Guitarra con incrustaciones de Circon con hilo y tuerca tope. |P925§2310/527837 2310/527836
+3230§aros-31§Ar§83,69§Aros Roseta con incrustaciones de circon modelo Abridores |P925§2310/527832 2310/527831 2310/527822
+3226§aros-30§Ar§83,69§Aros Abridor forma de Avión con incrustaciones de Circon |P925§2310/527818 2310/527817
+3223§aros-29§Ar§83,69§Aros Abridores Flor de Colores |P925§2310/527809 2310/527810 2310/527808
+3219§aros-28§Ar§83,69§Aros Abridor de Oso con incrustacion de Circon. |P925§2310/527783 2310/527779
+3216§aros-27§Ar§83,69§Aros forma de Tortuga con Circon y Onix |P925§2310/527769 2310/527755
+3213§aros-26§Ar§83,69§Aros Corona modelo Abridor |P925§2310/527737 2310/527730
+3210§pulsera-16§Pu§69,82§Pulsera Americana |P925 | Peso: 3.6gr | Largo: 19cm§2310/527717 2310/527716
+3207§pulsera-15§Pu§69,82§Pulsera Cartier 1×1 |P925 | Peso: 5,3gr | Largo: 19cm§2310/527714 2310/527715
+3204§pulsera-14§Pu§69,82§Pulsera Cartier | Largo: 21cm | Peso: 4,3 gr |P925§2310/527707 2310/527706
+3201§pulsera-13§Pu§69,82§Pulsera Turbillon | Peso:6,5gr |P925 | Largo: 21cm§2310/527675 2310/527676
+3198§pulsera-12§Pu§69,82§Pulsera Limada Con Bolitas 3mm y Elefantes con cadena de alargue 5cm |P925 | Largo: 19cm | Peso: 5,2gr§2310/527666 2310/527667
+3195§pulseras-2§Pulseras§69,82§Pulsera Marinera | Largo: 21cm |P925 | Peso: 4,6gr§2310/527658 2310/527662
+3192§pulseras§Pulseras§69,82§Pulsera con Infinito y Círculos | Largo: 20cm | Peso: 3.3gr |P925§2310/527644 2310/527645
+3189§pulsera-11§Pu§69,82§Pulsera Rolon Con Bolitas 5mm | Peso: 4gr | Largo: 20cm |P925§2310/527594 2310/527599
+3186§pulsera-10§Pu§69,82§Pulsera Rolon Con Colgantes Varios | Peso: 7,30gr |P925 | Largo:19cm§2310/527583 2310/527584 2310/527585
+3182§pulsera-9§Pu§69,82§Pulsera de Runa | Peso: 3.8gr |P925 | Largo: 19cm§2310/527572 2310/527569 2310/527570
+3178§cadena-13§Ca§81,69§Cadena Limada fabricada a mano. | Largo: 50cm | Calidad: Plata Nacional 980§2310/527558 2310/527562 2310/527561 2310/527563
+3173§conjunto-12§Co§80,69§Cadena Limada Con Colgante de Corona con Circon, bañada en Rodio y cadena de alargue 5cm. | Largo: 45cm |P925§2310/527524 2310/527522 2310/527521
+3169§conjunto-11§Co§80,69§Cadena Veneciana Con Punto de Luz Fantasma Verde Topacio. | Largo: 50cm |P925§2310/527505 2310/527507 2310/527504
+3165§conjunto-10§Co§80,69§Cadena Veneciana con Colgante Corazón de Amatista. | Largo: 50cm |P925§2310/527484 2310/527485 2310/527483
+3161§conjunto-9§Co§80,69§Cadena Limada con Herradura con Circon, bañada en Rodio y cadena de alargue 5cm. | Largo: 50cm |P925.§2310/527458 2310/527459 2310/527461 2310/527462
+3156§conjunto-8§Co§80,69§Cadena Limada Con Colgante Media Luna bañada en Rodio con cadena de alargue 5 cm | Largo: 45cm§2310/527432 2310/1000527432-1:711:1422 2310/1000527429-1:711:1422
+3134§producto-de-prueba§Producto de Prueba§§Prueba§
+3127§aros-25§Ar§79,68§Aros Mapuche | Calidad: 18k | Peso: 1.9gr§2309/429927b 2309/429926b 2309/429928b
+3123§aros-24§Ar§79,68§Aros Colgante con Circon y Perla Cultivada | Calidad: 18k | Peso: 3gr§2309/429805b 2309/429921b 2309/429922b 2309/429920b
+3118§aros-23§Ar§79,68§Aros Bote N° 4 | Calidad: 18k | Peso: 3,2gr§2309/429769b 2309/429768b 2309/1000429764-2:533:1067 2309/1000429765-2:533:1067
+3109§aros-22§Ar§79,68§Aros Colgantes con Gancho y Perla Cultivada 4mm | Peso: 2,5gr | Calidad: 18k§2309/429743b 2309/429737b 2309/429739b 2309/429738b 2309/429744b
+3101§aros-21§Ar§79,68§Aros Trebol con Circon | Calidad: 18k | Peso: 1.8gr§2309/420642b 2309/420612b 2309/1000420621-1:533:1067
+3096§aros-20§Ar§79,68§Aros Entorchados con Luna y Circon | Calidad: 18k | Peso: 2.2gr§2308/411805b 2308/411809b 2308/411806b 2308/411808b
+3091§aros-19§Ar§79,68§Aros Colgante Con Gancho y Circon | Calidad: 18k | Peso:2.1gr§2308/411795b 2308/411797b 2308/411798b
+3087§aros-18§Ar§79,68§Aros Cadena con Cruz Lisa | Calidad: 18k | Peso: 1.3gr§2308/411761b 2308/411762b
+3084§aros-17§Ar§79,68§Aros Gancho con Rubí | Calidad: 18k | Peso: 1.1gr§2308/411760b 2308/411759b 2308/411757b
+3079§aros-16§Ar§79,68§Aros Tubo con Vástago Oro Amarillo | Calidad: 18k | Peso: 4.7gr§2308/411752b 2308/411748b 2308/411749b 2308/411751b
+3074§aros-15§Ar§79,68§Aros Araucano Doble Cartera | Calidad: 18k | Peso: 1.9gr§2308/411747b 2308/411745b 2308/411744b
+3070§aros-14§Ar§79,68§Aros Cadena con Estrella y Circon | Calidad: 18k | Peso:1.3gr§2308/411731b 2308/411732b 2308/411722b
+3066§aros-13§Ar§79,68§Aros con Vástago y Circon | Calidad: 18k | Peso: 2gr§2308/411680b 2308/411679b 2308/411681b 2308/411682b
+3061§aros-12§Ar§79,68§Aros Madre e Hija con Gancho | Calidad: 18k | Peso:0.9gr§2308/411676b 2308/411677b 2308/411678b
+3057§aros-11§Ar§79,68§Aros con Gancho y Circon | Calidad: 18k | Peso: 2.3gr§2308/411672b 2308/411675b 2308/411674b
+3053§aros-10§Ar§79,68§Aros Filigrama Con Gancho | Calidad: 18k | Peso: 2.6gr§2308/411669b 2308/411670b 2308/411671b
+3049§aros-9§Ar§79,68§Aros Entorchados con Circon | Calidad: 18k | Peso:2.6gr§2308/411646b 2308/411645b 2308/411652b
+3045§aros-8§Ar§79,68§Aros Bombe Visa gratis con Circon | Calidad: 18k | Peso: 7gr§2308/411644b 2308/411639b 2308/411643b
+3041§aros-7§Ar§79,68§Aros Con Gancho Flor con Rubí | Calidad: 18k | Peso: 1gr§2308/411635b 2308/411633b
+3036§aros-6§Ar§79,68§Aros Gancho con Corazón Inflado | Calidad: 18k | Peso: 1.8gr§2308/411626b 2308/411471b 2308/411624b
+3032§aros-5§Ar§79,68§Aros Tubo N°4 | Calidad: 18k | Peso: 1.9gr§2308/411468b 2308/411469b 2308/411470b
+3027§aros-4§Ar§79,68§Aros con Gancho forma de Corazon y Amatista | Calidad: 18k | Peso: 0.9gr§2308/411427b 2308/411428b 2308/411446b 2308/411429b
+3022§aros-3§Ar§79,68§Aros con Gancho Cadena y Circon en Forma de Corazon§2308/411421b 2308/411422b 2308/411423b 2308/411420b
+3017§aros-2§Ar§79,68§Aros con Gancho Huella de Perrito y Onix§2308/411413b 2308/411412b 2308/411411b
+3013§aros§Ar§79,68§Aros Roseta con Circones y Agua Marina Central | Calidad: 18k | Peso: 6.4gr§2308/408885b 2308/408892b 2308/408887b 2308/408891b
+3008§anillos-32§An§71,68§Anillo Italiano Mano de Fatima con Circones | Calidad: 18k | Peso: 2gr | Medida: N°15§2308/398609b 2308/398611b 2308/398610b 2308/398612b
+3003§anillos-31§An§71,68§Anillo Cintillo en Forma de «V» con Circones | Calidad: 18k | Peso: 2,4gr | Medida: N° 18§2308/398599b 2308/398596b 2308/398598b 2308/398597b
+2998§anillo-14§An§71,68§Anillo Sello Macizo | Calidad:18k | Peso:7,5gr | Medida: N°28§2308/398594b 2308/398593b 2308/398592b 2308/398595b
+2993§anillos-30§An§71,68§Anillo Juvenil con Flor y Rubí | Calidad: 18k | Peso: 1,2gr | Medida: N° 21§2308/398569b 2308/398583b 2308/398582b 2308/398588b
+2988§anillos-29§An§71,68§Anillo Solitario Con Rubí. Oro Amarillo | Calidad: 18k | Peso: 3gr | Medida: N°14§2308/398372b 2308/1000398371-1:533:1067 2308/1000398369-1:533:1067 2308/1000398370-1:533:1067
+2979§anillos-28§An§71,68§Anillo Tu y Yo con Rubí y Amatista | Calidad: 18k | Peso: 1,9gr | Medida: N°15§2308/398350b 2308/398356b 2308/398354b
+2974§anillo-13§An§71,68§Anillo Cintillo con Corazón Amatista Central | Calidad: 18k | Peso: 2,6gr | Medida: N° 18§2308/398335[573:1146] 2308/398338b 2308/398336b 2308/398334b 2308/398337b
+2968§anillos-27§An§71,68§Anillo Cintillo con Grifa y Circon | Calidad: 18k | Peso: 2,1gr | Medida: N° 13§2308/398322b 2308/398321b 2308/398318b 2308/398319b 2308/398320b
+2962§anillos-26§An§71,68§Anillo Solitario Con onda y Rosa de Francia | Calidad: 18k | Peso:2,8gr | Medida: N° 11§2308/398288b 2308/398284b 2308/398289b 2308/398274b
+2961§anillos-25§An§71,68§Anillo Solitario Con onda y Rosa de Francia | Calidad: 18k | Peso:2,8gr | Medida: N° 11§2308/398288b 2308/398284b 2308/398289b 2308/398274b
+2960§anillos-24§An§71,68§Anillo Solitario Con onda y Rosa de Francia | Calidad: 18k | Peso:2,8gr | Medida: N° 11§2308/398288b 2308/398284b 2308/398289b 2308/398274b
+2955§anillos-23§An§71,68§Anillo Panter Fijo con 2 Rubí y 2 Circones lateral | Calidad: 18k | Peso: 3gr | Medida: N°14§2308/398261b 2308/398266b 2308/398262b 2308/398260b
+2950§anillos-22§An§71,68§Anillo forma de Gota con Circon | Calidad: 18k | Peso: 2gr | Medida: N°16§2308/398253b 2308/398249b 2308/398252b 2308/398251b
+2945§anillos-21§An§71,68§Anillo Juvenil con Huella de Perrito | Calidad: 18k | Peso: 1,3gr | Medida: N°15§2308/398235b 2308/398233b 2308/398236b 2308/398234b
+2940§anillo-12§An§71,68§Anillo Chaton con Rosa de Francia Rectangular | Calidad: 18k | Peso: 2,6gr | Medida: N°17§2308/398182b 2308/398183b 2308/398180b 2308/398181b
+2935§anillos-20§An§71,68§Anillo Juvenil | Calidad: 18k | Peso: 1,1gr | Medida: N°16§2308/398025b 2308/398031b 2308/1000398024-1:533:1067 2308/1000398029-1:533:1067
+2924§anillos-19§An§71,68§Anillo Sello Calado forma de Corazon | Calidad: 18k | Peso: 1,7gr | Medida: N°15§2308/397989b 2308/397990b 2308/397988b 2308/397991b 2308/397987b
+2918§anillos-18§An§71,68§Anillo Pistilo Con Perla Cultivada 4mm | Calidad: 18k | Peso: 1,2gr | Medida: N°11§2308/397979b 2308/397981b 2308/397978b 2308/397980b
+2913§anillos-17§An§71,68§Anillo Delfín | Calidad: 18k | Peso: 2,3gr | Medida: N° 14§2308/397960b 2308/397955b 2308/397952b 2308/397961b
+2908§anillos-16§An§71,68§Anillo Denario con Barra | Calidad: 18k | Peso: 2.1gr | Medida: N°18§2308/397929b 2308/397930b 2308/397925b 2308/397924b
+2903§anillo-11§An§71,68§Anillo Cintillo Doble con Circon Engastado en Riel | Calidad: 18k | Peso: 2,8gr | Medida: N°15§2308/397900b 2308/397901b 2308/397899b 2308/397898b
+2898§anillos-15§An§71,68§Anillo Flor Con Circon | Calidad: 8k | Peso:2,7gr | Medida: N°14§2308/397889b 2308/397894b 2308/397893b 2308/397891b 2308/397890b
+2892§anillos-14§An§71,68§Anillo con Rubí central en forma de Gota y 3 circones laterales | Calidad: 18k | Peso: 2,2gr | Medida: N°15§2308/397853b 2308/397859b 2308/397854b 2308/397858b 2308/397860b
+2886§anillos-13§An§71,68§Anillo Sello con Onix | Calidad: 18k | Peso: 9,8gr | Medida: N°19§2308/397842b 2308/397839b 2308/397838b 2308/397840b 2308/397841b
+2880§anillos-12§An§71,68§Anillo Solitario Con Topacio y 4 Brillantes de 1 pto. | Calidad: 18k | Peso: 2,6gr | Medida: N°16§2308/397825b 2308/397824b 2308/397826b 2308/397827b 2308/397828b
+2874§anillos-11§An§71,68§Anillo Sello con Rubí | Calidad: 18k | Peso:5,7gr | Medida: N°21§2308/397802b 2308/397809b 2308/397810b 2308/397806b 2308/397808b
+2868§anillos-10§An§71,68§Anillo Solitario con Esmeraldina y 2 Circones a los Lados | Calidad: 18k | Peso:1,65gr | Medida: N°19§2308/397799b 2308/397797b 2308/397800b 2308/397798b 2308/397801b
+2862§anillos-9§An§71,68§Anillo Chevalier con Rubí | Calidad:18k | Peso:3,8gr | Medida: N°20§2308/397765b 2308/397771b 2308/397767b 2308/397774b 2308/397772b
+2856§anillos-8§An§71,68§Anillo Cintillo con Onix y Circon Intercalado | Calidad:18k | Peso: 2,2gr | Medida: N°18§2308/397762b 2308/397764b 2308/397763b 2308/397761b
+2851§anillos-7§An§71,68§Anillo Sin fin con Circon | Calidad: 18k | Peso: 3,5gr | Medida: N°21§2308/397745b 2308/397744b 2308/397743b
+2847§anillo-10§An§71,68§Anillo Cintillo con 5 Rubí Oro Amarillo | Calidad: 18k | Peso: 4,3gr | Medida: N°12§2308/396517b 2308/396516b 2308/396513b 2308/396515b
+2842§anillo-9§An§71,68§Anillo Pistilo Bolita con Flor | Calidad: 18k | Peso: 1.8gr | Medida: N°17§2308/396497b 2308/396487b 2308/396485b 2308/396486b
+2837§anillo-8§An§71,68§Anillo Juvenil con Corazón Doble | Calidad: 18k | Peso:1,25gr | Medida: N°12§2308/396452b 2308/396450b 2308/396451b
+2832§anillo-7§An§71,68§Anillo Solitario Con Zafiro Central Ovalado | Calidad: 18k | Peso: 4,5gr | Medida: N°15§2308/396423b 2308/396424b 2308/396421b 2308/396422b 2308/396425b
+2826§anillo-6§An§71,68§Anillo Solitario Con Amatista | Calidad: 18k | Peso: 1,38gr | Medidq: N°16§2308/396413b 2308/396411b 2308/396410b 2308/396412b 2308/396414b
+2820§anillo-5§An§71,68§Anillo Bombe Masizo Con Cara de Cristo | Calidad: 18k | Peso: 8gr | Medida:N°23§2308/396381b 2308/396382b 2308/396383b 2308/396384b 2308/396380b
+2814§anillos-6§An§71,68§Anillo Tu y Yo con Rubí | Calidad: 18k | Peso: 2,1gr | Medida: N°17§2308/396368b 2308/396371b 2308/396370b 2308/396369b 2308/396375b
+2808§anillos-5§An§71,68§Anillo Corona con Circones | Calidad: 18k | Peso: 2,7gr | Medida: N° 12§2308/396364b 2308/396365b 2308/396362b 2308/396363b
+2803§anillos-4§An§71,68§Anillo Lady con Circon Central Rectangular | Calidad:18k | Peso: 4,8gr | Medida:N° 18§2308/396243b 2308/396247b 2308/396250b 2308/396251b 2308/396248b
+2797§anillos-3§An§71,68§Anillo Forma de Serpiente con cuerpo Facetado | Calidad: 18k | Peso: 1,75gr | Medida: N°15§2308/396200b 2308/396203b 2308/396205b 2308/396201b 2308/396204b
+2791§anillo-4§An§71,68§Anillo Sello Modelo Barman | Calidad: 18k | Peso: 5,28gr | Medida: N°23§2308/396196b 2308/396194b 2308/396193b
+2786§anillo-3§An§71,68§Anillo Solitario Con Circon en forma de Corazón | Calidad: 18k | Peso: 2,8gr | Medida: N°21§2308/396183b 2308/396184b 2308/396185b 2308/396186b
+2781§anillos-2§An§71,68§Anillo Cintillo Doble Corrida | con Zafiro y Circon | Calidad: 18k | Peso:2,7gr | Medida: N°14§2308/396171b 2308/396178b 2308/396173b 2308/396177b
+2774§anillos§An§71,68§Anillo Doble Delfín | Calidad: 18k | Peso:2,15gr | Medida: N°16§2308/396089b 2308/396088b 2308/396057b
+2769§anillo-2§An§71,68§Anillo Solitario Con Onix | Calidad: 18k | Peso: 3gr | Medida: N°15§2308/396044b 2308/396042b 2308/396043b
+2765§anillo§An§78,68§Anillo Lady con Circon y Amatista | Calidad: 18k | Peso:5,18gr | Medida: N°26§2308/396040[494:989] 2308/396038b 2308/396039b 2308/396036b
+2760§pulsera-8§Pu§68,77§Pulsera Modelo Verónica | calidad: 18k | Peso:2,1gr | Largo: 19cm§2308/386632b 2308/386635b
+2757§pulsera-7§Pu§68,77§Pulsera Cartier Con Luna, Flor, Estrella con Circon. | Calidad:18k | Peso: 2,28gr | Largo: 20cm§2308/386631b 2308/386630b
+2754§pulsera-6§Pu§68,77§Pulsera Cartier 3×1 | Calidad: 18k | Peso: 2,6gr | Largo: 20cm§2308/386614b 2308/386615b
+2751§pulsera-5§Pu§68,77§Pulsera Limada Con Corazón y Circon | Calidad:18k | Peso:1,3gr | Largo: 19cm§2308/386609b 2308/386610b
+2748§pulsera-4§Pu§68,77§Pusera Limada Con Bolitas N°2 | Calidad:18k | Peso: 1,8gr | Largo: 20cm§2308/386598b 2308/386599b
+2745§pulsera-3§Pu§68,77§Pulsera Jaula Oro Amarillo | Calidad:18k | Peso: 3,3gr | Largo: 20cm§2308/386597b 2308/386596b
+2742§pulsera-2§Pu§68,77§Pulsera Con Margaritas y Swarovski de colores | Calidad:18k | Peso:2.2gr | Largo: 18,5cm§2308/386550b 2308/386549b
+2739§pulsera§Pu§68,77§Pulsera Turbillon | Calidad: 18k | Peso: 4,5r | Largo: 19cm§2308/386494b 2308/386497b
+2736§colgante-31§Co§76,68§Corazón Inflado | Calidad: 18k | Peso: 2.1gr§2308/386488b 2308/386487b 2308/386489b
+2732§colgante-30§Co§76,68§Cruz lisa Oro Amarillo | Calidad: 18k | Peso: 2,7gr§2308/386147b 2308/386149b 2308/386148b
+2728§colgantes-4§Colgantes§76,68§Cruz Oro Amarillo con Incrustaciones de Onix | Calidad: 18k | Peso: 1,15gr§2308/386115b 2308/386116b 2308/386114b
+2724§colgantes-3§Colgantes§76,68§Cruz Con Facetado | Calidad: 18k | Peso: 0,85gr§2308/386108b 2308/386109b 2308/386107b
+2720§colgantes-2§Colgantes§76,68§San Benito con Blonda | Calidad: 18k | Peso: 1,35gr§2308/386104b 2308/386105b 2308/386106b
+2716§colgante-29§Co§76,68§Cristo de Dali | Calidad: 18k | Peso: 3,1gr§2308/384866b 2308/384865b
+2713§colgante-28§Co§76,68§Santa Barbara | Calidad: 18k | Peso: 3.5gr§2308/384852b 2308/384851b 2308/384853b
+2709§colgante-27§Co§76,68§Escapulario Sagrado Corazón de Jesús y Virgen del Carmen | Calidsd: 18k | Peso: 3gr§2308/384837b 2308/384836b 2308/384838b 2308/384831b
+2704§colgante-26§Co§76,68§Disco para Fotograbado o Grabado con borde | Calidad: 18k | Peso: 1.6gr§2308/384825b 2308/384828b 2308/384824b
+2700§colgante-25§Co§76,68§Ancla Oro Amarillo | Calidad: 18k | Peso: 0,9gr§2308/384809b 2308/384808b 2308/384810b 2308/384811b
+2695§colgante-24§Co§76,68§Cigüeña | Calidad: 18k | Peso: 1.1gr§2308/384804b 2308/384802b 2308/384803b
+2691§colgante-23§Co§76,68§Trébol de 4 hojas Facetadas | Calidad: 8k | Peso: 1.4gr§2308/384797b 2308/384796b 2308/384795b
+2683§colgante-22§Co§76,68§Colgante de Gatita | Calidad: 18k | Peso: 0,9gr§2308/384778b 2308/1000384774-1:533:1067 2308/1000384774-3:533:1067
+2679§colgante-21§Co§76,68§Colgante Runa de las Vibras Positivas | Calidad: 18k | Peso: 1.2gr§2308/384753b 2308/384757b 2308/384752b
+2675§colgante-20§Co§76,68§Cara de Cristo | Oro Amarillo | Calidad: 18k | Peso: 2.1gr§2308/384714b 2308/384716b 2308/384715b
+2671§colgante-19§Co§76,68§Colgante Niña Con Oro blanco | Calidad: 18k | Peso: 1.56gr§2308/384712b 2308/384710b 2308/384711b
+2667§colgante-18§Co§76,68§Virgen Niña Facetada | Calidad: 18k | Peso: 2.1gr§2308/384680b 2308/384681b 2308/384682b
+2663§colgante-17§Co§76,68§Delfín Inflado§2308/384662b 2308/384664b 2308/384663b
+2659§colgante-16§Co§76,68§Colgante Pareja de Cueca | Calidad: 18k | Peso:1.6gr§2308/384661b 2308/384658b 2308/384660b 2308/384659b
+2654§colgante-15§Co§76,68§Virgen Niña con Cristal | Oro Amarillo | Calidad: 18k | Peso: 1.1gr§2308/384654b 2308/384653b 2308/384637b
+2650§colgante-14§Co§76,68§Herradura con Circones | Oro Amarillo | Calidad: 18k | Peso: 2.1gr§2308/384611b 2308/384610b 2308/384612b
+2646§colgante-13§Co§76,68§Colgante Luna Inflada | Calidad: 18k | Peso: 2,5gr§2308/384589b 2308/384582b 2308/384581b 2308/384580b
+2641§colgante-12§Co§76,68§Colgante Forma de Gota con Chaton y Perla cultivada de 4,5mm | Calidad: 18k | Peso: 1.6gr§2308/384567b 2308/384560b 2308/384559b
+2637§colgante-11§Co§76,68§Hechura especial | Colgante Bruja | Calidad: 18k | Peso: 1,5gr§2308/384541b 2308/384540b 2308/384542b 2308/384543b
+2632§colgante-10§Co§76,68§Cuello de Payaso con Perla Cultivada 6mm | Calidad: 18k | Peso: 1gr§2308/384533b 2308/384539b 2308/384536b 2308/384530b
+2627§colgante-9§Co§76,68§Colgante Roseta con Circon y Crisopacia | Calidad: 18k | Peso: 3gr§2308/384522b 2308/384521b 2308/384523b 2308/384518b
+2622§colgante-8§Co§76,68§Estrella de David con Círculo Facetado | Calidad: 18k | Peso: 1.6gr§2308/384499b 2308/384503b
+2619§colgante-7§Co§76,68§Punto de Luz Modelo Chaton con Circon | Calidad: 18k | Peso: 0.9gr§2308/384464b 2308/384471b 2308/384465b
+2615§colgante-6§Co§76,68§Mano de Fatima con Cruz de David | Calidad: 18k | Peso: 0.8gr§2308/384438b 2308/384439b
+2612§colgante-5§Co§76,68§Cruz lisa | Calidad: 18k | Peso: 3gr | Largo: 4cm§2308/384434b 2308/384437b 2308/1000384435-1:533:1067
+2607§colgante-4§Co§76,68§Disco Virgen Del Carmen con Borde Facetados | Calidad: 18k | Peso: 1.3gr | Largo: 1cm§2308/384432b 2308/384431b 2308/384433b
+2603§colgante-3§Co§76,68§Sagrado Corazón de Jesús Facetado | Calidad: 18k | Peso: 2,9gr | Largo: 4cm§2308/384429b 2308/1000384430-1:533:1067
+2599§colgante-2§Co§76,68§Cruz Tronco | Calidad: 18k | Peso: 1,8gr | Largo: 3,5cm§2308/384421b 2308/384423b 2308/384424b 2308/384422b
+2594§colgante§Co§76,68§Colgante Virgen Niña Facetado | Calidad: 18k | Peso: 1.8gr§2308/384411b 2308/384410b
+2590§colgantes§Colgantes§76,68§Cruz Oro Miel 18k | Con incrustaciones de Brillantes 2ptos cada uno | y un Rubí Natural. | Peso: 3.3gr§2308/1000384396-1:533:1067 2308/384398b 2308/384397b
+2584§conjunto-7§Co§75,68§Cadena Singapur con Colgante Niños | Oro Italiano 750k | Largo:50cm | Peso: 4,25gr§2308/1000381675-1:533:1067 2308/1000381666-2:533:1067
+2579§conjunto-6§Co§75,68§Cadena Cartier Con Granate en forma de Roseta | Oro Italiano 750k | Largo: 45cm | Peso: 5,76gr§2308/381635b 2308/381636b 2308/381637b
+2575§conjunto-5§Co§75,68§Cadena Veneciana, Colgante Niña con incrustaciones de Circon | Oro Italiano | Largo: 45cm | Peso:3.1gr§2308/381630b 2308/381631b 2308/381632b
+2571§cadena-12§Ca§74,68§Cadena Veneciana 750k | Oro Italiano | Largo: 45cm | Peso: 2,5gr§2308/381609b 2308/381608b 2308/381610b
+2567§conjunto-4§Co§75,68§Cadena Limada Con Punto de Luz Amatista | Oro Italiano | Largo: 50cm | Peso: 4,3gr§2308/381594b 2308/381593b 2308/381592b
+2563§cadena-11§Ca§74,68§Cadena Limada 750k | Oro Italiano | Largo: 50cm | Peso:3,5gr§2308/381587b 2308/381589b 2308/381588b
+2559§conjunto-3§Co§75,68§Cadena Groumet Con Colgante Facetado Sagrado Corazón de Jesús. | Cálidas 18k | Largo: 55cm | Peso: 11gr§2308/381574b 2308/381583b 2308/381582b 2308/381578b
+2554§cadena-10§Ca§74,68§Cadena Groumet 18k | Largo:55cm | Peso: 7.3gr§2308/381547b 2308/381549b 2308/381548b
+2550§conjunto-2§Co§75,68§Cadena Turbillon 750k | Oro Italiano | Largo: 60cm | Peso: 6,4gr§2308/381485b 2308/381490b 2308/381486b
+2546§cadena-9§Ca§74,68§Cadena Turbillon 750k | Oro Italiano | Largo: 60cm | Peso:5,4gr§2308/381447b 2308/381448b 2308/381450b
+2542§conjunto§Co§75,68§Cadena Turbillon con Colgante Timon con Ancla con incrustaciones de Circon. | Calida750k. Oro Italiano | Largo: 45cm | Peso: 3.4gr§2308/381441b 2308/381442b 2308/381440b
+2538§cadena-8§Ca§74,68§Cadena Turbillon 750k | Oro Italiano | Largo: 45cm | Peso:2.6gr§2308/381427b 2308/381426b 2308/381428b
+2534§cadena-7§Ca§74,68§Cadena Cartier 3×1 18k | Largo: 45cm. | Peso: 3.9gr§2308/381424b 2308/381423b 2308/381425b
+2530§cadena-6§Ca§74,68§Cadena Tricolor 750k | Oro Blanco, Amarillo y Rosado | Largo: 45cm. | Peso: 9,7gr§2308/381369b 2308/381365b 2308/381364b
+2526§cadena-5§Ca§74,68§Cadena Espuma 750k | Oro Amarillo | Largo: 50cm | Peso:3,5gr§2308/381354b 2308/381350b 2308/381346b
+2522§cadena-4§Ca§74,68§Cadena Tejido Chino con Mosqueton 18k | Oro Amarillo | Largo: 55cm | Peso: 10gr§2308/381331b 2308/381330b
+2519§cadena-3§Ca§74§Cadena Jaula 18k Oro Amarillo | Largo: 50cm | Peso: 5,45gr§2308/381319b 2308/381320b 2308/381321b
+2515§cadena-2§Ca§74,68§Cadena Limada 18k Con Broche Tubo | Largo: 55cm. | Peso: 8,2gr§2308/381299b 2308/381308b 2308/381312b
+2511§cadena§Ca§74,68§Cadena Modelo Cartier 1×1 | 18k | Largo: 50cm | Peso: 5gr§2308/381259b 2308/381260b 2308/381258b
+2507§cadena-con-colgante§Cadena Con Colgante§75§Cadena Espiga 18k | Largo: 60 cm. | Peso: 7,2gr. | Colgante Sagrado Corazón de Jesús 18k | Peso: 6,1gr§2308/381243b 2308/381249b 2308/381244b 2308/381245b
+2502§cadena-turbillon-con-colgante-virgen-de-guadalupe§Cadena Turbillon Con Colgante Virgen de Guadalupe§75§Cadena Modelo Turbillon 18k | Peso 14gr | Largo 60cm | Colgante Virgen de Guadalupe 18k | Peso 5.2gr§2308/369429b 2308/369430b
+2499§producto§Cadena Limada Con Diseño de Sol§75§Cadena Limada 18kg | Peso 2.9gr | Largo 50cm | Colgante Sol 18kg | Peso 1.1gr | Hechuras Pedidos Especiales. | 100% Garantizados§2308/369422b

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://impulsestudiocl.github.io/joyer-a-ramces/sitemap.xml

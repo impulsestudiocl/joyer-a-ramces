@@ -1,0 +1,49 @@
+{
+  "urlBase": "https://impulsestudiocl.github.io/joyer-a-ramces/",
+  "_urlBase": "URL pública final del sitio, terminada en /. Ej.: https://TU-USUARIO.github.io/NOMBRE-REPO/  — al completarla se generan canonical, og:url, sitemap.xml y robots.txt con sitemap.",
+  "nombre": "Ramce’s Joyería",
+  "whatsapp": "56927793657",
+  "telefonoTexto": "+56 9 2779 3657",
+  "email": "contacto@joyeriaramces.cl",
+  "direccion": {
+    "calle": "Ahumada 341, Pasaje Matte, local 344",
+    "comuna": "Santiago",
+    "region": "Región Metropolitana",
+    "pais": "CL"
+  },
+  "horario": [
+    {
+      "dias": "Lunes a viernes",
+      "abre": "09:00",
+      "cierra": "18:00",
+      "schema": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ]
+    },
+    {
+      "dias": "Sábado",
+      "abre": "09:00",
+      "cierra": "13:00",
+      "schema": [
+        "Saturday"
+      ]
+    }
+  ],
+  "instagram": "https://www.instagram.com/joyeriaramces/",
+  "sitioOficial": "https://joyeriaramces.cl/",
+  "trayectoria": "Más de 36 años en el rubro",
+  "_trayectoria": "Texto publicado en joyeriaramces.cl (contenido de 2023). No se usa un año de fundación porque no está publicado.",
+  "heroRecortes": [
+    "aros-24",
+    "colgante-63",
+    "pulsera-7",
+    "aros-25",
+    "anillo-38"
+  ],
+  "mapaEmbed": "https://www.google.com/maps?q=Ahumada+341,+Santiago,+Chile&output=embed",
+  "mapaEnlace": "https://www.google.com/maps/search/?api=1&query=Ahumada+341+Pasaje+Matte+Santiago"
+}

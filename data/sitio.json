@@ -1,0 +1,26 @@
+{
+  "whatsapp": "56927793657",
+  "telefono": "+56 9 2779 3657",
+  "email": "contacto@joyeriaramces.cl",
+  "direccion": {
+    "calle": "Ahumada 341, Pasaje Matte, local 344",
+    "comuna": "Santiago",
+    "region": "Región Metropolitana",
+    "pais": "CL"
+  },
+  "horario": [
+    {
+      "dias": "Lunes a viernes",
+      "abre": "09:00",
+      "cierra": "18:00"
+    },
+    {
+      "dias": "Sábado",
+      "abre": "09:00",
+      "cierra": "13:00"
+    }
+  ],
+  "instagram": "https://www.instagram.com/joyeriaramces/",
+  "sitioOficial": "https://joyeriaramces.cl/",
+  "generado": "2026-12-06"
+}

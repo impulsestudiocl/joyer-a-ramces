@@ -117,7 +117,8 @@ function estudio() {
   const st = $('#estudioStage'); if (!st) return;
   const picks = $$('.model-pick'), poster = $('#estudioPoster'), box = $('#estudioCanvas'), loader = $('#estudioLoader'), tools = $('#estudioTools'), startBtn = $('[data-estudio-start]'), label = $('#estudioLabel'), link = $('#estudioLink');
   const lite = innerWidth < 820 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
-  let cur = 0, viewer = null, busy = false;
+  let cur = 0, viewer = null, busy = false, ultra = !lite;
+  const hd = document.createElement('button'); hd.type = 'button'; hd.dataset.estHd = ''; hd.textContent = 'Ultra HD'; hd.setAttribute('aria-pressed', String(ultra)); const hdGroup = document.createElement('div'); hdGroup.className = 'seg'; hdGroup.append(hd); tools.append(hdGroup);
   const D = () => picks[cur].dataset;
   const setLabel = () => { label.textContent = st.classList.contains('mode-3d') ? `${D().name} · representación digital aproximada, arrastra para girar` : `${D().kind} · el modelo 3D es una representación digital aproximada` };
   const progress = f => { $('small', loader).textContent = `Cargando modelo ${Math.round(f * 100)}%` };
@@ -132,7 +133,7 @@ function estudio() {
     startBtn.hidden = true; loader.classList.add('show'); $('small', loader).textContent = 'Encendiendo el estudio…';
     try {
       const m = await import('./visor3d.js');
-      viewer = await m.mountViewer(box, { src: url(lite ? D().glb : D().hd), hdSrc: url(D().hd), lite, name: D().name, reduceMotion: reduceMotion.matches, lighting: st.dataset.light, onProgress: progress });
+      viewer = await m.mountViewer(box, { src: url(ultra ? D().hd : D().glb), hdSrc: url(D().hd), lite: !ultra, name: D().name, reduceMotion: reduceMotion.matches, lighting: st.dataset.light, onProgress: progress });
       tools.hidden = false;
       $('[data-est-rotate]', tools).setAttribute('aria-pressed', !reduceMotion.matches);
       requestAnimationFrame(() => { st.classList.add('ready'); setView('3d') });
@@ -151,11 +152,16 @@ function estudio() {
     setLabel();
     if (viewer) {
       busy = true; loader.classList.add('show');
-      try { await viewer.switchModel(url(lite ? D().glb : D().hd), url(D().hd), progress) } catch (err) { console.warn(err); toast('No pudimos cargar este modelo. Inténtalo de nuevo.') }
+      try { await viewer.switchModel(url(ultra ? D().hd : D().glb), url(D().hd), progress) } catch (err) { console.warn(err); toast('No pudimos cargar este modelo. Inténtalo de nuevo.') }
       loader.classList.remove('show'); busy = false;
     }
   }));
-  tools.addEventListener('click', e => {
+  tools.addEventListener('click', async e => {
+    if (e.target.closest('[data-est-hd]') && viewer && !busy) {
+      if (ultra) return; busy = true; loader.classList.add('show');
+      try { await viewer.loadHD(progress); ultra = viewer.hd; hd.setAttribute('aria-pressed', String(ultra)); } catch (err) { console.warn(err); toast('No se pudo cargar Ultra HD. Se mantiene la vista ligera.'); } finally { loader.classList.remove('show'); busy = false; }
+      return;
+    }
     const v = e.target.closest('[data-est-view]'); if (v) { v.dataset.estView === '3d' ? on3d() : setView('foto'); return }
     const l = e.target.closest('[data-est-light]');
     if (l) { st.dataset.light = l.dataset.estLight; viewer?.setLighting(l.dataset.estLight); $$('[data-est-light]', tools).forEach(x => x.setAttribute('aria-pressed', x === l)); return }

@@ -1,0 +1,51 @@
+[
+  {
+    "archivo": "anillo-32.glb",
+    "original": 117892,
+    "ultra": 1785472,
+    "vertices": 907630,
+    "MB": 50.4
+  },
+  {
+    "archivo": "anillo-36.glb",
+    "original": 96578,
+    "ultra": 1334234,
+    "vertices": 700708,
+    "MB": 32.84
+  },
+  {
+    "archivo": "anillo-6.glb",
+    "original": 223262,
+    "ultra": 1756718,
+    "vertices": 879370,
+    "MB": 42.19
+  },
+  {
+    "archivo": "anillo-7.glb",
+    "original": 345438,
+    "ultra": 1381422,
+    "vertices": 691738,
+    "MB": 33.18
+  },
+  {
+    "archivo": "anillo-8.glb",
+    "original": 294352,
+    "ultra": 1253632,
+    "vertices": 627938,
+    "MB": 30.12
+  },
+  {
+    "archivo": "aros-25.glb",
+    "original": 35184,
+    "ultra": 1269120,
+    "vertices": 634576,
+    "MB": 30.46
+  },
+  {
+    "archivo": "colgante-63.glb",
+    "original": 75932,
+    "ultra": 1214912,
+    "vertices": 607545,
+    "MB": 29.16
+  }
+]

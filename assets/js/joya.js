@@ -100,7 +100,7 @@ function gallery(p) {
     const a = b.dataset.v3;
     if (a === 'reset') viewer.reset();
     if (a === 'rotate') { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); viewer.autoRotate(on) }
-    if (a === 'hd' && b.getAttribute('aria-pressed') !== 'true') { b.setAttribute('aria-pressed', 'true'); loader.classList.add('show'); await viewer.loadHD(f => $('#loaderText').textContent = `Alta definición ${Math.round(f * 100)}%`); loader.classList.remove('show'); b.hidden = true }
+    if (a === 'hd' && b.getAttribute('aria-pressed') !== 'true' && !b.disabled) { b.disabled = true; loader.classList.add('show'); try { await viewer.loadHD(f => $('#loaderText').textContent = `Ultra HD ${Math.round(f * 100)}%`); if (viewer.hd) { b.setAttribute('aria-pressed', 'true'); b.hidden = true; } } catch (err) { console.warn(err); toast('No se pudo cargar Ultra HD. Se mantiene la vista ligera.'); } finally { b.disabled = false; loader.classList.remove('show'); } }
   });
   if (location.hash === '#3d') set3d(true);
 }

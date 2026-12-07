@@ -198,8 +198,18 @@ export function rail(root) {
 /* ---------- Encabezado: transparencia, mega menú, menú móvil ---------- */
 function header() {
   const body = document.body;
-  const onScroll = () => { body.classList.toggle('scrolled', scrollY > 40) };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // encabezado inteligente: se oculta al bajar y reaparece al subir
+  let lastY = scrollY, ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const y = scrollY;
+    body.classList.toggle('scrolled', y > 40);
+    if (y < 260 || y < lastY - 6 || body.classList.contains('menu-open') || $('.header')?.contains(document.activeElement)) body.classList.remove('header-hidden');
+    else if (y > lastY + 6) body.classList.add('header-hidden');
+    if (Math.abs(y - lastY) > 6) lastY = y;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll) } }, { passive: true }); onScroll();
+  $('.header')?.addEventListener('focusin', () => body.classList.remove('header-hidden'));
 
   const mega = $('#mega'), toggle = $('#megaToggle');
   if (mega && toggle) {
@@ -383,8 +393,16 @@ async function compareTray() {
 }
 
 /* ---------- Inicialización común ---------- */
+/* ---------- Imágenes: aparecen con suavidad al terminar de cargar ---------- */
+function imageFades() {
+  const mark = img => img.classList.add('loaded');
+  document.addEventListener('load', e => { if (e.target.tagName === 'IMG') mark(e.target) }, true);
+  $$('img').forEach(img => { if (img.complete && img.naturalWidth) mark(img) });
+}
+
 export function init() {
   document.documentElement.classList.add('js');
+  imageFades();
   site();
   header(); searchLayer(); bindCardActions(); compareTray();
   updateFavCount(); onListChange(updateFavCount);

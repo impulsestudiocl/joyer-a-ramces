@@ -1,3 +1,56 @@
+# V5 «Galería» · rediseño visual (7 de diciembre de 2026)
+
+Pedido: cambiar la página de forma radical, con animaciones y transiciones cuidadas, imágenes de calidad y un resultado limpio, sin saturación. Referencias estéticas: Pandora y Swarovski.
+
+**Qué se conservó:** todas las funciones de la V4 (catálogo de 257 joyas, filtros, búsqueda, favoritos, comparador, WhatsApp, reserva por solicitud, asistente de regalos, guía de tallas, visor 3D, fichas generadas, SEO y datos estructurados). El ciruela de la marca, elegido por el cliente en la dirección «Marfil boutique», se mantiene como color profundo (pie de página, estudio 3D, visita), pero ya no domina la página.
+
+## Dirección visual
+
+- Fondo blanco cálido de galería (#fbfaf8), paneles «piedra» (#f3f0ec) detrás de cada joya, texto tinta casi negro y champán solo en detalles.
+- Titulares grandes en Cormorant Garamond con cursiva dorada; interfaz en Manrope con mayúsculas espaciadas. Siguen siendo las fuentes locales, sin Google Fonts.
+- Botones rectos y sobrios con relleno animado al pasar el cursor. Esquinas mínimas (4 a 8 px) en vez de píldoras y arcos.
+- Las fotos oficiales con fondo blanco se funden con el panel piedra (`mix-blend-mode: multiply`), al estilo de un catálogo de estudio. No se altera la joya.
+
+## Portada nueva
+
+1. **Escaparate**: texto a la izquierda y la joya recortada flotando a la derecha, con anillo orbital, sombra que «respira» y la categoría escrita en gigante detrás. Las escenas cambian con desenfoque y contador «01 / 05». Se conservan los controles y la pausa.
+2. **Tira de servicios**: retiro, envíos, talla y lista de interés (reemplaza la sección «Servicios»).
+3. **Colecciones en orbes**: las 8 categorías en círculos, al estilo de las tiendas de referencia.
+4. **Selección Ramce’s**, **oro 18k** y **plata**: carruseles con tarjetas más limpias. Las acciones aparecen al pasar el cursor; en el teléfono siguen visibles.
+5. **El oficio** (nuevo): la imagen queda fija mientras se leen tres bloques (oro 18k, plata 925, hechuras especiales) y cambia según el bloque. En el teléfono, cada bloque lleva su imagen.
+6. **Estudio 3D** en fondo ciruela oscuro, con la lista de modelos como índice.
+7. **Asistente de regalos** a pantalla ancha, con parallax suave de la pulsera.
+8. **La joyería**: cifras grandes que cuentan al aparecer (+36, 18k, 257, 344).
+9. **Visítanos** y un nuevo cierre en el pie: «¿Buscas una pieza en particular? Escríbenos».
+
+## Animaciones y transiciones
+
+- Encabezado que se oculta al bajar y reaparece al subir. La barra de filtros del catálogo y la galería de la ficha se ajustan solas.
+- Transiciones suaves entre páginas con la API View Transitions (Chrome y Edge; los demás navegadores navegan normal).
+- Imágenes que aparecen con un fundido al terminar de cargar, sobre un brillo de carga.
+- Parallax ligado al desplazamiento con CSS (`animation-timeline`), solo en navegadores compatibles.
+- Mega menú con apertura en cortina, menú móvil con enlaces escalonados, subrayados animados y acordeones con signo «+» que gira.
+- Todo se desactiva con «reducir movimiento» del sistema.
+
+## Archivos modificados
+
+| Archivo | Cambio |
+|---|---|
+| `assets/css/ramces.css` | Reescrito por completo: nuevo sistema de diseño, portada, tarjetas, ficha, catálogo, guías, diálogos, responsive y movimiento |
+| `herramientas/generar-sitio.mjs` | Nueva estructura de la portada, cierre del pie de página y color del navegador |
+| `assets/js/inicio.js` | Palabra de fondo y contador del escaparate, relato «el oficio» y cifras animadas |
+| `assets/js/nucleo.js` | Encabezado inteligente y fundido de imágenes al cargar |
+| `index.html`, `catalogo/`, `guias/`, `joyas/*/`, `404.html` | Regenerados con `node herramientas/generar-sitio.mjs` |
+| `docs/capturas/*.webp` | Capturas nuevas |
+
+## Errores previos corregidos de paso
+
+- En la guía de tallas, la tarjeta de calibración se mostraba siempre, aunque no estuviera en modo «Calibrar».
+- Las muestras de color de la sección «Materiales» no se veían.
+- En el teléfono, la tira de categorías del catálogo, centrada, escondía las primeras categorías.
+
+---
+
 # Cambios de la V4 respecto del proyecto anterior
 
 Base analizada: `definitivo-main (1).zip` (136 MB, 179 archivos). El ZIP original no se modificó y queda como respaldo completo de la versión anterior.

@@ -1,5 +1,22 @@
 # Informe de pruebas · Ramce’s V4
 
+## Pruebas de la V5 «Galería» (7 de diciembre de 2026)
+
+Mismo entorno y scripts que la V4 (`docs/pruebas/`), con Chrome sin interfaz y Playwright contra un servidor local.
+
+| Prueba | Resultado |
+|---|---|
+| Flujos funcionales (`flows.mjs`) | 32 de 32 correctos, sin errores de consola |
+| Desbordes horizontales (`smoke.mjs`, 8 anchos × 5 páginas) | Sin desbordes. Solo se detectaron elementos decorativos dentro de secciones con `overflow: hidden` (órbitas y palabra de fondo), que no generan desplazamiento |
+| Accesibilidad (`axe.mjs`, WCAG 2.1 AA) | Sin infracciones en inicio, catálogo, guías y ficha |
+| Visor 3D | Probado en la ficha del anillo con zafiro: carga y se ve correctamente |
+
+**Limitación (igual que en la V4):** el equipo de pruebas no tiene acceso a joyeriaramces.cl. En las capturas de `docs/capturas/`, las fotos oficiales remotas se reemplazaron por recortes locales sobre fondo blanco, por eso algunas tarjetas muestran una joya distinta a su nombre. Los recortes locales, el 3D y el diseño sí son los reales. Falta revisar el sitio publicado con las fotos oficiales cargando.
+
+**No probado:** Safari e iOS reales (las transiciones entre páginas y el parallax por desplazamiento son mejoras progresivas que Safari puede no mostrar, sin afectar el uso).
+
+---
+
 Fecha: 6 de diciembre de 2026. Pruebas repetidas el 7 de diciembre tras el rediseño «Marfil boutique»: 40 combinaciones de ancho sin desbordes ni errores, 32 de 32 flujos correctos, axe sin infracciones.
 
 **Entorno de las pruebas:**

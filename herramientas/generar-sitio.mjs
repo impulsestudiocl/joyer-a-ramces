@@ -275,7 +275,7 @@ function buildHome() {
   const models = L.filter(p => p.modelo3d?.activo);
   const poster = p => { const l = (p._local || [])[0]; return l ? { src: l.src, kind: l.tipo } : { src: cardImage(p).src, kind: 'oficial' } };
   const KIND = { recorte: 'Fotografía oficial, fondo retirado', render: 'Render ilustrativo', retoque: 'Imagen retocada, ilustrativa', oficial: 'Fotografía oficial' };
-  const order = ['anillo-7', 'aros-25', 'colgante-63', 'anillo-6', 'anillo-8', 'anillo-32', 'anillo-36'];
+  const order = ['anillo-7', 'aros-25', 'colgante-63', 'anillo-6', 'anillo-8', 'anillo-32'];
   models.sort((a, b) => order.indexOf(a.fuente.slug) - order.indexOf(b.fuente.slug));
   const m0 = models[0];
   const modelBtn = (p, i) => { const po = poster(p); return `<li><button type="button" class="model-pick" data-model="${i}" aria-pressed="${i === 0}" data-glb="${esc(p.modelo3d.glbLigero)}" data-hd="${esc(p.modelo3d.glb)}" data-poster="${esc(po.src)}" data-kind="${esc(KIND[po.kind] || '')}" data-href="joyas/${p.id}/" data-name="${esc(p.nombre)}"><img src="${esc(po.src.replace('.webp', '-480.webp'))}" alt="" loading="lazy" decoding="async"><span><b>${esc(p.nombre)}</b><small>${esc(metalLabel(p))}</small></span></button></li>` };

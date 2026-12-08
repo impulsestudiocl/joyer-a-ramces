@@ -1,3 +1,13 @@
+# V7 · cambio de modelos 3D (8 de diciembre de 2026)
+
+- **Modelos nuevos entregados por Alonso** (se publican tal cual, sin retocar materiales):
+  - `assets/3d/anillo-7.glb` ← Anillo_Ramces_Azul_Ultra.glb (Anillo solitario con zafiro central ovalado; también la joya protagonista de la portada).
+  - `assets/3d/anillo-6.glb` ← Ramces_anillo_violeta_Ultra_HD.glb (Anillo solitario con amatista).
+  - `assets/3d/anillo-32.glb` ← ramces_anillo_corona_lavanda.glb (Anillo corona con amatista y circón).
+  - Sus versiones `-lite.glb` (móvil) se rehicieron desde los nuevos modelos (5 % de triángulos, Meshopt, 220-370 KB), y los giros 360 de `assets/img/360/` (anillo-6, 7 y 32) se volvieron a renderizar con el visor del sitio.
+- **Sin 3D:** «Anillo forma de flor con incrustaciones de circón, bañado en rodio» (anillo-36). Se borraron `anillo-36.glb` y `anillo-36-lite.glb`, y se quitó de `data/catalogo.json`, `herramientas/construir-catalogo.py`, `herramientas/fuentes/optimizar-3d.mjs` y del estudio de la portada. Quedan 6 joyas con 3D.
+- Las imágenes ilustrativas en estuche (`assets/img/render3d/`) no cambiaron.
+
 # V7 · refinamiento de la V6 (8 de diciembre de 2026)
 
 Pedido: «mejorar en un 100 % la página». Se mantuvo el mundo visual de la V6 (obsidiana, ciruela, champán, marfil; Cormorant + Manrope) y se corrigió lo que la frenaba:

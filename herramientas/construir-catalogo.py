@@ -268,7 +268,7 @@ LABEL = {"recorte": "Fotografía oficial recortada (sin alterar la pieza)",
          "retoque": "Imagen retocada digitalmente · ilustrativa, puede diferir de la pieza real",
          "render": "Render 3D aproximado · no es una fotografía"}
 MODELS = {"anillo-6": ("anillo-6", "01"), "anillo-7": ("anillo-7", "02"), "anillo-8": ("anillo-8", "03"),
-          "anillo-32": ("anillo-32", "04"), "anillo-36": ("anillo-36", None), "aros-25": ("aros-25", None), "colgante-63": ("colgante-63", None)}
+          "anillo-32": ("anillo-32", "04"), "aros-25": ("aros-25", None), "colgante-63": ("colgante-63", None)}
 FEATURED = ["anillo-7", "anillo-36", "aros", "colgante-63", "pulsera-7", "anillo-6", "conjunto-6", "aros-25", "anillo-32", "colgante-69", "anillos-12", "pulsera-8"]
 
 

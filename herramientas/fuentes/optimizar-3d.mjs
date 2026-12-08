@@ -51,7 +51,6 @@ const jobs=[
  ['anillo-7',()=>fromMeshJS('02'),'real3d/02.js'],
  ['anillo-8',()=>fromMeshJS('03'),'real3d/03.js'],
  ['anillo-32',()=>io.read(path.join(SRC,'models/anillo-tiara.glb')),'models/anillo-tiara.glb'],
- ['anillo-36',()=>io.read(path.join(SRC,'models/anillo-36.glb')),'models/anillo-36.glb'],
  ['aros-25',()=>io.read(path.join(SRC,'models/aros-25.glb')),'models/aros-25.glb'],
  ['colgante-63',()=>io.read(path.join(SRC,'models/colgante-63.glb')),'models/colgante-63.glb'],
 ];

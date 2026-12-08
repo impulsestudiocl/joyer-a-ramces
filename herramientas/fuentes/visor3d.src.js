@@ -107,11 +107,16 @@ export async function mountViewer(holder, { src, hdSrc, lite = false, name = 'jo
     const box = new Box3().setFromObject(obj); const size = box.getSize(new Vector3()); const c = box.getCenter(new Vector3());
     obj.position.sub(c);
     const r = Math.max(size.x, size.y, size.z) || 1;
-    const dist = r / (2 * Math.tan(camera.fov * Math.PI / 360)) * 1.55;
+    // encuadre por esfera envolvente: la joya cabe entera desde cualquier ángulo del giro de 360°,
+    // también en lienzos verticales (se usa el campo de visión menor entre el vertical y el horizontal)
+    const radius = size.length() / 2 || r;
+    const vHalf = camera.fov * Math.PI / 360;
+    const hHalf = Math.atan(Math.tan(vHalf) * Math.min(1, camera.aspect || 1));
+    const dist = radius / Math.sin(Math.min(vHalf, hHalf)) * 1.08;
     camera.near = dist / 100; camera.far = dist * 20; camera.updateProjectionMatrix();
     home = new Vector3(dist * .55, dist * .32, dist * .78);
     camera.position.copy(home); controls.target.set(0, 0, 0);
-    controls.minDistance = dist * .20; controls.maxDistance = dist * 2.2; controls.update();
+    controls.minDistance = radius * 1.1; controls.maxDistance = dist * 2.2; controls.update();
     shadow.position.y = -size.y / 2 - r * .02; shadow.scale.setScalar(Math.max(size.x, size.z) * 1.6 || r);
   }
 

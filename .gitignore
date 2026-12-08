@@ -1,2 +1,11 @@
 herramientas/originales/
 node_modules/
+
+# Producción 3D: archivos pesados fuera del repositorio público (maestros .blend, respaldos, renders, fotos de referencia)
+produccion-3d/modelos-maestros/
+produccion-3d/respaldos-3d/
+produccion-3d/renders/
+produccion-3d/referencias/
+produccion-3d/tmp/
+*.blend1
+produccion-3d/entregas/

@@ -1,3 +1,12 @@
+# V7 · reconstrucción del catálogo 3D en Blender (8 de diciembre de 2026)
+
+- **Modelos:** los 7 GLB de `assets/3d/` y sus versiones `-lite` se reconstruyeron en Blender a partir de las fotos oficiales de cada ficha. Antes pesaban de 24 a 38 MB; ahora pesan de 0,09 a 1,6 MB.
+- **Peso:** el peso modelado cuadra con el de la ficha, salvo en anillo-7 (≈ 6,2 g frente a 4,5 g, explicado en el informe).
+- **Imágenes:** póster y giro 360 de anillo-6, 7, 8 y 32 rehechos con los modelos nuevos.
+- **Visor:** encuadre por esfera envolvente en `assets/js/visor3d.js` y en su fuente.
+- **anillo-36:** su GLB se reconstruyó, pero la ficha sigue sin 3D (`modelo3d: null`).
+- **Documentación:** detalle, partes estimadas y respaldos en `produccion-3d/INFORME-FINAL.md` y `produccion-3d/REGISTRO-3D.md`. Los maestros `.blend`, los renders y los respaldos quedan fuera del repositorio (`.gitignore`).
+
 # V7 · cambio de modelos 3D (8 de diciembre de 2026)
 
 - **Modelos nuevos entregados por Alonso** (se publican tal cual, sin retocar materiales):

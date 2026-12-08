@@ -75,7 +75,7 @@ export async function openGift({ ocasion = '' } = {}) {
       return `<label class="choice${S.pic ? ' pic' : ''}"><input type="${S.multi ? 'checkbox' : 'radio'}" name="g" value="${esc(v)}" ${checked ? 'checked' : ''}><span>${S.pic ? media(S.cats ? v : m, data, S) : ''}${esc(l)}</span></label>`;
     }).join('');
     const c = chips();
-    body.innerHTML = `${top()}<div class="gift-step${dir < 0 ? ' back' : ''}">${c.length && step ? `<div class="gift-summary" aria-label="Tus respuestas">${c.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}<p class="eyebrow">Paso ${step + 1} de ${STEPS.length}</p><h3 id="gq">${esc(S.t)}</h3><p class="muted">${esc(S.s)}</p>
+    body.innerHTML = `${top()}<div class="gift-step${dir < 0 ? ' back' : ''}">${c.length && step ? `<div class="gift-summary" aria-label="Tus respuestas">${c.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}<p class="gift-step-n">Paso ${step + 1} de ${STEPS.length}</p><h3 id="gq">${esc(S.t)}</h3><p class="muted">${esc(S.s)}</p>
       <fieldset class="field" aria-labelledby="gq" style="margin-top:16px"><div class="${S.pic ? `tiles-grid${S.o.length <= 3 ? ' wide' : ''}` : 'choice-grid'}">${opts}</div></fieldset>
       <div class="gift-nav"><button class="btn outline sm" type="button" data-back ${step ? '' : 'disabled'}>← Atrás</button><button class="btn sm" type="button" data-next>${step === STEPS.length - 1 ? 'Ver sugerencias' : (S.multi || S.k === 'piedra' ? 'Siguiente' : 'Omitir')} →</button></div></div>`;
     $('input', body)?.focus({ preventScroll: true });
@@ -90,7 +90,7 @@ export async function openGift({ ocasion = '' } = {}) {
       results = data.list.map(p => [score(p, b), p]).filter(x => x[0]).sort((x, y) => y[0].s - x[0].s).slice(0, 6);
     }
     const c = chips();
-    body.innerHTML = `${top()}<div class="gift-step"><p class="eyebrow">Sugerencias del catálogo real</p><h3>${results.length ? `Encontramos ${results.length === 1 ? 'una joya' : results.length + ' joyas'} para ti` : 'No encontramos coincidencias'}</h3>
+    body.innerHTML = `${top()}<div class="gift-step"><h3>${results.length ? `Encontramos ${results.length === 1 ? 'una joya' : results.length + ' joyas'} para ti` : 'No encontramos coincidencias'}</h3>
       ${c.length ? `<div class="gift-summary">${c.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : '<p class="muted">Sin filtros</p>'}${relaxed && results.length ? '<p class="muted">No hubo coincidencias exactas, así que mostramos alternativas cercanas.</p>' : ''}
       <p class="notice">${a.presupuesto ? `Tu presupuesto (${esc(label('presupuesto', a.presupuesto))}) se incluirá en la consulta. ` : ''}Como la tienda no publica precios, no podemos asegurar que estas piezas se ajusten a un monto: la joyería te lo confirmará por WhatsApp.</p>
       <div class="gift-results">${results.map(([r, p], i) => cardHTML(p, i, { compare: false }).replace('</h3>', `</h3>${r.why.length ? `<p class="why">Coincide en: ${esc(r.why.slice(0, 3).join(' · '))}</p>` : ''}`)).join('')}</div>

@@ -1,3 +1,19 @@
+# V7 · refinamiento de la V6 (8 de diciembre de 2026)
+
+Pedido: «mejorar en un 100 % la página». Se mantuvo el mundo visual de la V6 (obsidiana, ciruela, champán, marfil; Cormorant + Manrope) y se corrigió lo que la frenaba:
+
+- **Titulares limpios:** se quitaron los 16 rótulos pequeños en mayúsculas sobre los titulares («Colecciones», «Asistente de regalos», «Capítulo I»…) y los numerales romanos decorativos. Los titulares hablan solos. Se mantiene «Paso N de 7» en el asistente porque informa.
+- **Portada:** el rótulo «Joyería · Pasaje Matte, Santiago» pasa a ser una sublínea útil bajo el titular («Joyería en el Pasaje Matte, centro de Santiago. Más de 36 años en el rubro.»). Se quitó la columna de cifras del costado del hero porque repetía la franja de cifras de «La joyería».
+- **Joya protagonista:** al entrar ya se ven la escena oscura, el titular y el anillo; antes había una pantalla color piedra vacía de casi una altura completa.
+- **Plata:** la pieza destacada ahora llena sus dos filas; antes quedaba un hueco bajo su nombre.
+- **Legibilidad:** ningún texto de interfaz queda bajo 11 px (antes había etiquetas de 9 px).
+- **WhatsApp con la voz de la casa:** botones y botón flotante en tinta con aro champán en vez de verde; el icono identifica la acción.
+- **Ficha:** los nombres largos ya no ocupan cinco renglones; en móvil la ruta de navegación cabe en una línea.
+- **Móvil:** cada tarjeta tiene una sola vía a WhatsApp (antes dos).
+- **Detalles del navegador:** barra de desplazamiento, cursor de texto, selección sobre fondos oscuros y cifras tabulares con la paleta.
+
+Archivos: `herramientas/generar-sitio.mjs`, `assets/css/ramces.css` (bloque 16 al final), `assets/js/regalos.js` y las páginas regeneradas.
+
 # V6 + Ultra 3D (7 de diciembre de 2026)
 
 Se integró el paquete «Ramces Ultra 3D» entregado por Alonso:

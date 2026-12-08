@@ -1,6 +1,0 @@
-RAMCE'S — ULTRA 3D
-Instalación: extrae el ZIP y copia la carpeta assets sobre la carpeta assets del repositorio actual, aceptando reemplazar los archivos existentes. Conserva todos los demás archivos, incluidos los modelos -lite.glb. Luego publica los cambios mediante GitHub Desktop.
-Contiene únicamente los siete GLB HD reemplazados, tres módulos JS modificados y el informe geométrico. No es una copia completa del sitio.
-En escritorio, el visor interactivo abre la versión Ultra HD por defecto. En teléfonos y equipos con memoria limitada, carga la versión ligera; en las fichas y en el estudio se puede solicitar HD. La sección de desplazamiento cinematográfico mantiene su versión ligera para no cargar cientos de MB al visitar la portada.
-Los modelos se refinaron mediante subdivisión de aristas e interpolación de normales, con corrección geométrica limitada en superficies metálicas. Las facetas de las gemas se conservaron. Se ajustaron materiales, resolución del visor, iluminación y acercamiento. Las representaciones siguen siendo aproximadas, no son escaneos de joyas reales.
-Los GLB fueron comprobados estructuralmente, incluidos los índices y recuentos de triángulos. Los módulos JS pasaron la validación de sintaxis. No se garantiza rendimiento en todos los equipos; la versión Ultra HD consume más memoria y ancho de banda.

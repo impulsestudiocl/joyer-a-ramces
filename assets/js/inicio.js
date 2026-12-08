@@ -79,6 +79,7 @@ function protagonista() {
   const s = $('#protagonista'); if (!s) return;
   const sprite = $('.protag-sprite', s), marks = $$('[data-at]', s);
   let viewer = null, last = 0, light = '';
+  if (matchMedia('(max-width:640px)').matches) { protagCompact(s, sprite, marks); return }
   const paint = p => {
     last = p;
     const turns = p * 16 * 1.25, k = ((Math.floor(turns) % 16) + 16) % 16;
@@ -112,6 +113,27 @@ function protagonista() {
   io.observe(s);
 }
 
+/* Móvil: la joya protagonista en una sola pantalla (sin el tramo largo guiado por scroll).
+   La secuencia 360° gira sola mientras se ve y se puede arrastrar. */
+function protagCompact(s, sprite, marks) {
+  s.classList.add('static', 'compact');
+  [['--a', 1], ['--z', 0], ['--l', 0], ['--c', 0], ['--p', 1]].forEach(([k, v]) => s.style.setProperty(k, v));
+  marks.forEach(m => m.classList.add('on'));
+  let f = 0, x0 = null, f0 = 0, timer = null;
+  const paint = () => { const k = ((Math.round(f) % 16) + 16) % 16; sprite.style.backgroundPosition = `${(k % 4) * 100 / 3}% ${Math.floor(k / 4) * 100 / 3}%` };
+  sprite.style.touchAction = 'pan-y';
+  sprite.addEventListener('pointerdown', e => { x0 = e.clientX; f0 = f; clearInterval(timer); timer = null });
+  sprite.addEventListener('pointermove', e => { if (x0 == null) return; f = f0 + (e.clientX - x0) / 16; paint() });
+  const up = () => { x0 = null };
+  sprite.addEventListener('pointerup', up); sprite.addEventListener('pointercancel', up);
+  paint();
+  if (reduceMotion.matches || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([e]) => {
+    clearInterval(timer); timer = null;
+    if (e.isIntersecting && x0 == null) timer = setInterval(() => { f += 1; paint() }, 170);
+  }, { threshold: .3 }).observe(s);
+}
+
 /* ---------- 6. Estudio Ramce’s: selector de joyas, luz, giro, pantalla completa y foto ↔ 3D ---------- */
 function estudio() {
   const st = $('#estudioStage'); if (!st) return;
@@ -120,7 +142,7 @@ function estudio() {
   let cur = 0, viewer = null, busy = false, ultra = !lite;
   const hd = document.createElement('button'); hd.type = 'button'; hd.dataset.estHd = ''; hd.textContent = 'Ultra HD'; hd.setAttribute('aria-pressed', String(ultra)); const hdGroup = document.createElement('div'); hdGroup.className = 'seg'; hdGroup.append(hd); tools.append(hdGroup);
   const D = () => picks[cur].dataset;
-  const setLabel = () => { label.textContent = st.classList.contains('mode-3d') ? `${D().name} · representación digital aproximada, arrastra para girar` : `${D().kind} · el modelo 3D es una representación digital aproximada` };
+  const setLabel = () => { label.textContent = st.classList.contains('mode-3d') ? 'Vista 3D aproximada · arrastra para girar' : D().kind };
   const progress = f => { $('small', loader).textContent = `Cargando modelo ${Math.round(f * 100)}%` };
   const setView = mode => {
     st.classList.toggle('mode-3d', mode === '3d');

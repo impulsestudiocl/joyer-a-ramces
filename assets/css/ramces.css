@@ -1310,3 +1310,111 @@ input,textarea{caret-color:var(--gold-deep)}
   .card-meta{letter-spacing:.12em}
   .stage .img-label{letter-spacing:.1em}
 }
+
+/* ---------- 17. V8 · Móvil sencillo ----------
+   Menos controles a la vista (un botón «Ajustes» en el visor 3D), textos de ayuda cortos que no tapan la joya,
+   rótulos pequeños en minúscula en lugar de mayúsculas espaciadas y una portada más corta en el teléfono. */
+
+/* Visor 3D de la ficha: botón de ajustes + panel (en escritorio el panel se ve siempre, como antes) */
+.controls3d{left:12px;top:12px;max-width:calc(100% - 84px);flex-direction:column;align-items:flex-start;gap:8px}
+.controls3d .v3-toggle{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px 0 13px;border-radius:99px;border:1px solid rgba(245,238,228,.16);background:rgba(14,10,12,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--on-dark);font:500 .84rem/1 var(--sans);letter-spacing:.01em;text-transform:none;box-shadow:none}
+.controls3d .v3-toggle svg{width:18px;height:18px}
+.controls3d .v3-toggle[aria-expanded=true]{background:#fff;color:var(--ink);border-color:#fff}
+.v3-panel{display:none;flex-direction:column;gap:2px;min-width:210px;padding:6px;border-radius:16px;background:rgba(14,10,12,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.controls3d.open .v3-panel{display:flex}
+.controls3d .v3-panel>button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:44px;padding:0 12px;border-radius:10px;background:none;color:var(--on-dark);box-shadow:none;font:500 .9rem/1 var(--sans);letter-spacing:.01em;text-transform:none;text-align:left}
+.controls3d .v3-panel>button[hidden]{display:none}
+.controls3d .v3-panel>button[aria-pressed]::after{content:"";width:30px;height:18px;border-radius:99px;background:rgba(245,238,228,.2) radial-gradient(circle 7px at 9px 50%,#fff 98%,transparent) no-repeat;transition:background .3s}
+.controls3d .v3-panel>button[aria-pressed=true]{background:none;color:var(--on-dark)}
+.controls3d .v3-panel>button[aria-pressed=true]::after{background:var(--champagne) radial-gradient(circle 7px at 21px 50%,#fff 98%,transparent) no-repeat}
+.controls3d .v3-panel .light-switch{display:flex;margin-top:4px;padding:3px;border-radius:99px;background:rgba(255,255,255,.08);box-shadow:none}
+.controls3d .v3-panel .light-switch button{flex:1;min-height:34px;padding:0 8px;background:none;color:var(--on-dark);box-shadow:none;font:500 .82rem/1 var(--sans);letter-spacing:0;text-transform:none}
+.controls3d .v3-panel .light-switch button[aria-pressed=true]{background:#fff;color:var(--ink)}
+@media (min-width:981px){
+  .controls3d{left:16px;top:16px;flex-direction:row;max-width:calc(100% - 90px)}
+  .controls3d .v3-toggle{display:none}
+  .v3-panel,.controls3d.open .v3-panel{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;min-width:0;padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .controls3d .v3-panel>button{width:auto;min-height:36px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.9);color:var(--ink);box-shadow:var(--shadow-sm);font:600 .66rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+  .controls3d .v3-panel>button[aria-pressed]::after{display:none}
+  .controls3d .v3-panel>button[aria-pressed=true]{background:var(--ink);color:#fff}
+  .controls3d .v3-panel .light-switch{margin:0;background:rgba(255,255,255,.9);box-shadow:var(--shadow-sm)}
+  .controls3d .v3-panel .light-switch button{color:var(--ink);font:600 .66rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+  .controls3d .v3-panel .light-switch button[aria-pressed=true]{background:var(--ink);color:#fff}
+}
+
+@media (max-width:640px){
+  /* Ficha: rótulo de la imagen pequeño y de una línea; en 3D, una pista breve sin fondo sobre el selector */
+  .stage .img-label{padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.86);font:500 .74rem/1.2 var(--sans);letter-spacing:.01em;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 84px)}
+  .stage.mode-3d .img-label,.stage.mode-3d:has(.view-switch) .img-label{bottom:72px;padding:0;background:none;color:rgba(245,238,228,.72);font-size:.76rem;max-width:calc(100% - 32px)}
+  .view-switch{bottom:14px}
+  .view-switch button{min-height:40px;padding:0 18px;font:500 .86rem/1 var(--sans);letter-spacing:.01em;text-transform:none;gap:8px}
+  .stage-tools{right:12px;top:12px}
+  .stage-tools button{width:42px;height:42px}
+
+  /* Ficha: un botón principal y dos secundarios; «¿Está disponible?» ya lo cubre WhatsApp */
+  .cta-stack [data-wa-intent=disponibilidad]{display:none}
+  .cta-stack .cta-row{grid-template-columns:1fr}
+  .cta-stack .cta-row:last-child{grid-template-columns:1fr 1fr}
+  .cta-stack .cta-row:last-child .btn{min-height:46px;padding:0 10px;gap:8px;font-size:.74rem;letter-spacing:.04em;text-transform:none;font-weight:500}
+  .info .code{font-size:.82rem}
+  .specs th{font:500 .82rem/1.5 var(--sans);letter-spacing:.01em;text-transform:none}
+  .acc summary{font:500 .98rem/1.3 var(--sans);letter-spacing:.01em;text-transform:none;padding:18px 0}
+  .verify{font-size:.82rem}
+
+  /* Rótulos: en minúscula y sin espaciado ancho */
+  .card-meta,.tag,.tile-txt small,.tile-cta,.mp-txt small,.hc-cap small,.protag-specs small,.metal-fig figcaption,.chapter-fig figcaption,.frame .cap,.footer h2,.field label,.field legend,.filters summary,.estudio-label,.seg button,.gift-step-n,.gift-top .gift-count,.search-hint,.mega h2,.mega-card small,.compare-table th{letter-spacing:.01em;text-transform:none}
+  .card-meta{font-size:.74rem;font-weight:500}
+  .tile-txt small{font-size:.78rem;font-weight:500}
+  .footer h2{font-size:.82rem}
+  .link{font-size:.8rem;letter-spacing:.06em}
+  .btn{letter-spacing:.1em}
+  .topbar{display:none}
+
+  /* Tarjetas: la tarjeta lleva a la ficha; fuera los botones extra (WhatsApp sigue en el botón flotante y en cada ficha) */
+  .card-quick,.card-actions{display:none}
+  .card-body{gap:4px}
+
+  /* Portada: sin marca de agua ni contador; protagonista en una pantalla; metales sin cifra gigante */
+  .hc-mark,.hero-count,.hc-note{display:none}
+  .protag.compact{height:auto}
+  .protag.compact .protag-sticky{position:relative;height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;gap:18px;padding:64px var(--gutter) 56px}
+  .protag.compact .protag-head{position:static;opacity:1;transform:none}
+  .protag.compact .protag-head h2{font-size:2rem}
+  .protag.compact .protag-stage{width:min(72vw,300px);opacity:1;transform:none}
+  .protag.compact .protag-specs{position:static;width:100%;transform:none;display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .protag.compact .protag-specs li{opacity:1;transform:none;padding:10px 0}
+  .protag.compact .protag-specs li:nth-child(n+5){display:none}
+  .protag.compact .protag-specs b{font-size:1.2rem}
+  .protag.compact .protag-cta{position:static;width:100%;opacity:1;transform:none;pointer-events:auto;grid-template-columns:1fr}
+  .protag.compact .protag-progress{display:none}
+  .metal-word{display:none}
+  .metal-sec{padding:64px 0}
+  .metal-intro{margin-bottom:36px;gap:18px}
+  .metal-fig{width:72%;margin-inline:auto}
+  .colecciones{padding:64px 0 48px}
+  .seleccion{padding:56px 0 64px}
+  .regalos{padding:64px 0}
+  .regalos-note{font-size:.76rem}
+
+  /* Estudio 3D: elegir joya en una fila deslizable; la luz se ajusta desde la ficha */
+  .estudio{padding:64px 0}
+  .estudio-tools .seg:has([data-est-light]){display:none}
+  .estudio-label{font-size:.74rem}
+  .model-picks{display:flex;overflow-x:auto;gap:8px;margin:22px calc(-1*var(--gutter)) 18px;padding:0 var(--gutter) 4px;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+  .model-picks::-webkit-scrollbar{display:none}
+  .model-picks li{flex:0 0 auto;width:min(62vw,240px);scroll-snap-align:start}
+  .model-pick small{display:none}
+  .estudio-grid>*{min-width:0}
+
+  /* Historia: sin las cifras repetidas, menos aire */
+  .historia{padding:64px 0 48px}
+  .hist-lead{margin-bottom:48px}
+  .chapters{gap:56px;margin-bottom:48px}
+  .facts{display:none}
+
+  /* Pie: colecciones y ayuda en dos columnas */
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px 20px}
+  .footer-grid>div:first-child,.footer-grid>div:last-child{grid-column:1/-1}
+}
+/* Pista del visor 3D: frase corta en minúscula también en escritorio */
+.stage.mode-3d .img-label{font:500 .8rem/1.3 var(--sans);letter-spacing:.01em;text-transform:none;white-space:nowrap}

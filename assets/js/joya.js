@@ -54,16 +54,22 @@ function gallery(p) {
     });
     stage.addEventListener('pointerleave', () => stage.classList.remove('zooming'));
   } else img.addEventListener('click', () => lightbox(items, idx, p));
-  $('#expandBtn')?.addEventListener('click', () => lightbox(items, idx, p));
+  // en 3D el mismo botón pasa a pantalla completa (antes había dos iconos iguales)
+  $('#expandBtn')?.addEventListener('click', e => stage.classList.contains('mode-3d') ? toggleFullscreen(stage, e.currentTarget) : lightbox(items, idx, p));
 
   /* ---- 3D bajo demanda ---- */
   if (!p.modelo3d?.activo) return;
-  const loader = $('#loader3d'), ctr = $('#controls3d'), bPhoto = $('#photoMode'), b3d = $('#mode3d');
+  const loader = $('#loader3d'), ctr = $('#controls3d'), bPhoto = $('#photoMode'), b3d = $('#mode3d'), tgl = $('#v3Toggle'), expand = $('#expandBtn');
+  // un solo botón «Ajustes» agrupa reencuadre, giro, Ultra HD y luz (en escritorio el panel se ve siempre)
+  const panel = on => { ctr.classList.toggle('open', on); tgl.setAttribute('aria-expanded', on) };
+  tgl.addEventListener('click', () => panel(!ctr.classList.contains('open')));
+  document.addEventListener('pointerdown', e => { if (ctr.classList.contains('open') && !ctr.contains(e.target)) panel(false) });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && ctr.classList.contains('open')) { panel(false); tgl.focus() } });
   let viewer = null, loading = null, holder = null;
   async function set3d(on) {
     bPhoto.setAttribute('aria-pressed', !on); b3d.setAttribute('aria-pressed', on);
     if (!on) {
-      stage.classList.remove('mode-3d'); ctr.hidden = true; loader.classList.remove('show');
+      stage.classList.remove('mode-3d'); ctr.hidden = true; panel(false); loader.classList.remove('show'); expand.setAttribute('aria-label', 'Ampliar imagen');
       viewer?.dispose(); viewer = null; holder?.remove(); holder = null; loading = null;
       return;
     }
@@ -80,10 +86,11 @@ function gallery(p) {
       if (!stage.classList.contains('mode-3d')) { v.dispose(); return }
       viewer = v; loader.classList.remove('show'); holder.classList.add('ready'); ctr.hidden = false;
       $('[data-v3=hd]', ctr).hidden = !lite; $('[data-v3=hd]', ctr).setAttribute('aria-pressed', !lite);
-      label.textContent = 'Representación 3D aproximada · arrastra para girar, pellizca o usa la rueda para acercar';
+      label.textContent = 'Vista 3D aproximada · arrastra para girar'; expand.setAttribute('aria-label', 'Pantalla completa');
+      holder.addEventListener('pointerdown', () => { label.textContent = 'Vista 3D aproximada' }, { once: true });
     }).catch(err => {
       console.warn(err); loader.classList.remove('show'); holder?.remove(); holder = null;
-      if (p.modelo3d.sprite360) { sprite(stage, url(p.modelo3d.sprite360), p.nombre); label.textContent = 'Vista 360° alternativa (tu dispositivo no permite WebGL) · arrastra para girar'; }
+      if (p.modelo3d.sprite360) { sprite(stage, url(p.modelo3d.sprite360), p.nombre); label.textContent = 'Vista 360° aproximada · arrastra para girar'; }
       else { stage.classList.remove('mode-3d'); bPhoto.setAttribute('aria-pressed', true); b3d.setAttribute('aria-pressed', false); toast('Tu dispositivo no permite mostrar el modelo 3D. Te mostramos las fotografías.') }
     });
   }
@@ -96,7 +103,6 @@ function gallery(p) {
   });
   ctr.addEventListener('click', async e => {
     const b = e.target.closest('[data-v3]'); if (!b || !viewer) return;
-    if (b.dataset.v3 === 'fs') { toggleFullscreen(stage, b); return }
     const a = b.dataset.v3;
     if (a === 'reset') viewer.reset();
     if (a === 'rotate') { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); viewer.autoRotate(on) }

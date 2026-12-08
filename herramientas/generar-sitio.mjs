@@ -51,6 +51,7 @@ const ICONS = {
   truck: '<path d="M2.5 6.5h11v9.5h-11zM13.5 10h4l3 3.2v2.8h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
   sparkle: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
   instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6"/>',
+  sliders: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/>'
 };
 const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${Object.entries(ICONS).map(([k, v]) => `<symbol id="i-${k}" viewBox="0 0 24 24">${v}</symbol>`).join('')}</defs></svg>`;
@@ -293,11 +294,11 @@ function buildHome() {
         <div class="seg" role="group" aria-label="Iluminación del estudio"><button type="button" data-est-light="calida" aria-pressed="false">Cálida</button><button type="button" data-est-light="neutra" aria-pressed="true">Neutra</button><button type="button" data-est-light="fria" aria-pressed="false">Fría</button></div>
         <div class="seg"><button type="button" data-est-rotate aria-pressed="true" aria-label="Giro automático">${icon('sparkle')}<span>Giro</span></button><button type="button" data-est-fs aria-label="Pantalla completa">${icon('expand')}</button></div>
       </div>
-      <p class="estudio-label" id="estudioLabel">${esc(KIND[poster(m0).kind])} · el modelo 3D es una representación digital aproximada</p>
+      <p class="estudio-label" id="estudioLabel">${esc(KIND[poster(m0).kind])}</p>
     </div>
     <div class="estudio-copy">
       <h2 id="t-3d" class="split-title">Gira la joya antes de <em>visitarnos</em></h2>
-      <p class="lead"><span data-count="3d">${n3d}</span> piezas tienen un modelo 3D que puedes girar, acercar y ver con luz cálida, neutra o fría. Son <strong>representaciones digitales aproximadas</strong>: la pieza real puede variar en medidas, color y acabado.</p>
+      <p class="lead"><span data-count="3d">${n3d}</span> piezas tienen un modelo 3D que puedes girar y acercar. Son <strong>representaciones digitales aproximadas</strong>: la pieza real puede variar en medidas, color y acabado.</p>
       <ul class="model-picks" aria-label="Elegir joya del estudio">${models.map(modelBtn).join('')}</ul>
       <a class="link" id="estudioLink" href="joyas/${m0.id}/">Abrir la ficha de esta joya</a>
     </div>
@@ -345,7 +346,7 @@ function buildHome() {
 </section>
 
 <section class="seleccion" aria-label="Selección">
-  <div class="shell">${railHTML('', 'Selección <em>Ramce’s</em>', 'Piezas elegidas del catálogo oficial. Toca «Vista rápida» para verlas sin salir de aquí.', destacados.map((p, i) => cardHTML(p, i, { compare: false })).join(''), { fill: 'destacados', link: '<a class="link" href="catalogo/?extra=' + encodeURIComponent('Selección Ramce’s') + '">Ver todas</a>' })}</div>
+  <div class="shell">${railHTML('', 'Selección <em>Ramce’s</em>', 'Piezas elegidas del catálogo oficial.', destacados.map((p, i) => cardHTML(p, i, { compare: false })).join(''), { fill: 'destacados', link: '<a class="link" href="catalogo/?extra=' + encodeURIComponent('Selección Ramce’s') + '">Ver todas</a>' })}</div>
 </section>
 ${protag}
 <section class="metal-sec oro" aria-labelledby="t-oro">

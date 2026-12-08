@@ -98,7 +98,9 @@ export async function mountViewer(holder, { src, hdSrc, lite = false, name = 'jo
   const stageGroup = new Group(); scene.add(stageGroup);
   const shTex = shadowTexture();
   const shadow = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false }));
-  shadow.rotation.x = -Math.PI / 2; scene.add(shadow);
+  shadow.rotation.x = -Math.PI / 2; shTex.colorSpace = SRGBColorSpace; scene.add(shadow);
+  // la sombra solo se ve desde arriba y se desvanece al mirar de lado (antes, desde abajo parecía un disco que cortaba la joya)
+  const shadeShadow = () => { const d = camera.position.distanceTo(controls.target) || 1, e = (camera.position.y - shadow.position.y) / d; shadow.visible = e > .04; shadow.material.opacity = Math.min(1, Math.max(0, (e - .04) * 2.6)); };
 
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   let model = null, home = null, disposed = false, raf = 0, hd = !lite || src === hdSrc;
@@ -140,7 +142,7 @@ export async function mountViewer(holder, { src, hdSrc, lite = false, name = 'jo
     raf = requestAnimationFrame(tick);
     if (!visible || document.hidden) return;
     if (!reduceMotion) lerpLights(.06); else lerpLights(1);
-    controls.update(); renderer.render(scene, camera);
+    controls.update(); shadeShadow(); renderer.render(scene, camera);
   }
   controls.addEventListener('start', () => { controls.autoRotate = false; holder.dispatchEvent(new CustomEvent('v3:interact')); });
 

@@ -32,7 +32,7 @@ function gallery(p) {
     if (stage.classList.contains('mode-3d')) set3d(false);
     img.style.opacity = 0;
     const next = new Image(); next.referrerPolicy = 'no-referrer'; next.src = it.src;
-    const swap = () => { img.src = it.src; img.className = it.cut ? '' : 'cover'; img.alt = `${p.nombre} — ${it.label}`; label.textContent = it.label; requestAnimationFrame(() => img.style.opacity = 1) };
+    const swap = () => { if (idx !== k || stage.classList.contains('mode-3d')) return; img.src = it.src; img.className = it.cut ? '' : 'cover'; img.alt = `${p.nombre} — ${it.label}`; label.textContent = it.label; requestAnimationFrame(() => img.style.opacity = 1) };
     next.decode ? next.decode().then(swap, swap) : (next.onload = swap);
     $$('.thumbs [data-g]').forEach((b, i) => b.setAttribute('aria-current', i === k));
   };
@@ -43,7 +43,7 @@ function gallery(p) {
   // deslizar en móvil para cambiar imagen
   let x0 = null;
   stage.addEventListener('touchstart', e => { if (!stage.classList.contains('mode-3d')) x0 = e.touches[0].clientX }, { passive: true });
-  stage.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) show((idx + (dx < 0 ? 1 : -1) + items.length) % items.length) });
+  stage.addEventListener('touchend', e => { if (x0 == null || stage.classList.contains('mode-3d')) { x0 = null; return } const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) show((idx + (dx < 0 ? 1 : -1) + items.length) % items.length) });
   // zoom con lupa (escritorio)
   if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     img.addEventListener('click', () => { stage.classList.toggle('zooming'); lens.style.backgroundImage = `url("${items[idx]?.big}")` });
@@ -74,7 +74,7 @@ function gallery(p) {
       return;
     }
     stage.classList.remove('zooming');
-    stage.classList.add('mode-3d'); loader.classList.add('show'); $('#loaderText').textContent = 'Preparando estudio 3D…';
+    stage.classList.add('mode-3d'); label.textContent = 'Vista 3D aproximada'; loader.classList.add('show'); $('#loaderText').textContent = 'Preparando estudio 3D…';
     holder = document.createElement('div'); holder.className = 'viewer3d'; stage.append(holder);
     const lite = innerWidth < 820 || (navigator.deviceMemory && navigator.deviceMemory <= 4);
     loading = import('./visor3d.js').then(m => m.mountViewer(holder, {

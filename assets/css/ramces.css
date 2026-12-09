@@ -1834,3 +1834,42 @@ html.mv .h9-title em .ch{animation:chIn 1.1s var(--ease) forwards;animation-dela
 /* rendimiento: el esqueleto y el anillo de carga no se animan cuando no se ven */
 .card-media:has(img.main.loaded) .skeleton{display:none}
 .loader3d:not(.show) .ring{animation:none}
+
+/* =========================================================================
+   19. V9.1 · CELULAR OPTIMIZADO (todas las animaciones, en versión liviana)
+   ========================================================================= */
+@media (max-width:760px){
+  /* se recuperan en celular: solo transform/opacity, baratos para la GPU */
+  html.mv .aur.a1{animation:aur1 30s ease-in-out infinite alternate}
+  html.mv .aur.a2{animation:aur2 34s ease-in-out infinite alternate}
+  html.mv .aur.a3{display:none}
+  html.mv .h9-orbit .o1{animation:spin 50s linear infinite}
+  html.mv .seal-rot{animation:spin 30s linear infinite}
+  html.mv .ac9-media img{animation:levitate 9s ease-in-out infinite;animation-delay:calc(var(--i)*-2s)}
+  .sparks{display:block}
+  .aur{will-change:auto}
+  /* textos al pie de las fotos: debajo de la joya, sin taparla */
+  .metal-fig{aspect-ratio:auto;padding-bottom:34px}
+  .metal-fig::before{inset:0 4% 34px}
+  .metal-fig img{width:58%;margin:6% auto 0}
+  .metal-fig figcaption{position:static;margin-top:12px;font-size:.66rem;letter-spacing:.12em;line-height:1.5}
+  .chapter-fig{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;padding:28px 18px 14px}
+  .chapter-fig img{width:58%;max-height:none;margin:0 0 14px}
+  .chapter-fig figcaption{position:static;font-size:.66rem;letter-spacing:.12em;text-align:center}
+  /* botones: caben en una línea aun con texto ampliado */
+  .btn{letter-spacing:.06em;padding:12px 20px;min-height:52px;height:auto;line-height:1.2;text-align:center}
+  .cta-stack .btn,.cta-row .btn{font-size:.74rem}
+  /* toques: respuesta inmediata al presionar */
+  .btn:active,.ac9:active,.mcat:active,.occ:active,.card-visual:active,.hero-dot:active{transform:scale(.97);transition:transform .15s}
+  .card-media:active img.main{transform:scale(1.03)}
+  /* acordeón: indica que se desliza y ocupa bien la pantalla */
+  .accord{scroll-padding-inline:var(--gutter)}
+  .ac9,.accord .ac9:hover,.accord:hover .ac9,.accord:not(:hover) .ac9:first-child{flex-basis:78vw}
+  html.mv .accord .ac9[data-reveal=rise]:not(.in){transform:translateX(60px)}
+  /* hero: titular y miniaturas más cómodos */
+  .h9 .hero-dots{gap:8px}
+  .h9 .hero-dot{width:44px;height:44px}
+  .h9-bar{padding-bottom:max(18px,env(safe-area-inset-bottom))}
+}
+@media (max-width:380px){.h9-title{font-size:2.15rem}.h9-stage{width:min(38vh,70vw)}}
+@media (max-width:760px){html.mv .aur.a1,html.mv .aur.a2{animation:none}}

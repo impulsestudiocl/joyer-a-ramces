@@ -1,4 +1,4 @@
-/* Portada V6 «Cinematográfica»: hero con luz por joya, colecciones, joya protagonista guiada por scroll,
+/* Portada V9 «Medianoche y nácar» (sobre la base V6): hero con luz por joya, colecciones, joya protagonista guiada por scroll,
    Estudio Ramce’s (3D bajo demanda), carruseles y relato. Nada bloquea el desplazamiento nativo. */
 import { $, $$, catalog, cardHTML, rail, reveal, reduceMotion, url, toast, toggleFullscreen } from './nucleo.js';
 import { scenes, onScrub, seg } from './escena.js';
@@ -30,8 +30,8 @@ export async function start() {
 
 /* ---------- 1. Hero cinematográfico ---------- */
 function hero() {
-  const h = $('.hero-c'); if (!h) return;
-  const scenesEl = $$('.hc-scene', h), caps = $$('.hc-cap', h), dots = $$('.hero-dot', h), pause = $('.hero-pause', h), counter = $('.hero-count b', h);
+  const h = $('.h9'); if (!h) return;
+  const scenesEl = $$('.h9-scene', h), caps = $$('.hc-cap', h), dots = $$('.hero-dot', h), pause = $('.hero-pause', h), counter = $('.hero-count b', h);
   requestAnimationFrame(() => h.classList.add('in'));
   const DUR = 7000; let i = 0, timer, paused = reduceMotion.matches;
   h.style.setProperty('--dur', DUR + 'ms');
@@ -50,7 +50,7 @@ function hero() {
   pause?.addEventListener('click', () => setPaused(!paused));
   setPaused(paused);
   document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else schedule() });
-  const stage = $('.hc-stage', h);
+  const stage = $('.h9-stage', h);
   stage.addEventListener('pointerenter', () => clearTimeout(timer)); stage.addEventListener('pointerleave', schedule);
   // deslizar para cambiar de joya en pantallas táctiles
   let x0 = null;

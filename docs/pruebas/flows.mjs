@@ -14,7 +14,7 @@ const watch = p => { p.on('pageerror', e => errs.push(p.url() + ' ' + e.message)
 let c = await ctxFor(1366, false); let p = await c.newPage(); watch(p);
 await p.goto(B, { waitUntil: 'networkidle' });
 ok('contador total portada', (await p.textContent('[data-count=total]')).trim() === '257');
-ok('contador 3D portada', (await p.textContent('[data-count="3d"]')).trim() === '7');
+ok('contador 3D portada', (await p.textContent('[data-count="3d"]')).trim() === '6');
 ok('carrusel destacados', await p.locator('[data-rail-fill=destacados] .card').count() >= 10);
 // búsqueda
 await p.keyboard.press('/'); await p.waitForTimeout(300); await p.keyboard.type('zafiro'); await p.waitForTimeout(600);

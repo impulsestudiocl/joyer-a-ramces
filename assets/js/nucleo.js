@@ -500,5 +500,27 @@ export function init() {
   // enlaces de WhatsApp genéricos con texto dinámico
   $$('[data-wa-text]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openWa(a.dataset.waText) }));
   $$('.split-title').forEach(splitWords);
+  heroTitle();
   reveal();
+  import('./movimiento.js').then(m => m.motion()).catch(err => console.warn('Movimiento', err));
+}
+
+/* Titular del hero V9: letra por letra (el texto real queda en .visually-hidden) */
+function heroTitle() {
+  $$('.h9-title .ln').forEach((ln, l) => {
+    let i = 0;
+    const walk = n => [...n.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(w => {
+          if (!w) return; if (/^\s+$/.test(w)) { f.append(' '); return }
+          const word = document.createElement('span'); word.className = 'wd';
+          [...w].forEach(ch => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = ch; s.style.setProperty('--c', l * 9 + i++); word.append(s) });
+          f.append(word);
+        });
+        c.replaceWith(f);
+      } else if (c.nodeType === 1) walk(c);
+    });
+    walk(ln);
+  });
 }

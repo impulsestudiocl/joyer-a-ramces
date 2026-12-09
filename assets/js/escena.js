@@ -1,5 +1,6 @@
 /* RAMCE'S V6 — motor de escenas por desplazamiento (sin dependencias).
    · [data-reveal="up|mask|zoom|blur|fade"]  aparición al entrar en pantalla (lo gestiona reveal() en nucleo.js)
+   · [data-drift="-.3"]                       desplazamiento horizontal según el scroll (palabras gigantes)
    · [data-speed="0.1"]                       parallax suave: se desplaza en Y según su posición en la pantalla
    · [data-scrub]                             sección fija: publica --p (0→1) según el avance dentro de ella
    · [data-scrub-words]                       el texto se ilumina palabra por palabra al leerlo
@@ -7,7 +8,7 @@
    Con «reducir movimiento» no hay parallax y las secciones fijas muestran su estado final. */
 import { $$, reduceMotion } from './nucleo.js';
 
-const items = { speed: [], scrub: [], words: [] };
+const items = { speed: [], drift: [], scrub: [], words: [] };
 const visible = new Set();
 let ticking = false, vh = innerHeight;
 
@@ -21,6 +22,11 @@ function update() {
     const r = el.getBoundingClientRect();
     const off = (r.top + r.height / 2 - vh / 2) * el._speed;
     el.style.translate = `0 ${off.toFixed(1)}px`;
+  }
+  for (const el of items.drift) {
+    if (!visible.has(el)) continue;
+    const r = el.getBoundingClientRect();
+    el.style.translate = `${((r.top + r.height / 2 - vh / 2) * el._drift).toFixed(1)}px 0`;
   }
   for (const s of items.scrub) {
     if (!visible.has(s.el)) continue;
@@ -59,6 +65,7 @@ export function scenes() {
   // parallax
   if (!reduceMotion.matches && io) {
     $$('[data-speed]').forEach(el => { el._speed = parseFloat(el.dataset.speed) || 0; items.speed.push(el); io.observe(el) });
+    $$('[data-drift]').forEach(el => { el._drift = parseFloat(el.dataset.drift) || 0; items.drift.push(el); io.observe(el) });
   }
   // texto que se ilumina palabra por palabra
   $$('[data-scrub-words]').forEach(el => {

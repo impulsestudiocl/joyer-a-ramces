@@ -84,7 +84,7 @@ ${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n<meta property="
 <meta property="og:locale" content="es_CL">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-${ogImg ? `<meta property="og:image" content="${esc(ogImg)}">\n<meta name="twitter:card" content="summary_large_image">\n` : ''}<meta name="theme-color" content="#120b0f">
+${ogImg ? `<meta property="og:image" content="${esc(ogImg)}">\n<meta name="twitter:card" content="summary_large_image">\n` : ''}<meta name="theme-color" content="#0a0c14">
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="${root}assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${root}assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -204,7 +204,7 @@ const storeLD = () => ({
   sameAs: [cfg.instagram, cfg.sitioOficial]
 });
 
-/* ================= PORTADA (V6 «Cinematográfica») ================= */
+/* ================= PORTADA (V9 «Medianoche y nácar») ================= */
 /* Luz ambiental por joya del hero: el color acompaña a cada pieza (no altera la fotografía) */
 const GLOW = { 'aros-24': '#c9a063', 'colgante-63': '#8fa6c9', 'pulsera-7': '#d8b676', 'aros-25': '#c2834a', 'colgante-62': '#a98bc2', 'anillo-38': '#9fb0c8' };
 const cutSrc = (slug, root = '') => ({ src: `${root}assets/img/oficial-recortado/${slug}.webp`, set: `${root}assets/img/oficial-recortado/${slug}-480.webp 480w, ${root}assets/img/oficial-recortado/${slug}.webp 1000w` });
@@ -220,13 +220,14 @@ function buildHome() {
   /* ---- 1. Hero ---- */
   const scenes = heroP.map((p, i) => {
     const slug = p.fuente.slug, c = cutSrc(slug);
-    return `<figure class="hc-scene${i === 0 ? ' active' : ''}" data-glow="${GLOW[slug] || '#c9a063'}" aria-hidden="${i !== 0}">
-        <div class="hc-jewel"><img src="${c.src}" srcset="${c.set}" sizes="(max-width:640px) 78vw, (max-width:1180px) 52vh, 60vh" alt="${esc(p.nombre)}" width="1000" height="1000" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span class="hc-sheen" aria-hidden="true" style="-webkit-mask-image:url(assets/img/oficial-recortado/${slug}-480.webp);mask-image:url(assets/img/oficial-recortado/${slug}-480.webp)"></span></div>
-        <div class="hc-reflect" aria-hidden="true"><img src="${cutSrc(slug).src.replace('.webp', '-480.webp')}" alt="" loading="lazy" decoding="async"></div>
+    return `<figure class="h9-scene${i === 0 ? ' active' : ''}" data-glow="${GLOW[slug] || '#c9a063'}" aria-hidden="${i !== 0}">
+        <div class="h9-jewel"><img src="${c.src}" srcset="${c.set}" sizes="(max-width:640px) 70vw, (max-width:1180px) 46vh, 52vh" alt="${esc(p.nombre)}" width="1000" height="1000" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span class="h9-sheen" aria-hidden="true" style="-webkit-mask-image:url(assets/img/oficial-recortado/${slug}-480.webp);mask-image:url(assets/img/oficial-recortado/${slug}-480.webp)"></span></div>
+        <div class="h9-reflect" aria-hidden="true"><img src="${cutSrc(slug).src.replace('.webp', '-480.webp')}" alt="" loading="lazy" decoding="async"></div>
       </figure>`;
   }).join('');
   const captions = heroP.map((p, i) => `<a class="hc-cap${i === 0 ? ' active' : ''}" href="joyas/${p.id}/" ${i ? 'tabindex="-1" aria-hidden="true"' : ''}><small>${esc(p.categoria)} · ${esc(metalLabel(p))}</small><span>${esc(p.nombre)}</span></a>`).join('');
-  const dots = heroP.map((p, i) => `<button class="hero-dot" type="button" aria-label="Escena ${i + 1}: ${esc(p.nombre)}" aria-current="${i === 0}"><i></i></button>`).join('');
+  const dots = heroP.map((p, i) => `<button class="hero-dot" type="button" aria-label="Escena ${i + 1}: ${esc(p.nombre)}" aria-current="${i === 0}"><img src="assets/img/oficial-recortado/${p.fuente.slug}-480.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" pathLength="1"/></svg><i></i></button>`).join('');
+  const ribbon = ['Oro 18k', 'Plata 925', 'Pasaje Matte', 'Más de 36 años en el rubro', 'Hechuras especiales', 'Santiago centro', 'Regalos que se recuerdan'].map(t => `<span>${t}</span><i>✦</i>`).join('');
   const mark = [...'RAMCE’S'].map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join('');
 
   /* ---- 2. Colecciones (mosaico asimétrico) ---- */
@@ -235,14 +236,19 @@ function buildHome() {
     Aros: { a: 'aro', tone: 'obs', slug: 'aros-24' }, Pulseras: { a: 'pul', tone: 'ivory', slug: 'pulsera-7' },
     Relojes: { a: 'rel', tone: 'mist' }, Cadenas: { a: 'cad', tone: 'sand' }, Conjuntos: { a: 'con', tone: 'blush' }, Piochas: { a: 'pio', tone: 'champ2' }
   };
-  const tiles = CATS.map((c, i) => {
-    const t = TILE[c] || { a: '', tone: 'ivory' }; const n = count(p => p.categoria === c);
-    const img = t.slug ? (() => { const s = cutSrc(t.slug); return `<img class="cut" src="${s.src.replace('.webp', '-480.webp')}" srcset="${s.set}" sizes="(max-width:640px) 60vw, 30vw" alt="" loading="lazy" decoding="async">` })()
-      : (() => { const th = catThumb(c, root); return `<img class="photo" src="${esc(th.src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` })();
-    return `<a class="tile tile-${t.a} tone-${t.tone}" href="catalogo/?cat=${encodeURIComponent(c)}" data-reveal="mask" style="--d:${i % 4}">
-      <span class="tile-media">${img}</span><span class="tile-glow" aria-hidden="true"></span>
-      <span class="tile-txt"><small data-count="${esc(c)}" data-suffix="piezas" data-one="pieza">${n} ${n === 1 ? 'pieza' : 'piezas'}</small><b>${esc(c)}</b><em>${esc(CAT_DESC[c] || '')}</em><span class="tile-cta">Explorar ${icon('arrow-r')}</span></span>
+  const MAIN4 = ['Colgantes', 'Anillos', 'Aros', 'Pulseras'];
+  const tiles = MAIN4.filter(c => CATS.includes(c)).map((c, i) => {
+    const t = TILE[c]; const n = count(p => p.categoria === c); const s2 = cutSrc(t.slug);
+    return `<a class="ac9 ac9-${t.a}" href="catalogo/?cat=${encodeURIComponent(c)}" style="--i:${i}" data-reveal="rise">
+      <span class="ac9-bg" aria-hidden="true"></span>
+      <span class="ac9-media"><img src="${s2.src.replace('.webp', '-480.webp')}" srcset="${s2.set}" sizes="(max-width:640px) 60vw, 34vw" alt="" loading="lazy" decoding="async"></span>
+      <span class="ac9-vert" aria-hidden="true">${esc(c)}</span>
+      <span class="ac9-txt"><small data-count="${esc(c)}" data-suffix="piezas" data-one="pieza">${n} ${n === 1 ? 'pieza' : 'piezas'}</small><b>${esc(c)}</b><em>${esc(CAT_DESC[c] || '')}</em><span class="ac9-cta">Explorar ${icon('arrow-r')}</span></span>
     </a>`;
+  }).join('');
+  const minis = CATS.filter(c => !MAIN4.includes(c)).map((c, i) => {
+    const th = catThumb(c, root); const n = count(p => p.categoria === c);
+    return `<a class="mcat" href="catalogo/?cat=${encodeURIComponent(c)}" data-reveal="up" style="--d:${i}"><span class="mcat-img"><img${th.cut ? '' : ' class="photo"'} src="${esc(th.src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="mcat-txt"><b>${esc(c)}</b><small data-count="${esc(c)}" data-suffix="piezas" data-one="pieza">${n} ${n === 1 ? 'pieza' : 'piezas'}</small></span>${icon('arrow-r')}</a>`;
   }).join('');
 
   /* ---- 3–7. Listas ---- */
@@ -281,7 +287,7 @@ function buildHome() {
   const m0 = models[0];
   const modelBtn = (p, i) => { const po = poster(p); return `<li><button type="button" class="model-pick" data-model="${i}" aria-pressed="${i === 0}" data-glb="${esc(p.modelo3d.glbLigero)}" data-hd="${esc(p.modelo3d.glb)}" data-poster="${esc(po.src)}" data-kind="${esc(KIND[po.kind] || '')}" data-href="joyas/${p.id}/" data-name="${esc(p.nombre)}"><img src="${esc(po.src.replace('.webp', '-480.webp'))}" alt="" loading="lazy" decoding="async"><span><b>${esc(p.nombre)}</b><small>${esc(metalLabel(p))}</small></span></button></li>` };
   const estudio = m0 ? `
-<section class="estudio" id="estudio" aria-labelledby="t-3d">
+<section class="estudio" id="estudio" aria-labelledby="t-3d" data-sparkle="6">
   <div class="shell estudio-grid">
     <div class="estudio-stage" id="estudioStage" data-light="neutra">
       <span class="estudio-spot" aria-hidden="true"></span><span class="estudio-floor" aria-hidden="true"></span>
@@ -321,27 +327,35 @@ function buildHome() {
     </article>` }).join('');
 
   const main = `
-<section class="hero-c" data-tone="dark" aria-label="Presentación">
-  <div class="hc-ambient" aria-hidden="true"><span class="hc-glow"></span><span class="hc-beam"></span><span class="hc-vignette"></span></div>
-  <p class="hc-mark" aria-hidden="true">${mark}</p>
-  <div class="hc-stage">${scenes}</div>
-  <div class="hc-copy">
-        <h1 class="split-title">Oro 18k y plata, <em>para los momentos que se quedan</em></h1>
-    <p class="hc-sub" data-reveal="up">Joyería en el Pasaje Matte, centro de Santiago. Más de 36 años en el rubro.</p>
-    <div class="hero-ctas" data-reveal="up" style="--d:4"><a class="btn light" href="catalogo/">Explorar el catálogo</a><button class="btn outline light" type="button" data-open-gift>${icon('gift')} Buscar un regalo</button></div>
+<section class="h9" data-tone="dark" aria-label="Presentación">
+  <div class="h9-sky" aria-hidden="true"><span class="aur a1"></span><span class="aur a2"></span><span class="aur a3"></span><span class="h9-glow"></span><canvas class="h9-dust"></canvas><span class="h9-vig"></span></div>
+  <div class="h9-grid">
+    <div class="h9-copy">
+      <h1 class="h9-title"><span class="visually-hidden">Oro 18k y plata, para los momentos que se quedan</span><span class="ln" aria-hidden="true">Oro 18k y plata,</span><span class="ln" aria-hidden="true"><em>para los momentos</em></span><span class="ln" aria-hidden="true"><em>que se quedan</em></span></h1>
+      <p class="h9-sub">Joyería en el Pasaje Matte, centro de Santiago. Más de 36 años en el rubro.</p>
+      <div class="hero-ctas"><a class="btn gold-fill" href="catalogo/"><span>Explorar el catálogo</span>${icon('arrow-r')}</a><button class="btn outline light" type="button" data-open-gift>${icon('gift')} Buscar un regalo</button></div>
+    </div>
+    <div class="h9-stage">
+      <svg class="h9-orbit" viewBox="0 0 600 600" aria-hidden="true"><defs><linearGradient id="h9g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4e6c2"/><stop offset=".5" stop-color="#c9a66b" stop-opacity=".5"/><stop offset="1" stop-color="#f4e6c2" stop-opacity=".1"/></linearGradient></defs><g class="o1"><ellipse cx="300" cy="300" rx="286" ry="286" pathLength="1"/><circle cx="300" cy="14" r="4"/></g><g class="o2"><ellipse cx="300" cy="300" rx="250" ry="250" pathLength="1"/><circle cx="550" cy="300" r="2.6"/></g></svg>
+      <span class="h9-pedestal" aria-hidden="true"></span>
+      ${scenes}
+    </div>
   </div>
-  <div class="hc-bar">
+  <div class="h9-bar">
     <div class="hc-caps" aria-live="polite">${captions}</div>
-    <a class="hc-scroll" href="#colecciones" aria-label="Bajar a las colecciones"><span>Desliza</span><i aria-hidden="true"></i></a>
     <div class="hero-controls"><span class="hero-count" aria-hidden="true"><b>01</b> / ${String(heroP.length).padStart(2, '0')}</span><div class="hero-dots">${dots}</div><button class="hero-pause" type="button" aria-pressed="false" aria-label="Pausar escenas"></button></div>
   </div>
+  <a class="h9-scroll" href="#colecciones" aria-label="Bajar a las colecciones"><i aria-hidden="true"></i></a>
   <p class="hc-note">Fotografías oficiales · fondo retirado digitalmente</p>
 </section>
 
-<section class="colecciones" id="colecciones" aria-labelledby="t-cats">
+<div class="ribbon" aria-hidden="true"><div class="ribbon-track">${ribbon}${ribbon}</div></div>
+
+<section class="colecciones" id="colecciones" aria-labelledby="t-cats" data-sparkle="5">
   <div class="shell">
     <header class="sec-head"><div><h2 id="t-cats" class="split-title">Encuentra tu <em>pieza</em></h2></div><p class="muted" data-reveal="up">Ocho colecciones publicadas por la tienda, de los santos en plata a los relojes. <a class="link" href="catalogo/">Ver las <span data-count="total">${total}</span> joyas</a></p></header>
-    <div class="mosaic">${tiles}</div>
+    <div class="accord">${tiles}</div>
+    <div class="mcats">${minis}</div>
   </div>
 </section>
 
@@ -349,7 +363,8 @@ function buildHome() {
   <div class="shell">${railHTML('', 'Selección <em>Ramce’s</em>', 'Piezas elegidas del catálogo oficial.', destacados.map((p, i) => cardHTML(p, i, { compare: false })).join(''), { fill: 'destacados', link: '<a class="link" href="catalogo/?extra=' + encodeURIComponent('Selección Ramce’s') + '">Ver todas</a>' })}</div>
 </section>
 ${protag}
-<section class="metal-sec oro" aria-labelledby="t-oro">
+<section class="metal-sec oro" aria-labelledby="t-oro" data-sparkle="6">
+  <div class="drift" aria-hidden="true"><span data-drift="-.35">Oro 18k ✦ Oro 18k ✦ Oro 18k ✦ Oro 18k ✦</span></div>
   <div class="shell">
     <div class="metal-intro">
       <span class="metal-word" aria-hidden="true" data-speed="-.12">18k</span>
@@ -360,7 +375,8 @@ ${protag}
   </div>
 </section>
 ${estudio}
-<section class="metal-sec plata" aria-labelledby="t-plata">
+<section class="metal-sec plata" aria-labelledby="t-plata" data-sparkle="6">
+  <div class="drift" aria-hidden="true"><span data-drift=".35">Plata 925 ✦ Plata 925 ✦ Plata 925 ✦ Plata 925 ✦</span></div>
   <div class="shell">
     <div class="metal-intro flip">
       <span class="metal-word" aria-hidden="true" data-speed="-.12">925</span>
@@ -371,7 +387,7 @@ ${estudio}
   </div>
 </section>
 
-<section class="regalos" aria-labelledby="t-gift">
+<section class="regalos" aria-labelledby="t-gift" data-sparkle="8">
   <div class="shell">
     <header class="sec-head light"><div><h2 id="t-gift" class="split-title">Un regalo que <em>se recuerda</em></h2></div><div><p data-reveal="up">Elige la ocasión y responde unas preguntas con imágenes. Te sugerimos piezas reales del catálogo y puedes enviarlas por WhatsApp para confirmar precio y disponibilidad.</p><button class="btn light" type="button" data-open-gift data-reveal="up">${icon('gift')} Empezar el asistente</button></div></header>
     <div class="occs">${occ}</div>
@@ -382,6 +398,7 @@ ${estudio}
 <section class="historia" id="historia" aria-labelledby="t-hist">
   <div class="shell">
     <h2 id="t-hist" class="visually-hidden">Oficio en el centro de Santiago</h2>
+    <svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sealPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><g class="seal-rot"><text><textPath href="#sealPath">MÁS DE 36 AÑOS EN EL RUBRO ✦ PASAJE MATTE ✦ SANTIAGO ✦ </textPath></text></g><circle cx="100" cy="100" r="54"/><text class="seal-c" x="100" y="114" text-anchor="middle">R</text></svg>
     <p class="hist-lead" data-scrub-words>Desde el Pasaje Matte, en pleno centro de Santiago, Ramce’s acompaña regalos, compromisos y recuerdos. Más de 36 años en el rubro, entre oro 18k, plata y hechuras especiales.</p>
     <div class="chapters">${chapterHTML}</div>
     <div class="facts" data-reveal="up"><div><b data-countup="36" data-prefix="+">+36</b><span>años en el rubro, según el sitio oficial</span></div><div><b>18k</b><span>oro, junto a piezas de plata 925</span></div><div><b data-count="total" data-countup="${total}">${total}</b><span>joyas publicadas en el catálogo</span></div><div><b>344</b><span>local en Pasaje Matte, Ahumada 341</span></div></div>
@@ -416,7 +433,7 @@ ${estudio}
 </section>`;
   const h0 = cfg.heroRecortes[0];
   write('index.html', page({
-    root, path: '', current: 'inicio', bodyAttrs: 'class="has-hero" data-page="inicio"', extra: `<link rel="preload" as="image" href="assets/img/oficial-recortado/${h0}.webp" imagesrcset="${cutSrc(h0).set}" imagesizes="(max-width:640px) 78vw, (max-width:1180px) 52vh, 60vh" fetchpriority="high">\n`,
+    root, path: '', current: 'inicio', bodyAttrs: 'class="has-hero v9" data-page="inicio"', extra: `<link rel="preload" as="image" href="assets/img/oficial-recortado/${h0}.webp" imagesrcset="${cutSrc(h0).set}" imagesizes="(max-width:640px) 70vw, (max-width:1180px) 46vh, 52vh" fetchpriority="high">\n`,
     title: `${cfg.nombre} · Joyas de oro 18k y plata en Santiago centro`,
     desc: `Catálogo de ${total} joyas de oro 18k y plata de Ramce’s Joyería, Pasaje Matte (Ahumada 341, Santiago). Consulta precio y disponibilidad por WhatsApp.`,
     image: 'assets/img/oficial-recortado/aros-24.webp',

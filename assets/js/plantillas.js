@@ -122,16 +122,33 @@ export function productHTML(p, { root = '', related = [], fechaTexto = '' } = {}
    son una guía de Ramce’s para elegir, no una clasificación publicada por la tienda. */
 export const OCASIONES = ['Cumpleaños', 'Fiestas', 'Galas y eventos', 'Aniversario y pareja', 'Compromiso', 'Graduación', 'Bautizo y primera comunión', 'Nacimiento y niñez'];
 export function ocasiones(p) {
-  const st = new Set(p.estilos || []), cat = p.categoria, stones = (p.piedras || []).length > 0;
-  const rel = st.has('religioso'), kid = st.has('infantil'), adult = !rel && !kid;
+  const st = new Set(p.estilos || []), cat = p.categoria, n = norm(p.nombre), stones = (p.piedras || []).length > 0 || /perla/.test(n);
+  const has = re => re.test(n);
+  const rel = st.has('religioso') || has(/cruz|cristo|virgen|santo|santa |san benito|espiritu|sagrado|escapulario|caravaca|divino/);
+  const baby = st.has('infantil') || cat === 'Piochas' || has(/bebe|nin[oa]s?\b|cigue/);
+  const kidsy = st.has('animales') || st.has('juvenil') || has(/abridor|anti estres|futbol/);
+  const men = has(/caballero|sello|barman|macizo|denario/);
+  const rustic = has(/envejecid/);
+  const engage = cat === 'Anillos' && stones && !rustic && has(/solitario|tu y yo|lady|chaton/);
+  const studs = has(/abridor|anti estres/);
   const o = [];
-  if (!rel) o.push('Cumpleaños');
-  if (adult && ['Aros', 'Pulseras', 'Anillos', 'Conjuntos', 'Cadenas', 'Relojes'].includes(cat) && (stones || st.has('juvenil') || st.has('símbolos') || st.has('animales') || st.has('romántico') || p.metal === 'oro')) o.push('Fiestas');
-  if (adult && !st.has('animales') && !st.has('juvenil') && (stones || cat === 'Piochas' || (p.metal === 'oro' && ['Aros', 'Conjuntos', 'Pulseras'].includes(cat)))) o.push('Galas y eventos');
-  if (adult && (st.has('romántico') || (cat === 'Anillos' && stones) || st.has('personalizable'))) o.push('Aniversario y pareja');
-  if (adult && cat === 'Anillos' && stones && !st.has('animales') && !st.has('juvenil')) o.push('Compromiso');
-  if (adult && (st.has('clásico') || st.has('juvenil') || cat === 'Relojes' || cat === 'Pulseras')) o.push('Graduación');
-  if (rel || (kid && cat !== 'Relojes')) o.push('Bautizo y primera comunión');
-  if (kid || (st.has('personalizable') && !rel)) o.push('Nacimiento y niñez');
+  // Cumpleaños: casi todo, salvo lo religioso, lo de bebé y piezas con destino propio
+  if (!rel && cat !== 'Piochas' && !has(/birrete|prendedor|bebe/)) o.push('Cumpleaños');
+  // Fiestas: piezas llamativas para lucir (brillo, color o diseño alegre)
+  if (!rel && !baby && !men && !engage && !studs && !rustic && !st.has('animales') && !has(/cintillo|huella|perrito/) && (['Aros', 'Anillos', 'Pulseras', 'Conjuntos'].includes(cat) && (stones || st.has('juvenil') || has(/colores|flor|estrella|luna|corona|corazon|margarita|guitarra|avion/))
+      || (cat === 'Relojes' && (st.has('juvenil') || has(/ochentero/))))) o.push('Fiestas');
+  // Galas: elegancia formal (piedras o perlas, sin motivos infantiles, juveniles ni rústicos)
+  if (!rel && !baby && !kidsy && !men && !rustic && !engage && !st.has('símbolos') && !st.has('tradición chilena') && stones
+      && (cat !== 'Relojes' || has(/dama/))) o.push('Galas y eventos');
+  // Aniversario y pareja: motivos románticos
+  if (!rel && !baby && !studs && (st.has('romántico') || has(/coraz|tu y yo|infinito/))) o.push('Aniversario y pareja');
+  // Compromiso: solo anillos de compromiso (solitarios, tú y yo, lady y chatón con piedra)
+  if (engage) o.push('Compromiso');
+  // Graduación: piezas clásicas y duraderas
+  if (!baby && !rel && !st.has('animales') && (has(/birrete|graduaci|sello|punto de luz/) || cat === 'Relojes' || ((cat === 'Pulseras' || cat === 'Cadenas') && st.has('clásico') && !has(/colgante/)))) o.push('Graduación');
+  // Bautizo y primera comunión: medallas, cruces y figuras religiosas (no anillos de adulto)
+  if (rel && !['Anillos', 'Aros'].includes(cat) && !st.has('símbolos') && !has(/^cadena (espiga|modelo turbillon)|cara de cristo|expedito|barbara|dali|san benito/)) o.push('Bautizo y primera comunión');
+  // Nacimiento y niñez
+  if (baby) o.push('Nacimiento y niñez');
   return o;
 }

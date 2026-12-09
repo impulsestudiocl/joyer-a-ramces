@@ -1,5 +1,5 @@
 /* RAMCE'S V9 «Medianoche y nácar» — capa de movimiento común a todas las páginas (sin dependencias).
-   · Telón de entrada con el logotipo (solo portada, una vez por sesión)
+   · Telón de entrada con el logotipo (al cargar la portada y al recargar cualquier página)
    · Hilo dorado de avance de lectura
    · Halo que sigue al cursor, botones «magnéticos» e inclinación 3D de tarjetas (solo ratón)
    · Destellos ✦ en las secciones con [data-sparkle="n"]
@@ -21,8 +21,11 @@ export function motion() {
 
 /* ---------- Telón de entrada ---------- */
 function intro() {
-  if (document.body.dataset.page !== 'inicio') return;
-  try { if (sessionStorage.getItem('ramces:intro')) return; sessionStorage.setItem('ramces:intro', '1') } catch { return }
+  // V9.2: aparece cada vez que se carga o recarga la portada, y en las demás páginas al recargarlas
+  // o al entrar directo (no al pasar de una página a otra dentro del sitio).
+  const nav = performance.getEntriesByType?.('navigation')[0]?.type || 'navigate';
+  const inside = document.referrer && new URL(document.referrer, location.href).origin === location.origin;
+  if (document.body.dataset.page !== 'inicio' && nav !== 'reload' && inside) return;
   const el = document.createElement('div'); el.className = 'intro'; el.setAttribute('aria-hidden', 'true');
   el.innerHTML = `<p class="intro-mark">${[...'RAMCE’S'].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('')}</p><span class="intro-line"></span><small>Joyería · Santiago</small>`;
   document.body.append(el);

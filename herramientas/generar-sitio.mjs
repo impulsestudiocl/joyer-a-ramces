@@ -457,14 +457,13 @@ function buildCatalog() {
     <h1 id="pageTitle">Todas las joyas</h1>
     <p class="lead">${all.length} piezas publicadas por la tienda. Los precios no se publican en línea: consúltalos por WhatsApp.</p>
     <div class="cat-strip" id="catStrip" aria-label="Categorías">${CATS.map(c => `<a class="chip" href="?cat=${encodeURIComponent(c)}">${esc(c)}</a>`).join('')}</div>
-    <div class="cat-strip occ-strip" id="occStrip" aria-label="Ocasiones"><span class="occ-label">Para</span>${OCASIONES.map(o => `<a class="chip" href="?ocasion=${encodeURIComponent(o)}">${esc(o)}</a>`).join('')}</div>
   </div>
 </section>
 <div class="toolbar">
   <div class="shell">
     <div class="search-inline">${icon('search')}<input id="q" type="search" placeholder="Buscar en el catálogo" aria-label="Buscar en el catálogo" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list"><div class="suggest" id="suggest" role="listbox" hidden></div></div>
     <label class="visually-hidden" for="orden">Ordenar</label>
-    <select class="input" id="orden"><option value="recomendados">Recomendados</option><option value="recientes">Más recientes</option><option value="nombre">Nombre A–Z</option><option value="precio-asc">Precio: menor a mayor</option><option value="precio-desc">Precio: mayor a menor</option></select>
+    <select class="input" id="orden"><option value="recomendados">Recomendados</option><option value="recientes">Más recientes</option><option value="nombre">Nombre A–Z</option><option value="precio-asc">Precio: menor a mayor</option><option value="precio-desc">Precio: mayor a menor</option><optgroup label="Ocasión">${OCASIONES.map(o => `<option value="occ:${esc(o)}">${esc(o)}</option>`).join('')}</optgroup></select>
     <button class="btn outline sm filter-open" id="openFilters" type="button" aria-expanded="false" aria-controls="filters">Filtros</button>
   </div>
 </div>
@@ -730,9 +729,9 @@ ${miniSprite}
     <div class="s-tools">
       <label class="s-search">${icon('search')}<input id="sQ" type="search" placeholder="Buscar por nombre, piedra o código" aria-label="Buscar joyas" autocomplete="off"></label>
       <div class="s-metal" role="group" aria-label="Metal"><button type="button" data-metal="" aria-pressed="true">Todo</button><button type="button" data-metal="oro" aria-pressed="false">Oro</button><button type="button" data-metal="plata" aria-pressed="false">Plata</button></div>
+      <label class="s-sel"><span class="vh">Ocasión</span><select id="sOcc"><option value="">Todas las ocasiones</option>${OCASIONES.map(o => `<option value="${esc(o)}">${esc(o)} (${count(p => ocasiones(p).includes(o))})</option>`).join('')}</select></label>
     </div>
     <div class="s-chips" role="group" aria-label="Categorías">${chips}</div>
-    <div class="s-chips s-occ" role="group" aria-label="Ocasión"><span>Para</span><button type="button" class="chip" data-occ="" aria-pressed="true">Toda ocasión</button>${OCASIONES.map(o => `<button type="button" class="chip" data-occ="${esc(o)}" aria-pressed="false">${esc(o)} <span>${count(p => ocasiones(p).includes(o))}</span></button>`).join('')}</div>
     <p class="s-count" id="sCount" aria-live="polite">${all.length} joyas</p>
     <ul class="s-grid" id="sGrid">
 ${cards}

@@ -19,9 +19,9 @@
     more.textContent = 'Ver más joyas (' + (n - shown) + ' restantes)';
   }
   function press(group, btn) { group.forEach(function (b) { b.setAttribute('aria-pressed', b === btn); }); }
-  var chips = [].slice.call(document.querySelectorAll('.chip[data-cat]')), occs = [].slice.call(document.querySelectorAll('.chip[data-occ]')), metals = [].slice.call(document.querySelectorAll('[data-metal]')).filter(function (b) { return b.tagName === 'BUTTON'; });
+  var chips = [].slice.call(document.querySelectorAll('.chip[data-cat]')), sel = document.getElementById('sOcc'), metals = [].slice.call(document.querySelectorAll('[data-metal]')).filter(function (b) { return b.tagName === 'BUTTON'; });
   chips.forEach(function (b) { b.addEventListener('click', function () { cat = b.dataset.cat; shown = PAGE; press(chips, b); apply(); }); });
-  occs.forEach(function (b) { b.addEventListener('click', function () { occ = b.dataset.occ; shown = PAGE; press(occs, b); apply(); }); });
+  sel.addEventListener('change', function () { occ = sel.value; shown = PAGE; apply(); });
   metals.forEach(function (b) { b.addEventListener('click', function () { metal = b.dataset.metal; shown = PAGE; press(metals, b); apply(); }); });
   var t; input.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { q = input.value; shown = PAGE; apply(); }, 120); });
   more.addEventListener('click', function () { shown += PAGE; apply(); });

@@ -91,14 +91,13 @@
     <h1 id="pageTitle">Todas las joyas</h1>
     <p class="lead">257 piezas publicadas por la tienda. Los precios no se publican en línea: consúltalos por WhatsApp.</p>
     <div class="cat-strip" id="catStrip" aria-label="Categorías"><a class="chip" href="?cat=Anillos">Anillos</a><a class="chip" href="?cat=Aros">Aros</a><a class="chip" href="?cat=Cadenas">Cadenas</a><a class="chip" href="?cat=Colgantes">Colgantes</a><a class="chip" href="?cat=Conjuntos">Conjuntos</a><a class="chip" href="?cat=Piochas">Piochas</a><a class="chip" href="?cat=Pulseras">Pulseras</a><a class="chip" href="?cat=Relojes">Relojes</a></div>
-    <div class="cat-strip occ-strip" id="occStrip" aria-label="Ocasiones"><span class="occ-label">Para</span><a class="chip" href="?ocasion=Cumplea%C3%B1os">Cumpleaños</a><a class="chip" href="?ocasion=Fiestas">Fiestas</a><a class="chip" href="?ocasion=Galas%20y%20eventos">Galas y eventos</a><a class="chip" href="?ocasion=Aniversario%20y%20pareja">Aniversario y pareja</a><a class="chip" href="?ocasion=Compromiso">Compromiso</a><a class="chip" href="?ocasion=Graduaci%C3%B3n">Graduación</a><a class="chip" href="?ocasion=Bautizo%20y%20primera%20comuni%C3%B3n">Bautizo y primera comunión</a><a class="chip" href="?ocasion=Nacimiento%20y%20ni%C3%B1ez">Nacimiento y niñez</a></div>
   </div>
 </section>
 <div class="toolbar">
   <div class="shell">
     <div class="search-inline"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Buscar en el catálogo" aria-label="Buscar en el catálogo" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list"><div class="suggest" id="suggest" role="listbox" hidden></div></div>
     <label class="visually-hidden" for="orden">Ordenar</label>
-    <select class="input" id="orden"><option value="recomendados">Recomendados</option><option value="recientes">Más recientes</option><option value="nombre">Nombre A–Z</option><option value="precio-asc">Precio: menor a mayor</option><option value="precio-desc">Precio: mayor a menor</option></select>
+    <select class="input" id="orden"><option value="recomendados">Recomendados</option><option value="recientes">Más recientes</option><option value="nombre">Nombre A–Z</option><option value="precio-asc">Precio: menor a mayor</option><option value="precio-desc">Precio: mayor a menor</option><optgroup label="Ocasión"><option value="occ:Cumpleaños">Cumpleaños</option><option value="occ:Fiestas">Fiestas</option><option value="occ:Galas y eventos">Galas y eventos</option><option value="occ:Aniversario y pareja">Aniversario y pareja</option><option value="occ:Compromiso">Compromiso</option><option value="occ:Graduación">Graduación</option><option value="occ:Bautizo y primera comunión">Bautizo y primera comunión</option><option value="occ:Nacimiento y niñez">Nacimiento y niñez</option></optgroup></select>
     <button class="btn outline sm filter-open" id="openFilters" type="button" aria-expanded="false" aria-controls="filters">Filtros</button>
   </div>
 </div>

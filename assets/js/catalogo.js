@@ -5,7 +5,7 @@ import { $, $$, catalog, cardHTML, esc, norm, searchProducts, suggestionsFor, re
 const PAGE = 24;
 const FACETS = [
   { key: 'cat', label: 'Tipo de joya', get: p => [p.categoria] },
-  { key: 'ocasion', label: 'Ocasión', get: ocasiones, order: OCASIONES },
+  { key: 'ocasion', label: 'Ocasión', get: ocasiones, order: OCASIONES, hidden: true },
   { key: 'metal', label: 'Material', get: p => [p.metal === 'oro' ? 'Oro' : p.metal === 'plata' ? 'Plata' : (p.categoria === 'Relojes' ? 'Relojería' : null)].filter(Boolean) },
   { key: 'ley', label: 'Ley o quilataje', get: p => { const m = p.material || ''; return [/18k/.test(m) ? 'Oro 18k' : null, /Plata 925/.test(m) ? 'Plata 925' : null, /Plata 980/.test(m) ? 'Plata 980' : null, /rodio/.test(m) ? 'Baño de rodio' : null, /envejecido/.test(m) ? 'Plata envejecida' : null].filter(Boolean) } },
   { key: 'piedra', label: 'Piedras y detalles', get: p => p.piedras || [] },
@@ -46,7 +46,7 @@ export async function start() {
 
   function renderFilters() {
     const base = baseList();
-    filtersEl.querySelector('.facets').innerHTML = FACETS.map(F => {
+    filtersEl.querySelector('.facets').innerHTML = FACETS.filter(F => !F.hidden).map(F => {
       const counts = new Map();
       base.forEach(p => { if (match(p, F.key)) F.get(p).forEach(v => counts.set(v, (counts.get(v) || 0) + 1)) });
       const all = new Map(); data.list.forEach(p => F.get(p).forEach(v => all.set(v, (all.get(v) || 0) + 1)));
@@ -62,12 +62,6 @@ export async function start() {
       const cats = new Map(); base.forEach(p => { if (match(p, 'cat')) cats.set(p.categoria, (cats.get(p.categoria) || 0) + 1) });
       const total = base.filter(p => match(p, 'cat')).length; const sel = state.f.cat || new Set();
       strip.innerHTML = `<button class="chip" data-cat="" aria-pressed="${!sel.size}">Todas <span class="n">${total}</span></button>` + data.meta.categorias.map(c => `<button class="chip" data-cat="${esc(c)}" aria-pressed="${sel.has(c) && sel.size === 1}">${esc(c)} <span class="n">${cats.get(c) || 0}</span></button>`).join('');
-    }
-    const occ = $('#occStrip');
-    if (occ) {
-      const n = new Map(); base.forEach(p => { if (match(p, 'ocasion')) ocasiones(p).forEach(v => n.set(v, (n.get(v) || 0) + 1)) });
-      const sel = state.f.ocasion || new Set();
-      occ.innerHTML = `<span class="occ-label">Para</span><button class="chip" data-occ="" aria-pressed="${!sel.size}">Toda ocasión</button>` + OCASIONES.map(o => `<button class="chip" data-occ="${esc(o)}" aria-pressed="${sel.has(o) && sel.size === 1}">${esc(o)} <span class="n">${n.get(o) || 0}</span></button>`).join('');
     }
   }
 
@@ -94,7 +88,7 @@ export async function start() {
     more.hidden = left <= 0;
     more.querySelector('.load-bar i').style.width = current.length ? (page.length / current.length * 100) + '%' : '0';
     more.querySelector('button').textContent = `Ver ${Math.min(PAGE, left)} joyas más`;
-    renderFilters(); renderActive(); syncUrl(); reveal(grid);
+    renderFilters(); renderActive(); syncSelect(); syncUrl(); reveal(grid);
   }
   function appendMore() {
     const from = state.shown; state.shown += PAGE;
@@ -105,6 +99,9 @@ export async function start() {
     more.hidden = left <= 0;
     more.querySelector('.load-bar i').style.width = (Math.min(state.shown, current.length) / current.length * 100) + '%';
     more.querySelector('button').textContent = `Ver ${Math.min(PAGE, left)} joyas más`;
+  }
+  function syncSelect() {
+    const o = state.f.ocasion; sortSel.value = o?.size === 1 ? 'occ:' + [...o][0] : (ORDER[state.orden] ? state.orden : 'recomendados');
   }
   function syncUrl() {
     const p = new URLSearchParams();
@@ -124,11 +121,6 @@ export async function start() {
     cb.checked ? set.add(cb.value) : set.delete(cb.value);
     render();
   });
-  $('#occStrip')?.addEventListener('click', e => {
-    const b = e.target.closest('[data-occ]'); if (!b) return;
-    state.f.ocasion = b.dataset.occ ? new Set([b.dataset.occ]) : new Set(); render();
-    b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
-  });
   $('#catStrip')?.addEventListener('click', e => {
     const b = e.target.closest('[data-cat]'); if (!b) return;
     state.f.cat = b.dataset.cat ? new Set([b.dataset.cat]) : new Set(); render();
@@ -139,7 +131,12 @@ export async function start() {
     if (e.target.closest('[data-clear-q]')) { state.q = ''; input.value = ''; render() }
     const rm = e.target.closest('[data-rm]'); if (rm) { state.f[rm.dataset.rm]?.delete(rm.dataset.v); render() }
   });
-  sortSel.addEventListener('change', () => { state.orden = sortSel.value; render() });
+  sortSel.addEventListener('change', () => {
+    const v = sortSel.value;
+    if (v.startsWith('occ:')) state.f.ocasion = new Set([v.slice(4)]);
+    else { state.orden = v; state.f.ocasion = new Set() }
+    render();
+  });
   more.querySelector('button').addEventListener('click', appendMore);
   // carga progresiva automática al acercarse al final
   if ('IntersectionObserver' in window) {

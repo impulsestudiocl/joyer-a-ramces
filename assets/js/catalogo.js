@@ -1,9 +1,11 @@
 /* Catálogo: filtros dinámicos, búsqueda con autocompletado, orden, carga progresiva y estado en la URL */
+import { OCASIONES, ocasiones } from './plantillas.js';
 import { $, $$, catalog, cardHTML, esc, norm, searchProducts, suggestionsFor, resultRow, reveal, url, icon, recent } from './nucleo.js';
 
 const PAGE = 24;
 const FACETS = [
   { key: 'cat', label: 'Tipo de joya', get: p => [p.categoria] },
+  { key: 'ocasion', label: 'Ocasión', get: ocasiones, order: OCASIONES },
   { key: 'metal', label: 'Material', get: p => [p.metal === 'oro' ? 'Oro' : p.metal === 'plata' ? 'Plata' : (p.categoria === 'Relojes' ? 'Relojería' : null)].filter(Boolean) },
   { key: 'ley', label: 'Ley o quilataje', get: p => { const m = p.material || ''; return [/18k/.test(m) ? 'Oro 18k' : null, /Plata 925/.test(m) ? 'Plata 925' : null, /Plata 980/.test(m) ? 'Plata 980' : null, /rodio/.test(m) ? 'Baño de rodio' : null, /envejecido/.test(m) ? 'Plata envejecida' : null].filter(Boolean) } },
   { key: 'piedra', label: 'Piedras y detalles', get: p => p.piedras || [] },
@@ -48,10 +50,10 @@ export async function start() {
       const counts = new Map();
       base.forEach(p => { if (match(p, F.key)) F.get(p).forEach(v => counts.set(v, (counts.get(v) || 0) + 1)) });
       const all = new Map(); data.list.forEach(p => F.get(p).forEach(v => all.set(v, (all.get(v) || 0) + 1)));
-      const values = [...all.keys()].sort((a, b) => (all.get(b) - all.get(a)) || a.localeCompare(b, 'es'));
+      const values = F.order ? F.order.filter(v => all.has(v)) : [...all.keys()].sort((a, b) => (all.get(b) - all.get(a)) || a.localeCompare(b, 'es'));
       if (!values.length) return '';
       const sel = state.f[F.key] || new Set();
-      const openAttr = ['cat', 'metal'].includes(F.key) || sel.size ? ' open' : '';
+      const openAttr = ['cat', 'ocasion', 'metal'].includes(F.key) || sel.size ? ' open' : '';
       return `<details${openAttr}><summary>${F.label}</summary>${values.map(v => { const n = counts.get(v) || 0; return `<label class="check${n ? '' : ' zero'}"><input type="checkbox" data-facet="${F.key}" value="${esc(v)}" ${sel.has(v) ? 'checked' : ''}><span>${esc(v[0].toUpperCase() + v.slice(1))}</span><span class="n">${n}</span></label>` }).join('')}</details>`;
     }).join('');
     // tira de categorías con contadores
@@ -60,6 +62,12 @@ export async function start() {
       const cats = new Map(); base.forEach(p => { if (match(p, 'cat')) cats.set(p.categoria, (cats.get(p.categoria) || 0) + 1) });
       const total = base.filter(p => match(p, 'cat')).length; const sel = state.f.cat || new Set();
       strip.innerHTML = `<button class="chip" data-cat="" aria-pressed="${!sel.size}">Todas <span class="n">${total}</span></button>` + data.meta.categorias.map(c => `<button class="chip" data-cat="${esc(c)}" aria-pressed="${sel.has(c) && sel.size === 1}">${esc(c)} <span class="n">${cats.get(c) || 0}</span></button>`).join('');
+    }
+    const occ = $('#occStrip');
+    if (occ) {
+      const n = new Map(); base.forEach(p => { if (match(p, 'ocasion')) ocasiones(p).forEach(v => n.set(v, (n.get(v) || 0) + 1)) });
+      const sel = state.f.ocasion || new Set();
+      occ.innerHTML = `<span class="occ-label">Para</span><button class="chip" data-occ="" aria-pressed="${!sel.size}">Toda ocasión</button>` + OCASIONES.map(o => `<button class="chip" data-occ="${esc(o)}" aria-pressed="${sel.has(o) && sel.size === 1}">${esc(o)} <span class="n">${n.get(o) || 0}</span></button>`).join('');
     }
   }
 
@@ -115,6 +123,11 @@ export async function start() {
     const set = state.f[cb.dataset.facet] ||= new Set();
     cb.checked ? set.add(cb.value) : set.delete(cb.value);
     render();
+  });
+  $('#occStrip')?.addEventListener('click', e => {
+    const b = e.target.closest('[data-occ]'); if (!b) return;
+    state.f.ocasion = b.dataset.occ ? new Set([b.dataset.occ]) : new Set(); render();
+    b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
   });
   $('#catStrip')?.addEventListener('click', e => {
     const b = e.target.closest('[data-cat]'); if (!b) return;

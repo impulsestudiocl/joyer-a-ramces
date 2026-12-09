@@ -117,3 +117,21 @@ export function productHTML(p, { root = '', related = [], fechaTexto = '' } = {}
   </div>
 </div>`;
 }
+
+/* Ocasiones sugeridas (filtro del catálogo y de la versión simple). Se deducen del tipo de joya, estilo y piedras:
+   son una guía de Ramce’s para elegir, no una clasificación publicada por la tienda. */
+export const OCASIONES = ['Cumpleaños', 'Fiestas', 'Galas y eventos', 'Aniversario y pareja', 'Compromiso', 'Graduación', 'Bautizo y primera comunión', 'Nacimiento y niñez'];
+export function ocasiones(p) {
+  const st = new Set(p.estilos || []), cat = p.categoria, stones = (p.piedras || []).length > 0;
+  const rel = st.has('religioso'), kid = st.has('infantil'), adult = !rel && !kid;
+  const o = [];
+  if (!rel) o.push('Cumpleaños');
+  if (adult && ['Aros', 'Pulseras', 'Anillos', 'Conjuntos', 'Cadenas', 'Relojes'].includes(cat) && (stones || st.has('juvenil') || st.has('símbolos') || st.has('animales') || st.has('romántico') || p.metal === 'oro')) o.push('Fiestas');
+  if (adult && !st.has('animales') && !st.has('juvenil') && (stones || cat === 'Piochas' || (p.metal === 'oro' && ['Aros', 'Conjuntos', 'Pulseras'].includes(cat)))) o.push('Galas y eventos');
+  if (adult && (st.has('romántico') || (cat === 'Anillos' && stones) || st.has('personalizable'))) o.push('Aniversario y pareja');
+  if (adult && cat === 'Anillos' && stones && !st.has('animales') && !st.has('juvenil')) o.push('Compromiso');
+  if (adult && (st.has('clásico') || st.has('juvenil') || cat === 'Relojes' || cat === 'Pulseras')) o.push('Graduación');
+  if (rel || (kid && cat !== 'Relojes')) o.push('Bautizo y primera comunión');
+  if (kid || (st.has('personalizable') && !rel)) o.push('Nacimiento y niñez');
+  return o;
+}

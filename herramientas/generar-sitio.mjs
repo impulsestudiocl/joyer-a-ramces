@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { esc, icon, prepare, cardHTML, productHTML, cardImage, metalLabel } from '../assets/js/plantillas.js';
+import { esc, icon, prepare, cardHTML, productHTML, cardImage, metalLabel, OCASIONES, ocasiones } from '../assets/js/plantillas.js';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const cfg = JSON.parse(readFileSync(join(SITE, 'herramientas/sitio.config.json'), 'utf8'));
@@ -457,6 +457,7 @@ function buildCatalog() {
     <h1 id="pageTitle">Todas las joyas</h1>
     <p class="lead">${all.length} piezas publicadas por la tienda. Los precios no se publican en línea: consúltalos por WhatsApp.</p>
     <div class="cat-strip" id="catStrip" aria-label="Categorías">${CATS.map(c => `<a class="chip" href="?cat=${encodeURIComponent(c)}">${esc(c)}</a>`).join('')}</div>
+    <div class="cat-strip occ-strip" id="occStrip" aria-label="Ocasiones"><span class="occ-label">Para</span>${OCASIONES.map(o => `<a class="chip" href="?ocasion=${encodeURIComponent(o)}">${esc(o)}</a>`).join('')}</div>
   </div>
 </section>
 <div class="toolbar">
@@ -684,7 +685,7 @@ function buildSimple() {
     const metal = p.metal === 'oro' ? 'oro' : p.metal === 'plata' ? 'plata' : 'otro';
     const extra = (p.descripcion || []).filter(t => !/^(peso|largo|calidad|ancho|alto|medida|talla)\b/i.test(t)).slice(0, 2).join(' · ');
     const medidas = Object.entries(p.medidas || {}).filter(([, v]) => v).map(([k, v]) => `${k[0].toUpperCase() + k.slice(1)}: ${v}`).join(' · ');
-    return `<li class="s-card" data-cat="${esc(p.categoria)}" data-metal="${metal}" data-q="${esc(p._search)}">
+    return `<li class="s-card" data-cat="${esc(p.categoria)}" data-metal="${metal}" data-occ="${esc(ocasiones(p).join('|'))}" data-q="${esc(p._search)}">
   <a class="s-img${img.cut ? ' cut' : ''}" href="${esc(p._url)}">${img.src ? `<img src="${esc(img.src)}" alt="${esc(p.nombre)}" loading="lazy" decoding="async" width="400" height="400" referrerpolicy="no-referrer">` : ''}</a>
   <div class="s-body">
     <small>${esc(p.categoria)} · ${esc(metalLabel(p))}</small>
@@ -731,6 +732,7 @@ ${miniSprite}
       <div class="s-metal" role="group" aria-label="Metal"><button type="button" data-metal="" aria-pressed="true">Todo</button><button type="button" data-metal="oro" aria-pressed="false">Oro</button><button type="button" data-metal="plata" aria-pressed="false">Plata</button></div>
     </div>
     <div class="s-chips" role="group" aria-label="Categorías">${chips}</div>
+    <div class="s-chips s-occ" role="group" aria-label="Ocasión"><span>Para</span><button type="button" class="chip" data-occ="" aria-pressed="true">Toda ocasión</button>${OCASIONES.map(o => `<button type="button" class="chip" data-occ="${esc(o)}" aria-pressed="false">${esc(o)} <span>${count(p => ocasiones(p).includes(o))}</span></button>`).join('')}</div>
     <p class="s-count" id="sCount" aria-live="polite">${all.length} joyas</p>
     <ul class="s-grid" id="sGrid">
 ${cards}

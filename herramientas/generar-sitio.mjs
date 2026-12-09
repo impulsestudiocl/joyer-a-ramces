@@ -750,6 +750,7 @@ ${cards}
         <div><dt>${icon('mail')}Correo</dt><dd><a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a></dd></div>
       </dl>
       <p class="s-btns"><a class="s-btn light" href="${esc(cfg.mapaEnlace)}" target="_blank" rel="noopener">${icon('pin')}Cómo llegar</a><a class="s-btn ghost light" href="${esc(cfg.instagram)}" target="_blank" rel="noopener">${icon('instagram')}@joyeriaramces</a></p>
+      <div class="s-map"><iframe src="${esc(cfg.mapaEmbed)}" title="Mapa: ${esc(cfg.direccion.calle)}, ${esc(cfg.direccion.comuna)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
     </div>
   </section>
 </main>

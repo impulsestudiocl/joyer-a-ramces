@@ -94,3 +94,6 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
   .s-metal{flex:1}
   .s-metal button{flex:1}
 }
+.s-map{margin-top:24px;border-radius:12px;overflow:hidden;background:#1a1f33;aspect-ratio:16/7;min-height:260px}
+.s-map iframe{display:block;width:100%;height:100%;border:0}
+@media (max-width:640px){.s-map{aspect-ratio:4/3}}

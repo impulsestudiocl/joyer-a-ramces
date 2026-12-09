@@ -116,6 +116,7 @@ ${sprite}
     </div>
     <a class="brand" href="${root}" aria-label="${esc(cfg.nombre)}, ir al inicio"><b class="bn">RAMCE<span>’</span>S</b><small>JOYERÍA</small></a>
     <div class="header-actions">
+      <a class="simple-link" href="${root}simple/" title="Versión liviana del sitio, sin animaciones">Versión simple</a>
       <button class="icon-btn" type="button" data-open-search aria-label="Buscar joyas (atajo: /)">${icon('search')}</button>
       <button class="icon-btn" type="button" data-open-list aria-label="Mi lista de interés">${icon('heart')}<span class="badge-count" data-fav-count hidden>0</span></button>
       <a class="wa-head" href="${wa('Hola, quisiera hacer una consulta.')}" data-wa-text="Hola, quisiera hacer una consulta." target="_blank" rel="noopener">${icon('chat')}<span>WhatsApp</span></a>
@@ -130,6 +131,7 @@ ${sprite}
         <a href="${root}catalogo/?extra=${encodeURIComponent('Vista 3D disponible')}">Piezas con vista 3D</a>
         <a href="${root}catalogo/?orden=recientes">Publicadas recientemente</a>
         <a href="${root}guias/#tallas">Medir talla de anillo</a>
+        <a href="${root}simple/">Versión simple del sitio</a>
         <button type="button" class="link" data-open-gift style="border:0;padding:8px 0;justify-content:flex-start">Asistente de regalos</button>
       </div></div>
       <div><h2>Vista previa</h2><a class="mega-preview" id="megaPreview" href="${root}catalogo/?cat=Colgantes"><span class="mp-img"><img src="${root}assets/img/oficial-recortado/colgante-62-480.webp" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="mp-txt"><small>Colección</small><b>Colgantes</b><em>${esc(CAT_DESC.Colgantes)}</em></span></a><div class="mega-feature">${f1 ? feat(f1, 'colgante-63', 'Plata 925') : ''}${f2 ? feat(f2, 'aros-25', 'Oro 18k') : ''}</div></div>
@@ -146,6 +148,7 @@ ${sprite}
     <button type="button" data-open-list>Mi lista <small><span data-fav-count hidden>0</span></small></button>
     <a href="${root}#visita">Visítanos <small>Pasaje Matte</small></a>
     <button type="button" data-open-search>Buscar <small>nombre, piedra o código</small></button>
+    <a href="${root}simple/">Versión simple <small>carga rápida, sin animaciones</small></a>
   </nav>
   <div class="m-cats">${CATS.map(c => { const t = catThumb(c, root); return `<a href="${root}catalogo/?cat=${encodeURIComponent(c)}"><img src="${esc(t.src)}" alt="" loading="lazy" referrerpolicy="no-referrer"${t.cut ? '' : ' class="photo"'}>${esc(c)}</a>` }).join('')}</div>
   <div class="m-foot"><a class="btn wa block" href="${wa('Hola, quisiera hacer una consulta.')}" data-wa-text="Hola, quisiera hacer una consulta." target="_blank" rel="noopener">${icon('chat')} Escribir por WhatsApp</a><small class="muted">${esc(cfg.horario.map(h => `${h.dias} ${h.abre}–${h.cierra}`).join(' · '))}</small></div>
@@ -169,7 +172,7 @@ function footer(root) {
       <div><h2>Tienda</h2><ul><li>${esc(cfg.direccion.calle)}, ${esc(cfg.direccion.comuna)}</li>${cfg.horario.map(h => `<li>${esc(h.dias)}: ${h.abre}–${h.cierra}</li>`).join('')}<li><a href="${wa('Hola, quisiera hacer una consulta.')}" data-wa-text="Hola, quisiera hacer una consulta." target="_blank" rel="noopener">WhatsApp ${esc(cfg.telefonoTexto)}</a></li><li><a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a></li></ul></div>
     </div>
     <div class="footer-mark" aria-hidden="true"></div>
-    <div class="footer-bottom"><span>© ${new Date(FECHA).getFullYear()} ${esc(cfg.nombre)}</span><span>Propuesta de sitio · catálogo tomado de <a href="${esc(cfg.sitioOficial)}" target="_blank" rel="noopener">joyeriaramces.cl</a> el ${esc(fechaTexto)}. Precios y disponibilidad se confirman con la tienda.</span></div>
+    <div class="footer-bottom"><span>© ${new Date(FECHA).getFullYear()} ${esc(cfg.nombre)} · <a href="${root}simple/">Versión simple</a></span><span>Propuesta de sitio · catálogo tomado de <a href="${esc(cfg.sitioOficial)}" target="_blank" rel="noopener">joyeriaramces.cl</a> el ${esc(fechaTexto)}. Precios y disponibilidad se confirman con la tienda.</span></div>
   </div>
 </footer>
 <aside aria-label="Contacto rápido"><a class="wa-float" href="${wa('Hola, quisiera hacer una consulta.')}" data-wa-text="Hola, quisiera hacer una consulta." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${icon('chat')}<span>¿Te ayudamos?</span></a></aside>
@@ -665,12 +668,110 @@ document.documentElement.dataset.root=root;document.write('<link rel="stylesheet
   write('404.html', html);
 }
 
+/* ================= Versión simple (liviana: sin 3D, sin animaciones, sin telón) ================= */
+function buildSimple() {
+  const root = '../';
+  const L = prep(root);
+  const usedIcons = ['chat', 'search', 'pin', 'clock', 'close', 'instagram', 'arrow-r', 'mail'];
+  const miniSprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${usedIcons.map(k => `<symbol id="i-${k}" viewBox="0 0 24 24">${ICONS[k]}</symbol>`).join('')}</defs></svg>`;
+  const WA0 = 'Hola, quisiera hacer una consulta.';
+  const catsUsed = CATS.filter(c => all.some(p => p.categoria === c));
+  // orden: destacadas primero, luego el orden del catálogo
+  const list = [...L].sort((a, b) => (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0));
+  const cards = list.map(p => {
+    const img = cardImage(p);
+    const msg = `Hola, me interesa: ${p.nombre} (${p.codigo}). ¿Está disponible y cuál es su precio?`;
+    const metal = p.metal === 'oro' ? 'oro' : p.metal === 'plata' ? 'plata' : 'otro';
+    const extra = (p.descripcion || []).filter(t => !/^(peso|largo|calidad|ancho|alto|medida|talla)\b/i.test(t)).slice(0, 2).join(' · ');
+    const medidas = Object.entries(p.medidas || {}).filter(([, v]) => v).map(([k, v]) => `${k[0].toUpperCase() + k.slice(1)}: ${v}`).join(' · ');
+    return `<li class="s-card" data-cat="${esc(p.categoria)}" data-metal="${metal}" data-q="${esc(p._search)}">
+  <a class="s-img${img.cut ? ' cut' : ''}" href="${esc(p._url)}">${img.src ? `<img src="${esc(img.src)}" alt="${esc(p.nombre)}" loading="lazy" decoding="async" width="400" height="400" referrerpolicy="no-referrer">` : ''}</a>
+  <div class="s-body">
+    <small>${esc(p.categoria)} · ${esc(metalLabel(p))}</small>
+    <h3><a href="${esc(p._url)}">${esc(p.nombre)}</a></h3>
+    ${medidas ? `<p class="s-det">${esc(medidas)}</p>` : extra ? `<p class="s-det">${esc(extra)}</p>` : ''}
+    <a class="s-wa" href="${wa(msg)}" target="_blank" rel="noopener">${icon('chat')}Consultar precio</a>
+  </div>
+</li>`;
+  }).join('\n');
+  const chips = [`<button type="button" class="chip" data-cat="" aria-pressed="true">Todas <span>${all.length}</span></button>`,
+    ...catsUsed.map(c => `<button type="button" class="chip" data-cat="${esc(c)}" aria-pressed="false">${esc(c)} <span>${count(p => p.categoria === c)}</span></button>`)].join('');
+  const html = `<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Versión simple · Catálogo y contacto | ${esc(cfg.nombre)}</title>
+<meta name="description" content="Versión liviana de ${esc(cfg.nombre)}: todo el catálogo de oro 18k y plata 925, dirección, horario y WhatsApp, sin animaciones ni 3D. Ideal para conexiones lentas.">
+${BASE ? `<link rel="canonical" href="${esc(BASE)}simple/">\n` : ''}<meta name="theme-color" content="#0a0c14">
+<link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${root}assets/css/simple.css">
+<script src="${root}assets/js/simple.js" defer></script>
+</head>
+<body>
+${miniSprite}
+<a class="skip" href="#joyas">Saltar al catálogo</a>
+<header class="s-head">
+  <div class="s-shell">
+    <a class="s-brand" href="./" aria-label="${esc(cfg.nombre)}, versión simple"><b>RAMCE<span>’</span>S</b><small>JOYERÍA</small></a>
+    <nav class="s-nav" aria-label="Secciones"><a href="#joyas">Joyas</a><a href="#visita">Visítanos</a><a class="s-full" href="${root}">Versión completa</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="s-intro s-shell">
+    <h1>Joyas de oro 18k y plata 925 en <em>Santiago centro</em></h1>
+    <p>${esc(cfg.trayectoria)}. Pasaje Matte, ${esc(cfg.direccion.calle.replace(/, Pasaje Matte/, ''))}. Esta es la versión simple del sitio: carga rápido y muestra lo esencial.</p>
+    <p class="s-btns"><a class="s-btn" href="${wa(WA0)}" target="_blank" rel="noopener">${icon('chat')}Escribir por WhatsApp</a><a class="s-btn ghost" href="#joyas">Ver las ${all.length} joyas</a></p>
+  </section>
+
+  <section id="joyas" class="s-cat s-shell" aria-labelledby="t-joyas">
+    <h2 id="t-joyas">Catálogo</h2>
+    <div class="s-tools">
+      <label class="s-search">${icon('search')}<input id="sQ" type="search" placeholder="Buscar por nombre, piedra o código" aria-label="Buscar joyas" autocomplete="off"></label>
+      <div class="s-metal" role="group" aria-label="Metal"><button type="button" data-metal="" aria-pressed="true">Todo</button><button type="button" data-metal="oro" aria-pressed="false">Oro</button><button type="button" data-metal="plata" aria-pressed="false">Plata</button></div>
+    </div>
+    <div class="s-chips" role="group" aria-label="Categorías">${chips}</div>
+    <p class="s-count" id="sCount" aria-live="polite">${all.length} joyas</p>
+    <ul class="s-grid" id="sGrid">
+${cards}
+    </ul>
+    <p class="s-empty" id="sEmpty" hidden>No encontramos joyas con ese filtro. <a href="${wa(WA0)}" target="_blank" rel="noopener">Pregúntanos por WhatsApp</a>.</p>
+    <p class="s-more"><button type="button" class="s-btn ghost" id="sMore" hidden>Ver más joyas</button></p>
+    <p class="s-note">Los precios no se publican: se confirman con la tienda junto con la disponibilidad. Algunas imágenes son retoques ilustrativos.</p>
+  </section>
+
+  <section id="visita" class="s-visit" aria-labelledby="t-visit">
+    <div class="s-shell">
+      <h2 id="t-visit">Visítanos</h2>
+      <dl>
+        <div><dt>${icon('pin')}Dirección</dt><dd>${esc(cfg.direccion.calle)}, ${esc(cfg.direccion.comuna)}</dd></div>
+        <div><dt>${icon('clock')}Horario</dt><dd>${cfg.horario.map(h => `${esc(h.dias)}: ${h.abre} a ${h.cierra}`).join('<br>')}</dd></div>
+        <div><dt>${icon('chat')}WhatsApp</dt><dd><a href="${wa(WA0)}" target="_blank" rel="noopener">${esc(cfg.telefonoTexto)}</a></dd></div>
+        <div><dt>${icon('mail')}Correo</dt><dd><a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a></dd></div>
+      </dl>
+      <p class="s-btns"><a class="s-btn light" href="${esc(cfg.mapaEnlace)}" target="_blank" rel="noopener">${icon('pin')}Cómo llegar</a><a class="s-btn ghost light" href="${esc(cfg.instagram)}" target="_blank" rel="noopener">${icon('instagram')}@joyeriaramces</a></p>
+    </div>
+  </section>
+</main>
+<footer class="s-foot">
+  <div class="s-shell">
+    <a class="s-btn light" href="${root}">Ir a la versión completa ${icon('arrow-r')}</a>
+    <p>© ${new Date(FECHA).getFullYear()} ${esc(cfg.nombre)} · Catálogo tomado de <a href="${esc(cfg.sitioOficial)}" target="_blank" rel="noopener">joyeriaramces.cl</a> el ${esc(fechaTexto)}. Precios y disponibilidad se confirman con la tienda.</p>
+  </div>
+</footer>
+<a class="s-float" href="${wa(WA0)}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${icon('chat')}</a>
+</body>
+</html>
+`;
+  write('simple/index.html', html);
+}
+
 /* ================= Datos, sitemap, robots ================= */
 function buildMeta() {
   write('data/sitio.json', JSON.stringify({ whatsapp: cfg.whatsapp, telefono: cfg.telefonoTexto, email: cfg.email, direccion: cfg.direccion, horario: cfg.horario.map(({ schema, ...h }) => h), instagram: cfg.instagram, sitioOficial: cfg.sitioOficial, generado: FECHA }, null, 2));
   write('.nojekyll', '');
   if (BASE) {
-    const urls = ['', 'catalogo/', 'guias/', ...all.map(p => `joyas/${p.id}/`)];
+    const urls = ['', 'catalogo/', 'guias/', 'simple/', ...all.map(p => `joyas/${p.id}/`)];
     write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(BASE + u)}</loc><lastmod>${FECHA}</lastmod></url>`).join('\n')}\n</urlset>\n`);
     write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${BASE}sitemap.xml\n`);
   } else {
@@ -679,5 +780,5 @@ function buildMeta() {
   }
 }
 
-buildHome(); buildCatalog(); buildProducts(); buildGuides(); build404(); buildMeta();
+buildHome(); buildCatalog(); buildProducts(); buildGuides(); buildSimple(); build404(); buildMeta();
 console.log(`Sitio generado: ${all.length} fichas · urlBase ${BASE || '(sin configurar: sin canonical ni sitemap)'}`);

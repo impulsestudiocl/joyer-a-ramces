@@ -128,10 +128,30 @@ function protagCompact(s, sprite, marks) {
   sprite.addEventListener('pointerup', up); sprite.addEventListener('pointercancel', up);
   paint();
   if (reduceMotion.matches || !('IntersectionObserver' in window)) return;
+  let has3d = false;
   new IntersectionObserver(([e]) => {
     clearInterval(timer); timer = null;
-    if (e.isIntersecting && x0 == null) timer = setInterval(() => { f += 1; paint() }, 170);
+    if (e.isIntersecting && x0 == null && !has3d) timer = setInterval(() => { f += 1; paint() }, 170);
   }, { threshold: .3 }).observe(s);
+  // V9.1: en celular la secuencia de 16 imágenes se veía a saltos. Si el equipo lo permite, la reemplaza
+  // el modelo 3D liviano girando solo (60 cuadros por segundo; no captura el dedo, así el scroll sigue normal).
+  if (navigator.connection?.saveData || (navigator.deviceMemory && navigator.deviceMemory < 3)) return;
+  const io = new IntersectionObserver(async ([e]) => {
+    if (!e.isIntersecting) return; io.disconnect();
+    try {
+      const m = await import('./visor3d.js'); if (!m.webglAvailable()) return;
+      const v = await m.mountViewer($('.protag-3d', s), { src: url(s.dataset.glb), lite: true, name: s.dataset.name, controlled: true, lighting: 'calida' });
+      if (!v) return;
+      v.canvas.tabIndex = -1; v.canvas.removeAttribute('role'); v.canvas.removeAttribute('aria-label');
+      // giro por tiempo (no por cuadro): misma velocidad en cualquier teléfono, una vuelta cada ~8 s
+      let on = true, raf = 0, t0 = performance.now();
+      const spin = t => { v.setView((t - t0) / 1000 * .8, .42, 1); raf = on ? requestAnimationFrame(spin) : 0 };
+      new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) raf = requestAnimationFrame(spin) }).observe(s);
+      has3d = true; clearInterval(timer); timer = null;
+      requestAnimationFrame(() => s.classList.add('has-3d'));
+    } catch (err) { console.warn('Protagonista móvil: se mantiene la secuencia de imágenes', err) }
+  }, { rootMargin: '60% 0px' });
+  io.observe(s);
 }
 
 /* ---------- 6. Estudio Ramce’s: selector de joyas, luz, giro, pantalla completa y foto ↔ 3D ---------- */

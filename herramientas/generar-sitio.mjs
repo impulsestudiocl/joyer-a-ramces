@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Generador de páginas estáticas de Ramce's V4.
+/* Generador de páginas estáticas de Orión Joyería V4.
    Uso (desde la carpeta del sitio):  node herramientas/generar-sitio.mjs
    Lee data/catalogo.json y herramientas/sitio.config.json; escribe index.html, catalogo/, joyas/<id>/, guias/,
    404.html, data/sitio.json, sitemap.xml y robots.txt. Sin dependencias externas. */
@@ -32,7 +32,7 @@ const ICONS = {
   compare: '<path d="M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7"/>',
   cube: '<path d="M12 2.5l8.5 4.8v9.4L12 21.5l-8.5-4.8V7.3z"/><path d="M3.5 7.3L12 12l8.5-4.7M12 12v9.5"/>',
   expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
-  image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M3 16l5-4.5 4 3.5 3-2.5 6 5"/>',
+  image: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1"/><path d="M3 16l5-4.5 4 3.5 3-2.5 6 5"/>',
   calendar: '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3v4.5M15.5 3v4.5"/>',
   store: '<path d="M3.5 9.5L5.5 4h13l2 5.5M4.5 9.5V20h15V9.5M3.5 9.5h17M9.5 20v-5.5h5V20"/>',
   share: '<path d="M12 3.5v11M7.5 8L12 3.5 16.5 8M5 13v7h14v-7"/>',
@@ -114,7 +114,7 @@ ${sprite}
       <a class="opt" href="${root}#visita">Visítanos</a>
     </nav>
     </div>
-    <a class="brand" href="${root}" aria-label="${esc(cfg.nombre)}, ir al inicio"><b class="bn">RAMCE<span>’</span>S</b><small>JOYERÍA</small></a>
+    <a class="brand" href="${root}" aria-label="${esc(cfg.nombre)}, ir al inicio"><b class="bn">ORI<span>Ó</span>N</b><small>JOYERÍA</small></a>
     <div class="header-actions">
       <a class="simple-link" href="${root}simple/" title="Versión liviana del sitio, sin animaciones">Versión simple</a>
       <button class="icon-btn" type="button" data-open-search aria-label="Buscar joyas (atajo: /)">${icon('search')}</button>
@@ -140,7 +140,7 @@ ${sprite}
 </header>
 <div class="scrim" id="scrim"></div>
 <aside class="mobile-panel" id="mobilePanel" aria-label="Menú">
-  <header><a class="brand" href="${root}" style="font-size:1.4rem"><b class="bn">RAMCE<span>’</span>S</b></a><button class="icon-btn" type="button" data-close-menu aria-label="Cerrar menú">${icon('close')}</button></header>
+  <header><a class="brand" href="${root}" style="font-size:1.4rem"><b class="bn">ORI<span>Ó</span>N</b></a><button class="icon-btn" type="button" data-close-menu aria-label="Cerrar menú">${icon('close')}</button></header>
   <nav aria-label="Menú móvil">
     <a href="${root}catalogo/">Catálogo <small>${all.length} joyas</small></a>
     <a href="${root}guias/">Guías <small>tallas, cuidados</small></a>
@@ -166,7 +166,7 @@ function footer(root) {
   <div class="shell">
     <div class="footer-cta"><p class="footer-cta-t">¿Buscas una pieza en particular? <em>Escríbenos.</em></p><a class="btn light" href="${wa('Hola, quisiera hacer una consulta.')}" data-wa-text="Hola, quisiera hacer una consulta." target="_blank" rel="noopener">${icon('chat')} Hablar por WhatsApp</a></div>
     <div class="footer-grid">
-      <div><a class="brand" href="${root}"><b class="bn">RAMCE<span>’</span>S</b><small>JOYERÍA</small></a><p>Joyería en el centro de Santiago. ${esc(cfg.trayectoria)}.</p><p><a href="${esc(cfg.instagram)}" target="_blank" rel="noopener">${icon('instagram')} @joyeriaramces</a></p></div>
+      <div><a class="brand" href="${root}"><b class="bn">ORI<span>Ó</span>N</b><small>JOYERÍA</small></a><p>Joyería en el centro de Santiago. ${esc(cfg.trayectoria)}.</p><p><a href="${esc(cfg.instagram)}" target="_blank" rel="noopener">${icon('instagram')} @joyeriaramces</a></p></div>
       <div><h2>Joyas</h2><ul>${CATS.map(c => `<li><a href="${root}catalogo/?cat=${encodeURIComponent(c)}">${esc(c)}</a></li>`).join('')}</ul></div>
       <div><h2>Ayuda</h2><ul><li><a href="${root}guias/#tallas">Guía de tallas</a></li><li><a href="${root}guias/#materiales">Materiales</a></li><li><a href="${root}guias/#cuidados">Cuidados</a></li><li><a href="${root}guias/#envios">Retiro y envíos</a></li><li><a href="${root}guias/#preguntas">Preguntas frecuentes</a></li></ul></div>
       <div><h2>Tienda</h2><ul><li>${esc(cfg.direccion.calle)}, ${esc(cfg.direccion.comuna)}</li>${cfg.horario.map(h => `<li>${esc(h.dias)}: ${h.abre}–${h.cierra}</li>`).join('')}<li><a href="${wa('Hola, quisiera hacer una consulta.')}" data-wa-text="Hola, quisiera hacer una consulta." target="_blank" rel="noopener">WhatsApp ${esc(cfg.telefonoTexto)}</a></li><li><a href="mailto:${esc(cfg.email)}">${esc(cfg.email)}</a></li></ul></div>
@@ -230,8 +230,8 @@ function buildHome() {
   }).join('');
   const captions = heroP.map((p, i) => `<a class="hc-cap${i === 0 ? ' active' : ''}" href="joyas/${p.id}/" ${i ? 'tabindex="-1" aria-hidden="true"' : ''}><small>${esc(p.categoria)} · ${esc(metalLabel(p))}</small><span>${esc(p.nombre)}</span></a>`).join('');
   const dots = heroP.map((p, i) => `<button class="hero-dot" type="button" aria-label="Escena ${i + 1}: ${esc(p.nombre)}" aria-current="${i === 0}"><img src="assets/img/oficial-recortado/${p.fuente.slug}-480.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" pathLength="1"/></svg><i></i></button>`).join('');
-  const ribbon = ['Oro 18k', 'Plata 925', 'Pasaje Matte', 'Más de 36 años en el rubro', 'Hechuras especiales', 'Santiago centro', 'Regalos que se recuerdan'].map(t => `<span>${t}</span><i>✦</i>`).join('');
-  const mark = [...'RAMCE’S'].map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join('');
+  const ribbon = ['Oro 18k', 'Plata 925', 'Pasaje Matte', 'Más de 36 años en el rubro', 'Hechuras especiales', 'Santiago centro', 'Regalos que se recuerdan', 'Joyas con luz propia'].map(t => `<span>${t}</span><i>✦</i>`).join('');
+  const mark = [...'ORIÓN'].map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join('');
 
   /* ---- 2. Colecciones (mosaico asimétrico) ---- */
   const TILE = {
@@ -281,7 +281,7 @@ function buildHome() {
   </div>
 </section>` : '';
 
-  /* ---- 6. Estudio Ramce’s ---- */
+  /* ---- 6. Estudio Orión ---- */
   const models = L.filter(p => p.modelo3d?.activo);
   const poster = p => { const l = (p._local || [])[0]; return l ? { src: l.src, kind: l.tipo } : { src: cardImage(p).src, kind: 'oficial' } };
   const KIND = { recorte: 'Fotografía oficial, fondo retirado', render: 'Render ilustrativo', retoque: 'Imagen retocada, ilustrativa', oficial: 'Fotografía oficial' };
@@ -331,11 +331,11 @@ function buildHome() {
 
   const main = `
 <section class="h9" data-tone="dark" aria-label="Presentación">
-  <div class="h9-sky" aria-hidden="true"><span class="aur a1"></span><span class="aur a2"></span><span class="aur a3"></span><span class="h9-glow"></span><canvas class="h9-dust"></canvas><span class="h9-vig"></span></div>
+  <div class="h9-sky" aria-hidden="true"><span class="aur a1"></span><span class="aur a2"></span><span class="aur a3"></span><span class="h9-glow"></span><canvas class="h9-dust"></canvas><span class="h9-vig"></span><svg class="h9-orion" viewBox="0 0 100 140" aria-hidden="true"><g class="or-l"><path d="M50 9 22 30M50 9 74 34M22 30 41 74M74 34 60 66M41 74 50 70 60 66M41 74 30 122M60 66 80 116"/></g><g class="or-s"><circle cx="50" cy="9" r=".7"/><circle cx="22" cy="30" r="1.25" class="big"/><circle cx="74" cy="34" r="1"/><circle cx="60" cy="66" r=".85"/><circle cx="50" cy="70" r=".95"/><circle cx="41" cy="74" r=".85"/><circle cx="30" cy="122" r=".85"/><circle cx="80" cy="116" r="1.25" class="big"/></g></svg></div>
   <div class="h9-grid">
     <div class="h9-copy">
-      <h1 class="h9-title"><span class="visually-hidden">Oro 18k y plata, para los momentos que se quedan</span><span class="ln" aria-hidden="true">Oro 18k y plata,</span><span class="ln" aria-hidden="true"><em>para los momentos</em></span><span class="ln" aria-hidden="true"><em>que se quedan</em></span></h1>
-      <p class="h9-sub">Joyería en el Pasaje Matte, centro de Santiago. Más de 36 años en el rubro.</p>
+      <h1 class="h9-title"><span class="visually-hidden">Orión Joyería: joyas con luz propia, en oro 18k y plata</span><span class="ln" aria-hidden="true">Joyas con</span><span class="ln" aria-hidden="true"><em>luz propia,</em></span><span class="ln" aria-hidden="true">en oro 18k y plata</span></h1>
+      <p class="h9-sub">Orión Joyería, en el Pasaje Matte, centro de Santiago. Más de 36 años en el rubro.</p>
       <div class="hero-ctas"><a class="btn gold-fill" href="catalogo/"><span>Explorar el catálogo</span>${icon('arrow-r')}</a><button class="btn outline light" type="button" data-open-gift>${icon('gift')} Buscar un regalo</button></div>
     </div>
     <div class="h9-stage">
@@ -363,7 +363,7 @@ function buildHome() {
 </section>
 
 <section class="seleccion" aria-label="Selección">
-  <div class="shell">${railHTML('', 'Selección <em>Ramce’s</em>', 'Piezas elegidas del catálogo oficial.', destacados.map((p, i) => cardHTML(p, i, { compare: false })).join(''), { fill: 'destacados', link: '<a class="link" href="catalogo/?extra=' + encodeURIComponent('Selección Ramce’s') + '">Ver todas</a>' })}</div>
+  <div class="shell">${railHTML('', 'Selección <em>Orión</em>', 'Piezas elegidas del catálogo oficial.', destacados.map((p, i) => cardHTML(p, i, { compare: false })).join(''), { fill: 'destacados', link: '<a class="link" href="catalogo/?extra=' + encodeURIComponent('Selección Orión') + '">Ver todas</a>' })}</div>
 </section>
 ${protag}
 <section class="metal-sec oro" aria-labelledby="t-oro" data-sparkle="6">
@@ -401,8 +401,8 @@ ${estudio}
 <section class="historia" id="historia" aria-labelledby="t-hist">
   <div class="shell">
     <h2 id="t-hist" class="visually-hidden">Oficio en el centro de Santiago</h2>
-    <svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sealPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><g class="seal-rot"><text><textPath href="#sealPath">MÁS DE 36 AÑOS EN EL RUBRO ✦ PASAJE MATTE ✦ SANTIAGO ✦ </textPath></text></g><circle cx="100" cy="100" r="54"/><text class="seal-c" x="100" y="114" text-anchor="middle">R</text></svg>
-    <p class="hist-lead" data-scrub-words>Desde el Pasaje Matte, en pleno centro de Santiago, Ramce’s acompaña regalos, compromisos y recuerdos. Más de 36 años en el rubro, entre oro 18k, plata y hechuras especiales.</p>
+    <svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sealPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><g class="seal-rot"><text><textPath href="#sealPath">ORIÓN JOYERÍA ✦ 36 AÑOS ✦ PASAJE MATTE ✦ SANTIAGO ✦ </textPath></text></g><circle cx="100" cy="100" r="54"/><text class="seal-c" x="100" y="114" text-anchor="middle">✦</text></svg>
+    <p class="hist-lead" data-scrub-words>Orión es la constelación que se reconoce a simple vista en el cielo de Santiago. Desde el Pasaje Matte, Orión Joyería acompaña regalos, compromisos y recuerdos. Más de 36 años en el rubro, entre oro 18k, plata y hechuras especiales.</p>
     <div class="chapters">${chapterHTML}</div>
     <div class="facts" data-reveal="up"><div><b data-countup="36" data-prefix="+">+36</b><span>años en el rubro, según el sitio oficial</span></div><div><b>18k</b><span>oro, junto a piezas de plata 925</span></div><div><b data-count="total" data-countup="${total}">${total}</b><span>joyas publicadas en el catálogo</span></div><div><b>344</b><span>local en Pasaje Matte, Ahumada 341</span></div></div>
     <p class="source-note">Fuentes: <a href="${esc(cfg.sitioOficial)}" target="_blank" rel="noopener">joyeriaramces.cl</a> y la biografía pública de <a href="${esc(cfg.instagram)}" target="_blank" rel="noopener">@joyeriaramces</a>, revisadas el ${esc(fechaTexto)}. La tienda no publica un año de fundación, por eso no lo indicamos. Las imágenes son fotografías de productos; no usamos fotos del local porque no tenemos fotografías auténticas publicadas.</p>
@@ -438,7 +438,7 @@ ${estudio}
   write('index.html', page({
     root, path: '', current: 'inicio', bodyAttrs: 'class="has-hero v9" data-page="inicio"', extra: `<link rel="preload" as="image" href="assets/img/oficial-recortado/${h0}.webp" imagesrcset="${cutSrc(h0).set}" imagesizes="(max-width:640px) 70vw, (max-width:1180px) 46vh, 52vh" fetchpriority="high">\n`,
     title: `${cfg.nombre} · Joyas de oro 18k y plata en Santiago centro`,
-    desc: `Catálogo de ${total} joyas de oro 18k y plata de Ramce’s Joyería, Pasaje Matte (Ahumada 341, Santiago). Consulta precio y disponibilidad por WhatsApp.`,
+    desc: `Catálogo de ${total} joyas de oro 18k y plata de Orión Joyería, Pasaje Matte (Ahumada 341, Santiago). Consulta precio y disponibilidad por WhatsApp.`,
     image: 'assets/img/oficial-recortado/aros-24.webp',
     jsonld: [storeLD(), { '@context': 'https://schema.org', '@type': 'WebSite', name: cfg.nombre, ...(BASE ? { url: BASE, potentialAction: { '@type': 'SearchAction', target: BASE + 'catalogo/?q={q}', 'query-input': 'required name=q' } } : {}) }],
     main
@@ -487,7 +487,7 @@ function buildCatalog() {
   write('catalogo/index.html', page({
     root, path: 'catalogo/', current: 'catalogo', bodyAttrs: 'data-page="catalogo"',
     title: `Catálogo | ${cfg.nombre} · Santiago`,
-    desc: `Anillos, aros, colgantes, cadenas, pulseras, conjuntos, piochas y relojes: ${all.length} joyas de oro 18k y plata publicadas por Ramce’s Joyería.`,
+    desc: `Anillos, aros, colgantes, cadenas, pulseras, conjuntos, piochas y relojes: ${all.length} joyas de oro 18k y plata publicadas por Orión Joyería.`,
     image: 'assets/img/oficial-recortado/colgante-63.webp', jsonld: [], main
   }));
 }
@@ -519,7 +519,7 @@ function buildProducts() {
   // limpiar fichas antiguas (solo subcarpetas generadas)
   if (existsSync(dir)) for (const d of readdirSync(dir, { withFileTypes: true })) if (d.isDirectory()) rmSync(join(dir, d.name), { recursive: true });
   for (const p of L) {
-    const desc = `${p.nombre}${p.material ? ' en ' + p.material.toLowerCase() : ''}. ${p.categoria} de Ramce’s Joyería, Pasaje Matte, Santiago. Código ${p.codigo}. Consulta precio y disponibilidad por WhatsApp.`;
+    const desc = `${p.nombre}${p.material ? ' en ' + p.material.toLowerCase() : ''}. ${p.categoria} de Orión Joyería, Pasaje Matte, Santiago. Código ${p.codigo}. Consulta precio y disponibilidad por WhatsApp.`;
     const img = (p._cut ? p._cut.src : p._img[0]?.m || '').replace(/^(\.\.\/)+/, '');
     write(`joyas/${p.id}/index.html`, page({
       root, path: `joyas/${p.id}/`, current: 'catalogo', bodyAttrs: `data-page="joya" data-product="${esc(p.id)}"`,
@@ -531,7 +531,7 @@ function buildProducts() {
   // ficha dinámica (respaldo para enlaces ?id=)
   write('joyas/index.html', page({
     root: '../', path: 'joyas/', current: 'catalogo', bodyAttrs: 'data-page="joya"',
-    title: `Joya | ${cfg.nombre}`, desc: 'Ficha de joya de Ramce’s Joyería.', jsonld: [],
+    title: `Joya | ${cfg.nombre}`, desc: 'Ficha de joya de Orión Joyería.', jsonld: [],
     main: `<div class="shell" id="productRoot"><p class="muted" style="padding:80px 0">Cargando la joya…</p></div>\n${relatedShell}`
   }).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">'));
 }
@@ -713,7 +713,7 @@ ${miniSprite}
 <a class="skip" href="#joyas">Saltar al catálogo</a>
 <header class="s-head">
   <div class="s-shell">
-    <a class="s-brand" href="./" aria-label="${esc(cfg.nombre)}, versión simple"><b>RAMCE<span>’</span>S</b><small>JOYERÍA</small></a>
+    <a class="s-brand" href="./" aria-label="${esc(cfg.nombre)}, versión simple"><b>ORI<span>Ó</span>N</b><small>JOYERÍA</small></a>
     <nav class="s-nav" aria-label="Secciones"><a href="#joyas">Joyas</a><a href="#visita">Visítanos</a><a class="s-full" href="${root}">Versión completa</a></nav>
   </div>
 </header>

@@ -1,4 +1,4 @@
-/* RAMCE'S V9 «Medianoche y nácar» — capa de movimiento común a todas las páginas (sin dependencias).
+/* ORIÓN JOYERÍA V9 «Medianoche y nácar» — capa de movimiento común a todas las páginas (sin dependencias).
    · Telón de entrada con el logotipo (al cargar la portada y al recargar cualquier página)
    · Hilo dorado de avance de lectura
    · Halo que sigue al cursor, botones «magnéticos» e inclinación 3D de tarjetas (solo ratón)
@@ -27,7 +27,7 @@ function intro() {
   const inside = document.referrer && new URL(document.referrer, location.href).origin === location.origin;
   if (document.body.dataset.page !== 'inicio' && nav !== 'reload' && inside) return;
   const el = document.createElement('div'); el.className = 'intro'; el.setAttribute('aria-hidden', 'true');
-  el.innerHTML = `<p class="intro-mark">${[...'RAMCE’S'].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('')}</p><span class="intro-line"></span><small>Joyería · Santiago</small>`;
+  el.innerHTML = `<p class="intro-mark">${[...'ORIÓN'].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('')}</p><span class="intro-line"></span><small>Joyería · Santiago</small>`;
   document.body.append(el);
   document.documentElement.classList.add('intro-on');
   setTimeout(() => { el.classList.add('out'); document.documentElement.classList.remove('intro-on') }, small.matches ? 1250 : 1650);

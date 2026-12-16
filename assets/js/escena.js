@@ -1,4 +1,4 @@
-/* RAMCE'S V6 — motor de escenas por desplazamiento (sin dependencias).
+/* ORIÓN JOYERÍA — motor de escenas por desplazamiento (sin dependencias).
    · [data-reveal="up|mask|zoom|blur|fade"]  aparición al entrar en pantalla (lo gestiona reveal() en nucleo.js)
    · [data-drift="-.3"]                       desplazamiento horizontal según el scroll (palabras gigantes)
    · [data-speed="0.1"]                       parallax suave: se desplaza en Y según su posición en la pantalla

@@ -1,5 +1,5 @@
 /* =========================================================================
-   RAMCE’S · V9 «MEDIANOCHE Y NÁCAR» (sobre la base V6) — hoja de estilos única
+   ORIÓN JOYERÍA · V9 «MEDIANOCHE Y NÁCAR» (sobre la base V6) — hoja de estilos única
    Dirección: secciones que alternan obsidiana, ciruela profunda y burdeos
    con marfil cálido, champán y gris plata. Luz ambiental detrás de cada joya.
    Tipografías locales: Cormorant Garamond (titulares) + Manrope (interfaz).
@@ -355,7 +355,7 @@ body.has-hero .topbar{display:none}
 .plata-grid .card:first-child .card-visual{flex:1;display:flex}
 .plata-grid .card:first-child .card-media{flex:1;aspect-ratio:auto;min-height:320px}
 .plata-grid .card:first-child .card-title{font-size:clamp(1.5rem,2.2vw,2.1rem)}
-/* estudio Ramce’s */
+/* estudio Orión */
 .estudio{position:relative;overflow:hidden;padding:clamp(80px,10vw,150px) 0;background:radial-gradient(80% 70% at 28% 40%,#2c1722,#140c11 58%,#0a0709);color:var(--on-dark)}
 .estudio-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5vw,90px);align-items:center}
 .estudio-stage{--spot:240,234,226;position:relative;aspect-ratio:1;border-radius:var(--r-lg);overflow:hidden;isolation:isolate;background:radial-gradient(60% 52% at 50% 36%,#2a2126,#0d0a0c 76%);box-shadow:inset 0 0 0 1px rgba(245,238,228,.08)}
@@ -560,7 +560,7 @@ html.js .card-media img.main:not(.loaded){opacity:0}
 .footer li{overflow-wrap:anywhere}
 .footer .brand{justify-self:start;align-items:flex-start;color:var(--on-dark);margin-bottom:20px;padding-left:0}
 .footer-mark{font:400 clamp(4rem,17vw,15rem)/.8 var(--serif);letter-spacing:.14em;color:rgba(244,238,231,.05);text-align:center;margin:70px 0 10px;user-select:none;white-space:nowrap;overflow:hidden}
-.footer-mark::before{content:"RAMCE’S"}
+.footer-mark::before{content:"ORIÓN"}
 .footer-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(244,238,231,.1);padding-top:22px;font-size:.78rem}
 .footer-bottom a,.footer p a{text-decoration:underline;text-underline-offset:3px}
 .wa-float{position:fixed;right:clamp(14px,2.4vw,28px);bottom:clamp(14px,2.4vw,28px);z-index:55;display:flex;align-items:center;gap:10px;padding:0 20px 0 16px;height:52px;border-radius:99px;background:var(--wa);color:#fff;text-decoration:none;font:600 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 0 0 1px rgba(217,194,154,.5),0 18px 40px -18px rgba(26,18,22,.65);transition:transform .6s var(--ease),opacity .5s,bottom .6s var(--ease)}
@@ -1118,7 +1118,7 @@ body.hdr-dark:not(.menu-open) .nav>a[aria-current=page]{color:var(--champagne)}
 .gift-summary span{padding:6px 10px;border-radius:99px;background:var(--stone);font-size:.78rem}
 /* catálogo: franja oscura cinematográfica */
 .page-hero.dark{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(70% 120% at 50% 0,#3a1b2a,#160d12 62%,var(--obsidian));color:var(--on-dark);padding-bottom:clamp(34px,4.5vw,56px)}
-.page-hero.dark::before{content:"RAMCE’S";position:absolute;left:50%;top:54%;translate:-50% -50%;z-index:-1;font:500 clamp(6rem,20vw,20rem)/.8 var(--serif);letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px rgba(245,238,228,.07);white-space:nowrap;pointer-events:none}
+.page-hero.dark::before{content:"ORIÓN";position:absolute;left:50%;top:54%;translate:-50% -50%;z-index:-1;font:500 clamp(6rem,20vw,20rem)/.8 var(--serif);letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px rgba(245,238,228,.07);white-space:nowrap;pointer-events:none}
 .page-hero.dark .lead,.page-hero.dark .crumbs{color:var(--on-dark-muted)}
 .page-hero.dark h1 em{color:var(--champagne)}
 .page-hero.dark .chip{border-color:rgba(245,238,228,.22);color:var(--on-dark)}
@@ -1538,7 +1538,7 @@ html.mv .h9 .hero-ctas{opacity:0;animation:fadeUp2 1.2s 1.3s var(--ease) forward
 .h9-orbit circle{fill:#f4e6c2;stroke:none;filter:drop-shadow(0 0 6px #f4e6c2)}
 .h9-orbit g{transform-origin:300px 300px;transform-box:view-box}
 .h9-orbit .o2 ellipse{stroke-dasharray:.004 .012;opacity:.6}
-html.mv .h9-orbit .o1 ellipse{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s .5s var(--ease) forwards}
+html.mv .h9-orbit .o1 ellipse{animation:draw 2.4s .5s var(--ease) forwards}
 html.mv .h9-orbit .o1{animation:spin 40s linear infinite}
 html.mv .h9-orbit .o2{animation:spin 64s linear infinite reverse}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -1881,3 +1881,21 @@ html.mv .h9-title em .ch{animation:chIn 1.1s var(--ease) forwards;animation-dela
 @media (max-width:1100px){.header-actions .simple-link{display:none}}
 .footer-bottom a{color:inherit}
 
+
+/* =====================================================================
+   20. ORIÓN JOYERÍA — constelación de Orión en el cielo de la portada
+   ===================================================================== */
+.h9-orion{position:absolute;left:41%;top:9%;height:min(66vh,560px);width:auto;overflow:visible;opacity:.7}
+.h9-orion .or-l path{fill:none;stroke:rgba(230,207,159,.28);stroke-width:.35;vector-effect:non-scaling-stroke}
+.h9-orion .or-l path{stroke-dasharray:240;stroke-dashoffset:240}
+.h9-orion .or-s circle{fill:#f4e6c2;filter:drop-shadow(0 0 2px rgba(244,230,194,.9))}
+.h9-orion .or-s circle.big{fill:#fff4dc;filter:drop-shadow(0 0 4px rgba(244,230,194,.95))}
+html.mv .h9-orion .or-l path{animation:orDraw 3.2s 1.2s var(--ease) forwards}
+html.mv .h9-orion .or-s circle{animation:orTw 4s ease-in-out infinite}
+html.mv .h9-orion .or-s circle:nth-child(2n){animation-delay:-1.3s}
+html.mv .h9-orion .or-s circle:nth-child(3n){animation-delay:-2.6s;animation-duration:5.5s}
+html:not(.mv) .h9-orion .or-l path{stroke-dashoffset:0}
+@keyframes orDraw{to{stroke-dashoffset:0}}
+@keyframes orTw{0%,100%{opacity:1}50%{opacity:.35}}
+@media (max-width:980px){.h9-orion{left:auto;right:4%;top:4%;height:44vh;opacity:.45}}
+@media (prefers-reduced-motion:reduce){.h9-orion .or-l path{stroke-dashoffset:0;animation:none}.h9-orion .or-s circle{animation:none}}

@@ -1,7 +1,8 @@
 {
   "urlBase": "https://impulsestudiocl.github.io/joyer-a-ramces/",
   "_urlBase": "URL pública final del sitio, terminada en /. Ej.: https://TU-USUARIO.github.io/NOMBRE-REPO/  — al completarla se generan canonical, og:url, sitemap.xml y robots.txt con sitemap.",
-  "nombre": "Ramce’s Joyería",
+  "nombre": "Orión Joyería",
+  "marca": "ORIÓN",
   "whatsapp": "56927793657",
   "telefonoTexto": "+56 9 2779 3657",
   "email": "contacto@joyeriaramces.cl",

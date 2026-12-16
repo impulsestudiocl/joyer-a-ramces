@@ -14,7 +14,7 @@ export async function start() {
   }
   if (!root.querySelector('.product')) {
     root.innerHTML = productHTML(p, { root: document.documentElement.dataset.root || '', fechaTexto: data.meta.generado });
-    document.title = `${p.nombre} | Ramce’s Joyería`;
+    document.title = `${p.nombre} | Orión Joyería`;
   }
   addRecent(p.id);
   gallery(p);
@@ -144,7 +144,7 @@ function actions(p) {
   $$('[data-wa-intent]').forEach(b => b.addEventListener('click', () => openWa(waProductText(p, b.dataset.waIntent))));
   $('[data-share]')?.addEventListener('click', async () => {
     const link = absUrl(p._url);
-    if (navigator.share) { try { await navigator.share({ title: p.nombre, text: `${p.nombre} · Ramce’s Joyería`, url: link }) } catch {} }
+    if (navigator.share) { try { await navigator.share({ title: p.nombre, text: `${p.nombre} · Orión Joyería`, url: link }) } catch {} }
     else { try { await navigator.clipboard.writeText(link); toast('Enlace copiado') } catch { toast('Copia el enlace desde la barra de direcciones') } }
   });
   $('[data-reserve]')?.addEventListener('click', () => reserve(p));

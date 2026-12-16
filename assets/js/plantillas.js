@@ -119,7 +119,7 @@ export function productHTML(p, { root = '', related = [], fechaTexto = '' } = {}
 }
 
 /* Ocasiones sugeridas (filtro del catálogo y de la versión simple). Se deducen del tipo de joya, estilo y piedras:
-   son una guía de Ramce’s para elegir, no una clasificación publicada por la tienda. */
+   son una guía de Orión Joyería para elegir, no una clasificación publicada por la tienda. */
 export const OCASIONES = ['Cumpleaños', 'Fiestas', 'Galas y eventos', 'Aniversario y pareja', 'Compromiso', 'Graduación', 'Bautizo y primera comunión', 'Nacimiento y niñez'];
 export function ocasiones(p) {
   const st = new Set(p.estilos || []), cat = p.categoria, n = norm(p.nombre), stones = (p.piedras || []).length > 0 || /perla/.test(n);

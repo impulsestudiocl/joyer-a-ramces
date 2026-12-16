@@ -11,7 +11,7 @@ const FACETS = [
   { key: 'piedra', label: 'Piedras y detalles', get: p => p.piedras || [] },
   { key: 'estilo', label: 'Estilo', get: p => p.estilos || [] },
   { key: 'marca', label: 'Marca de reloj', get: p => p.marca ? [p.marca] : [] },
-  { key: 'extra', label: 'Experiencia', get: p => [p.modelo3d?.activo ? 'Vista 3D disponible' : null, p.destacado ? 'Selección Ramce’s' : null].filter(Boolean) }
+  { key: 'extra', label: 'Experiencia', get: p => [p.modelo3d?.activo ? 'Vista 3D disponible' : null, p.destacado ? 'Selección Orión' : null].filter(Boolean) }
 ];
 const ORDER = { recomendados: 'Recomendados', recientes: 'Más recientes', nombre: 'Nombre A–Z', 'precio-asc': 'Precio: menor a mayor', 'precio-desc': 'Precio: mayor a menor' };
 
@@ -110,7 +110,7 @@ export async function start() {
     if (state.orden !== 'recomendados') p.set('orden', state.orden);
     const qs = p.toString(); history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
     const title = state.f.cat?.size === 1 ? [...state.f.cat][0] : 'Catálogo';
-    document.title = `${title} | Ramce’s Joyería · Santiago`;
+    document.title = `${title} | Orión Joyería · Santiago`;
     $('#pageTitle').textContent = state.f.cat?.size === 1 ? [...state.f.cat][0] : 'Todas las joyas';
   }
 

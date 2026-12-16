@@ -1,5 +1,5 @@
 /* Portada V9 «Medianoche y nácar» (sobre la base V6): hero con luz por joya, colecciones, joya protagonista guiada por scroll,
-   Estudio Ramce’s (3D bajo demanda), carruseles y relato. Nada bloquea el desplazamiento nativo. */
+   Estudio Orión (3D bajo demanda), carruseles y relato. Nada bloquea el desplazamiento nativo. */
 import { $, $$, catalog, cardHTML, rail, reveal, reduceMotion, url, toast, toggleFullscreen } from './nucleo.js';
 import { scenes, onScrub, seg } from './escena.js';
 
@@ -154,7 +154,7 @@ function protagCompact(s, sprite, marks) {
   io.observe(s);
 }
 
-/* ---------- 6. Estudio Ramce’s: selector de joyas, luz, giro, pantalla completa y foto ↔ 3D ---------- */
+/* ---------- 6. Estudio Orión: selector de joyas, luz, giro, pantalla completa y foto ↔ 3D ---------- */
 function estudio() {
   const st = $('#estudioStage'); if (!st) return;
   const picks = $$('.model-pick'), poster = $('#estudioPoster'), box = $('#estudioCanvas'), loader = $('#estudioLoader'), tools = $('#estudioTools'), startBtn = $('[data-estudio-start]'), label = $('#estudioLabel'), link = $('#estudioLink');

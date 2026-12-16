@@ -1,4 +1,4 @@
-/* Ramce's · versión simple: filtros del catálogo y «ver más». Sin dependencias. */
+/* Orión Joyería · versión simple: filtros del catálogo y «ver más». Sin dependencias. */
 (function () {
   var PAGE = 30, shown = PAGE, cat = '', metal = '', occ = '', q = '';
   var grid = document.getElementById('sGrid'); if (!grid) return;

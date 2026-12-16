@@ -1,4 +1,4 @@
-/* RAMCE'S V4 — núcleo compartido: datos, almacenamiento, WhatsApp, tarjetas, encabezado, búsqueda y lista de interés. */
+/* ORIÓN JOYERÍA — núcleo compartido: datos, almacenamiento, WhatsApp, tarjetas, encabezado, búsqueda y lista de interés. */
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const ROOT = document.documentElement.dataset.root || '';
@@ -374,7 +374,7 @@ export async function openList() {
     if (rm) { toggleFav(rm.dataset.remove); rm.closest('.list-item').remove(); $$(`[data-fav="${CSS.escape(rm.dataset.remove)}"]`).forEach(b => b.setAttribute('aria-pressed', 'false')); $('.modal-head h2', d).textContent = `Mi lista de interés (${favorites().length})` }
     if (e.target.closest('[data-send-list]')) {
       const list = favorites().map(id => data.byId.get(id)).filter(Boolean);
-      openWa(`Hola, me interesan estas joyas de Ramce’s. ¿Podrían indicarme precio y disponibilidad?\n\n${list.map(productLine).join('\n')}`);
+      openWa(`Hola, me interesan estas joyas de Orión Joyería. ¿Podrían indicarme precio y disponibilidad?\n\n${list.map(productLine).join('\n')}`);
     }
     if (e.target.closest('[data-compare-list]')) { d.closeAnimated(); const ids = favorites().slice(0, 3); openCompare(ids) }
   });

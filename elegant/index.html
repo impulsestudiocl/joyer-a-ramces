@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Relojería y Joyería Elegant · Maipú, desde 1980</title>
-<meta name="claude:search" content="Sitio web de una relojería y joyería de barrio en Maipú, Chile. Muestra un reloj dorado en 3D que marca la hora real, una vitrina de relojes Festina, Casio, Seiko y Curren con precios, joyería en oro y plata, servicio técnico y cómo llegar. Estilo de boutique nocturna en negro y oro.">
+<meta name="claude:search" content="Sitio web de una relojería y joyería de barrio en Maipú, Chile, con desplazamiento cinematográfico. Un reloj dorado en 3D marca la hora real, un reloj protagonista gira guiado por el scroll y un estudio 3D muestra cinco relojes modelados en Blender. Incluye vitrina con precios, joyería, servicio técnico y cómo llegar, en negro y oro.">
 <meta name="description" content="Relojería y Joyería Elegant, en Maipú desde 1980. Relojes Festina, Casio, Seiko y Curren, joyas en oro y plata, cambio de pila y correas, reparación de relojes y joyas.">
 <meta name="theme-color" content="#0d0c0b">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -13,9 +13,11 @@
 </head>
 <body>
 <div class="telon" id="telon" aria-hidden="true">
-  <div class="telon-esfera"><i></i></div>
-  <p class="telon-marca">ELEGANT</p>
+  <div class="telon-esfera"><i></i><b></b></div>
+  <p class="telon-marca"><span style="--i:0">E</span><span style="--i:1">L</span><span style="--i:2">E</span><span style="--i:3">G</span><span style="--i:4">A</span><span style="--i:5">N</span><span style="--i:6">T</span></p>
+  <small>Relojería y joyería · Maipú</small>
 </div>
+<div class="hilo" id="hilo" aria-hidden="true"></div>
 
 <header class="cab" id="cab">
   <a class="marca" href="#inicio" aria-label="Elegant, inicio">
@@ -24,6 +26,7 @@
   </a>
   <nav class="nav" id="nav" aria-label="Secciones">
     <a href="#vitrina">Relojes</a>
+    <a href="#estudio">Estudio 3D</a>
     <a href="#joyeria">Joyería</a>
     <a href="#servicio">Servicio técnico</a>
     <a href="#visitanos">Visítanos</a>
@@ -33,116 +36,182 @@
 </header>
 
 <main id="inicio">
-  <!-- Portada: reloj 3D que marca la hora real -->
-  <section class="hero">
+  <!-- 1. Portada: reloj 3D que marca la hora real -->
+  <section class="hero" data-chispas="7">
+    <canvas class="polvo" aria-hidden="true"></canvas>
     <div class="hero-luz" aria-hidden="true"></div>
     <div class="hero-txt">
-      <h1 class="reveal">El tiempo,<br><em>en buenas manos.</em></h1>
+      <h1 class="titulo-letras" aria-label="El tiempo, en buenas manos."><span class="l1">El tiempo,</span><em class="l2">en buenas manos.</em></h1>
       <p class="hero-lead reveal">Relojería y joyería en Maipú desde 1980. Festina, Casio, Seiko y Curren en vitrina, joyas en oro y plata, y taller propio para tu reloj y tus joyas.</p>
       <div class="hero-cta reveal">
         <a class="btn btn-oro" href="#vitrina">Ver la vitrina</a>
-        <a class="btn btn-borde" href="#visitanos">Cómo llegar</a>
+        <a class="btn btn-borde" href="#estudio">Abrir el estudio 3D</a>
       </div>
       <p class="hero-dato reveal">Av. 5 de Abril 33, local 1901 · a pasos del metro Plaza de Maipú</p>
     </div>
     <figure class="hero-reloj">
-      <div class="visor-caja">
+      <div class="visor-caja" data-speed="-.06">
         <div class="dial" aria-hidden="true">
           <svg viewBox="0 0 200 200" class="dial-marcas" id="dialMarcas"></svg>
           <svg viewBox="0 0 200 200" class="dial-seg"><line x1="100" y1="14" x2="100" y2="1.5"/><circle cx="100" cy="4" r="1.6"/></svg>
         </div>
         <div class="visor" id="visor">
-          <img class="visor-poster" src="assets/img/reloj-34.webp" width="710" height="721" alt="Reloj dorado de esfera blanca con brazalete de eslabones, modelado en 3D">
+          <img class="visor-poster" src="assets/img/3d/festina-clasico.webp" width="900" height="900" alt="Reloj dorado de esfera blanca con brazalete de eslabones, modelado en 3D">
         </div>
       </div>
       <figcaption>
         <span>Ahora en Maipú: <b id="horaTxt">--:--</b></span>
-        <span class="nota">Modelo 3D ilustrativo, inspirado en un Festina clásico de nuestra vitrina. Arrástralo para girarlo.</span>
+        <span class="nota">Modelo 3D hecho en Blender a partir de un Festina clásico de nuestra vitrina. Arrástralo para girarlo.</span>
       </figcaption>
     </figure>
+    <a class="desliza" href="#marcas" aria-label="Bajar a la siguiente sección"><span></span></a>
   </section>
 
-  <div class="cinta" aria-label="Marcas en tienda">
-    <div class="cinta-pista">
-      <span>Festina</span><span>Casio</span><span>G-Shock</span><span>Seiko</span><span>Curren</span><span>Diesel</span><span>Lotus</span><span>Calypso</span>
-      <span aria-hidden="true">Festina</span><span aria-hidden="true">Casio</span><span aria-hidden="true">G-Shock</span><span aria-hidden="true">Seiko</span><span aria-hidden="true">Curren</span><span aria-hidden="true">Diesel</span><span aria-hidden="true">Lotus</span><span aria-hidden="true">Calypso</span>
-    </div>
+  <!-- 2. Marcas que se deslizan con el scroll -->
+  <div class="marcas" id="marcas" aria-label="Marcas en tienda: Festina, Casio, G-Shock, Seiko, Curren, Diesel, Lotus y Calypso">
+    <p class="deriva" data-drift="-.45" aria-hidden="true">Festina <i></i> Casio <i></i> G-Shock <i></i> Seiko <i></i> Curren <i></i> Diesel <i></i> Lotus <i></i> Calypso <i></i> Festina <i></i> Casio</p>
+    <p class="deriva fina" data-drift=".3" aria-hidden="true">Relojes <i></i> Joyas en oro <i></i> Plata <i></i> Correas <i></i> Pilas <i></i> Reparaciones <i></i> Relojes <i></i> Joyas en oro</p>
   </div>
 
-  <!-- Vitrina -->
+  <!-- 3. Reloj protagonista guiado por el scroll -->
+  <section class="protag" id="protagonista" data-scrub aria-labelledby="t-prot">
+    <div class="protag-fija">
+      <span class="protag-luz" aria-hidden="true"></span>
+      <div class="protag-escena">
+        <span class="protag-halo" aria-hidden="true"></span>
+        <img class="protag-poster" src="assets/img/3d/festina-burdeo.webp" width="900" height="900" alt="Festina bicolor de esfera burdeo con cristales, modelado en 3D">
+        <div class="protag-3d" aria-hidden="true"></div>
+        <span class="protag-piso" aria-hidden="true"></span>
+      </div>
+      <header class="protag-cab">
+        <h2 id="t-prot">Festina bicolor, <em>esfera burdeo</em></h2>
+        <p>Uno de los relojes de nuestra vitrina, modelado pieza por pieza en Blender.</p>
+      </header>
+      <ol class="protag-datos">
+        <li data-at=".18"><small>Caja</small><b>Acero y tono oro rosa</b></li>
+        <li data-at=".30"><small>Esfera</small><b>Burdeo con cristales</b></li>
+        <li data-at=".42"><small>Bisel</small><b>Graduado, con punto luminoso</b></li>
+        <li data-at=".54"><small>Resistencia</small><b>10 bar · fecha a las 3</b></li>
+      </ol>
+      <div class="protag-cta" data-at=".76">
+        <a class="btn btn-oro" data-wa="Hola, quiero consultar por el Festina bicolor de esfera burdeo." href="https://wa.me/56948482156">Consultar disponibilidad</a>
+        <a class="btn btn-borde" href="#estudio">Verlo en el estudio 3D</a>
+      </div>
+      <div class="protag-avance" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <!-- 4. Vitrina -->
   <section class="claro" id="vitrina">
     <div class="ancho">
       <div class="sec-cab">
-        <h2 class="reveal">En vitrina</h2>
+        <h2 class="titulo-mascara"><span>En vitrina</span></h2>
         <p class="reveal">Fotos tomadas en nuestra tienda. Los precios son los publicados en nuestro Instagram: confirma modelo y disponibilidad por WhatsApp antes de venir.</p>
       </div>
-      <div class="filtros" role="group" aria-label="Filtrar por marca" id="filtros"></div>
+      <div class="filtros reveal" role="group" aria-label="Filtrar por marca" id="filtros"></div>
       <div class="vitrina" id="grilla"></div>
     </div>
   </section>
 
-  <!-- Joyería -->
-  <section class="oscuro joyeria" id="joyeria">
-    <div class="ancho partido">
-      <figure class="foto-alta reveal"><img src="assets/img/cadenas-colgantes.webp" width="579" height="468" loading="lazy" alt="Cadenas de oro y plata en bustos de terciopelo y colgantes con precio de $45.900"></figure>
-      <div>
-        <h2 class="reveal">Joyas en oro <em>y plata</em></h2>
-        <p class="reveal">Cadenas, colgantes, aros y perlas de Mallorca para regalar o para ti. Escríbenos y te mostramos lo que hay en vitrina.</p>
-        <ul class="lista reveal">
-          <li><b>Cadenas</b><span>Distintos tejidos, finas y gruesas, en oro y plata.</span></li>
-          <li><b>Colgantes</b><span>Medallas y colgantes con piedra. En vitrina a $45.900.</span></li>
-          <li><b>Aros y conjuntos</b><span>Corazones, perlas y piezas para San Valentín y el Día de la Madre.</span></li>
-          <li><b>Perlas de Mallorca</b><span>Collares y aros, especiales para regalo.</span></li>
-        </ul>
-        <a class="btn btn-oro reveal" data-wa="Hola, quiero consultar por joyas de oro y plata." href="https://wa.me/56948482156">Consultar por una joya</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Servicio técnico -->
-  <section class="claro" id="servicio">
+  <!-- 5. Estudio 3D -->
+  <section class="oscuro estudio" id="estudio" data-chispas="5">
     <div class="ancho">
       <div class="sec-cab">
-        <h2 class="reveal">Servicio técnico</h2>
-        <p class="reveal">Más de 40 años reparando relojes y joyas en Maipú. Trae tu reloj o tu joya y te decimos qué necesita.</p>
+        <h2 class="titulo-mascara"><span>Estudio <em>Elegant</em></span></h2>
+        <p class="reveal">Cinco relojes de la vitrina modelados en Blender. Gíralos, acércalos y cambia la luz. Todos marcan la hora de Maipú en este momento.</p>
       </div>
+      <div class="estudio-grid">
+        <div class="estudio-escena reveal" id="estudioEscena">
+          <img class="estudio-poster" id="estudioPoster" src="assets/img/3d/festina-clasico.webp" width="900" height="900" alt="">
+          <div class="estudio-3d" id="estudio3d"></div>
+          <div class="estudio-carga" id="estudioCarga" hidden><i></i><span>Cargando modelo</span></div>
+          <button class="btn btn-oro estudio-iniciar" id="estudioIniciar" type="button">Abrir en 3D</button>
+          <div class="estudio-herr" id="estudioHerr" hidden>
+            <div class="luces" role="group" aria-label="Luz del estudio">
+              <button type="button" data-luz="calida" aria-pressed="true">Cálida</button>
+              <button type="button" data-luz="neutra" aria-pressed="false">Neutra</button>
+              <button type="button" data-luz="fria" aria-pressed="false">Fría</button>
+            </div>
+            <button type="button" class="herr" id="estudioGiro" aria-pressed="true">Giro</button>
+            <button type="button" class="herr" id="estudioCentro">Centrar</button>
+            <button type="button" class="herr" id="estudioPantalla">Pantalla completa</button>
+          </div>
+        </div>
+        <div class="estudio-lista">
+          <p class="estudio-nombre" id="estudioNombre" aria-live="polite">Festina clásico dorado</p>
+          <p class="estudio-desc" id="estudioDesc"></p>
+          <div class="modelos" role="radiogroup" aria-label="Elegir reloj" id="modelos"></div>
+          <p class="nota">Modelos ilustrativos hechos a partir de las fotos de la tienda: muestran el estilo de cada reloj, no son réplicas exactas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Joyería -->
+  <section class="claro joyeria" id="joyeria">
+    <p class="deriva gigante" data-drift="-.25" aria-hidden="true">Oro <i></i> Plata <i></i> Perlas <i></i> Oro <i></i> Plata</p>
+    <div class="ancho partido">
+      <figure class="foto-alta mascara"><img src="assets/img/cadenas-colgantes.webp" width="579" height="468" loading="lazy" alt="Cadenas de oro y plata en bustos de terciopelo y colgantes con precio de $45.900"></figure>
+      <div>
+        <h2 class="titulo-mascara"><span>Joyas en oro <em>y plata</em></span></h2>
+        <p class="reveal">Cadenas, colgantes, aros y perlas de Mallorca para regalar o para ti. Escríbenos y te mostramos lo que hay en vitrina.</p>
+        <ul class="lista">
+          <li class="reveal"><b>Cadenas</b><span>Distintos tejidos, finas y gruesas, en oro y plata.</span></li>
+          <li class="reveal"><b>Colgantes</b><span>Medallas y colgantes con piedra. En vitrina a $45.900.</span></li>
+          <li class="reveal"><b>Aros y conjuntos</b><span>Corazones, perlas y piezas para San Valentín y el Día de la Madre.</span></li>
+          <li class="reveal"><b>Perlas de Mallorca</b><span>Collares y aros, especiales para regalo.</span></li>
+        </ul>
+        <a class="btn btn-tinta reveal" data-wa="Hola, quiero consultar por joyas de oro y plata." href="https://wa.me/56948482156">Consultar por una joya</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Servicio técnico -->
+  <section class="oscuro servicio" id="servicio" data-chispas="4">
+    <div class="ancho">
+      <p class="frase" data-palabras>Tu reloj merece seguir marcando buenos momentos. Más de 40 años reparando relojes y joyas en Maipú.</p>
       <div class="servicios">
         <article class="serv reveal">
-          <img src="assets/img/taller.webp" width="518" height="600" loading="lazy" alt="Manos con guantes cambiando la pila de un reloj sobre un tapete de taller">
-          <h3>Relojería</h3>
-          <ul><li>Cambio de pila</li><li>Reparación y repuestos</li><li>Cambio de módulo</li><li>Ajuste de punteros</li><li>Limpieza de máquina</li></ul>
+          <figure><img src="assets/img/taller.webp" width="518" height="600" loading="lazy" alt="Manos con guantes cambiando la pila de un reloj sobre un tapete de taller"></figure>
+          <div><h3>Relojería</h3>
+          <ul><li>Cambio de pila</li><li>Reparación y repuestos</li><li>Cambio de módulo</li><li>Ajuste de punteros</li><li>Limpieza de máquina</li></ul></div>
         </article>
         <article class="serv reveal">
-          <img src="assets/img/correas-color.webp" width="579" height="1028" loading="lazy" alt="Muro de correas de reloj de silicona y cuero en muchos colores">
-          <h3>Correas</h3>
-          <ul><li>Cuero, desde $9.900</li><li>Silicona en muchos colores</li><li>Para hombre y mujer</li><li>Cambio de correa en tienda</li></ul>
+          <figure><img src="assets/img/correas-color.webp" width="579" height="1028" loading="lazy" alt="Muro de correas de reloj de silicona y cuero en muchos colores"></figure>
+          <div><h3>Correas</h3>
+          <ul><li>Cuero, desde $9.900</li><li>Silicona en muchos colores</li><li>Para hombre y mujer</li><li>Cambio de correa en tienda</li></ul></div>
         </article>
         <article class="serv reveal">
-          <img src="assets/img/correas-cuero.webp" width="821" height="508" loading="lazy" alt="Dos correas de cuero con hebilla de acero">
-          <h3>Joyería</h3>
-          <ul><li>Arreglo de cadenas y anillos</li><li>Soldaduras en oro y plata</li><li>Restauración de joyas</li><li>También copia de llaves con chip</li></ul>
+          <figure><img src="assets/img/correas-cuero.webp" width="821" height="508" loading="lazy" alt="Dos correas de cuero con hebilla de acero"></figure>
+          <div><h3>Joyería</h3>
+          <ul><li>Arreglo de cadenas y anillos</li><li>Soldaduras en oro y plata</li><li>Restauración de joyas</li><li>También copia de llaves con chip</li></ul></div>
         </article>
       </div>
+      <ol class="pasos">
+        <li class="reveal"><b>Tráelo</b><span>Al local, de 10:00 a 18:00.</span></li>
+        <li class="reveal"><b>Lo revisamos</b><span>Te decimos qué necesita tu reloj o tu joya.</span></li>
+        <li class="reveal"><b>Lo retiras</b><span>Funcionando y listo para usar.</span></li>
+      </ol>
     </div>
   </section>
 
-  <!-- Historia -->
-  <section class="oscuro historia">
+  <!-- 8. Historia -->
+  <section class="historia claro">
     <div class="ancho partido inverso">
       <div>
-        <p class="cifra reveal">1980</p>
-        <h2 class="reveal">Más de 40 años <em>en el centro de Maipú</em></h2>
-        <p class="reveal">Desde 1980 vendemos y reparamos relojes y joyas en Maipú, a pasos de la plaza. Hace poco renovamos por primera vez nuestras vitrinas y el local, para seguir creciendo junto a quienes nos visitan.</p>
+        <p class="cifra" data-speed="-.08" aria-hidden="true">1980</p>
+        <h2 class="titulo-mascara"><span>Más de 40 años <em>en el centro de Maipú</em></span></h2>
+        <p class="parrafo" data-palabras>Desde 1980 vendemos y reparamos relojes y joyas en Maipú, a pasos de la plaza. Hace poco renovamos por primera vez nuestras vitrinas y el local, para seguir creciendo junto a quienes nos visitan.</p>
       </div>
-      <figure class="foto-alta reveal"><img src="assets/img/local-maipu.webp" width="578" height="908" loading="lazy" alt="Fachada del local de Relojería Elegant con vitrinas iluminadas y letreros de Festina, Lotus y Calypso"></figure>
+      <figure class="foto-alta mascara"><img src="assets/img/local-maipu.webp" width="578" height="908" loading="lazy" alt="Fachada del local de Relojería Elegant con vitrinas iluminadas y letreros de Festina, Lotus y Calypso"></figure>
     </div>
   </section>
 
-  <!-- Visítanos -->
-  <section class="claro" id="visitanos">
+  <!-- 9. Visítanos -->
+  <section class="oscuro" id="visitanos">
     <div class="ancho partido">
       <div>
-        <h2 class="reveal">Visítanos</h2>
+        <h2 class="titulo-mascara"><span>Visítanos</span></h2>
         <dl class="datos reveal">
           <dt>Dirección</dt><dd>Av. 5 de Abril 33, local 1901, Maipú<br>A pasos del metro Plaza de Maipú</dd>
           <dt>Horario</dt><dd>10:00 a 18:00</dd>
@@ -151,12 +220,14 @@
         </dl>
         <div class="hero-cta reveal">
           <a class="btn btn-oro" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%205%20de%20Abril%2033%2C%20Maip%C3%BA%2C%20Chile">Abrir en Google Maps</a>
-          <a class="btn btn-borde oscuro-txt" data-wa="Hola, ¿tienen disponible un modelo que vi en su página?" href="https://wa.me/56948482156">Escribir por WhatsApp</a>
+          <a class="btn btn-borde" data-wa="Hola, ¿tienen disponible un modelo que vi en su página?" href="https://wa.me/56948482156">Escribir por WhatsApp</a>
         </div>
       </div>
-      <div class="mapa reveal">
-        <iframe title="Mapa: Av. 5 de Abril 33, Maipú" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.+5+de+Abril+33,+Maip%C3%BA,+Chile&amp;output=embed"></iframe>
-        <p>Av. 5 de Abril 33, local 1901, Maipú</p>
+      <div class="mapa reveal" id="mapa">
+        <button class="mapa-tapa" type="button" id="mapaBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+          <b>Av. 5 de Abril 33, local 1901</b><span>Maipú · Ver el mapa aquí</span>
+        </button>
       </div>
     </div>
   </section>
@@ -165,7 +236,7 @@
 <footer class="pie">
   <div class="ancho pie-fila">
     <a class="marca" href="#inicio"><span class="marca-mono">E</span><span class="marca-txt"><b>ELEGANT</b><small>Relojería y joyería · desde 1980</small></span></a>
-    <p>Fotos de la tienda tomadas de @relojeriaelegant.cl. El reloj 3D es un modelo ilustrativo hecho para esta página. Precios referenciales según publicaciones; pueden cambiar.</p>
+    <p>Fotos de la tienda tomadas de @relojeriaelegant.cl. Los relojes 3D son modelos ilustrativos hechos en Blender para esta página. Precios referenciales según publicaciones; pueden cambiar.</p>
   </div>
 </footer>
 

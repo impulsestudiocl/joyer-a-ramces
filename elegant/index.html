@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Relojería y Joyería Elegant · Maipú, desde 1980</title>
-<meta name="claude:search" content="Sitio web de una relojería y joyería de barrio en Maipú, Chile, con desplazamiento cinematográfico. Un reloj dorado en 3D marca la hora real, un reloj protagonista gira guiado por el scroll y un estudio 3D muestra cinco relojes modelados en Blender. Incluye vitrina con precios, joyería, servicio técnico y cómo llegar, en negro y oro.">
+<meta name="claude:search" content="Sitio web de una relojería y joyería de barrio en Maipú, Chile, con desplazamiento cinematográfico. Un reloj dorado en 3D marca la hora real, un reloj protagonista gira guiado por el scroll y un estudio 3D muestra ocho relojes modelados en Blender. Incluye catálogo de 56 relojes con carro y pago Webpay, joyería, servicio técnico y cómo llegar, en negro y oro.">
 <meta name="description" content="Relojería y Joyería Elegant, en Maipú desde 1980. Relojes Festina, Casio, Seiko y Curren, joyas en oro y plata, cambio de pila y correas, reparación de relojes y joyas.">
 <meta name="theme-color" content="#0d0c0b">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -25,13 +25,17 @@
     <span class="marca-txt"><b>ELEGANT</b><small>Relojería y joyería · desde 1980</small></span>
   </a>
   <nav class="nav" id="nav" aria-label="Secciones">
-    <a href="#vitrina">Relojes</a>
+    <a href="catalogo.html">Catálogo</a>
     <a href="#estudio">Estudio 3D</a>
     <a href="#joyeria">Joyería</a>
     <a href="#servicio">Servicio técnico</a>
     <a href="#visitanos">Visítanos</a>
   </nav>
   <a class="btn btn-borde cab-wa" data-wa="Hola, vengo desde su página web." href="https://wa.me/56948482156">WhatsApp</a>
+  <button class="carro-btn" type="button" data-carro-abrir aria-label="Abrir el carro">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+    <span class="carro-n" data-carro-n hidden>0</span>
+  </button>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span></button>
 </header>
 
@@ -44,7 +48,7 @@
       <h1 class="titulo-letras" aria-label="El tiempo, en buenas manos."><span class="l1">El tiempo,</span><em class="l2">en buenas manos.</em></h1>
       <p class="hero-lead reveal">Relojería y joyería en Maipú desde 1980. Festina, Casio, Seiko y Curren en vitrina, joyas en oro y plata, y taller propio para tu reloj y tus joyas.</p>
       <div class="hero-cta reveal">
-        <a class="btn btn-oro" href="#vitrina">Ver la vitrina</a>
+        <a class="btn btn-oro" href="catalogo.html">Ver el catálogo</a>
         <a class="btn btn-borde" href="#estudio">Abrir el estudio 3D</a>
       </div>
       <p class="hero-dato reveal">Av. 5 de Abril 33, local 1901 · a pasos del metro Plaza de Maipú</p>
@@ -110,6 +114,10 @@
       </div>
       <div class="filtros reveal" role="group" aria-label="Filtrar por marca" id="filtros"></div>
       <div class="vitrina" id="grilla"></div>
+      <div class="vitrina-mas reveal">
+        <p>Estos son algunos destacados. En el catálogo están los 56 relojes que hemos mostrado en Instagram, con filtros y compra en línea con Webpay.</p>
+        <a class="btn btn-tinta" href="catalogo.html">Ver el catálogo completo</a>
+      </div>
     </div>
   </section>
 
@@ -118,7 +126,7 @@
     <div class="ancho">
       <div class="sec-cab">
         <h2 class="titulo-mascara"><span>Estudio <em>Elegant</em></span></h2>
-        <p class="reveal">Cinco relojes de la vitrina modelados en Blender. Gíralos, acércalos y cambia la luz. Todos marcan la hora de Maipú en este momento.</p>
+        <p class="reveal">Ocho relojes de la vitrina modelados en Blender. Gíralos, acércalos y cambia la luz. Todos marcan la hora de Maipú en este momento.</p>
       </div>
       <div class="estudio-grid">
         <div class="estudio-escena reveal" id="estudioEscena">

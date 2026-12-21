@@ -1,5 +1,6 @@
 /* Relojería y Joyería Elegant · comportamiento de la página (sin dependencias; el visor 3D se carga bajo demanda). */
 import { escenas, onScrub, tramo, reduce } from './escena.js';
+import { montarCarro } from './carro.js';
 
 const WA = '56948482156';
 const $ = (s, r = document) => r.querySelector(s);
@@ -18,6 +19,9 @@ const MODELOS = [
   { id: 'seiko-azul', nombre: 'Seiko acero, esfera azul', desc: 'Acero pulido y satinado, bisel estriado, día y fecha, agujas luminosas y segundero rojo.' },
   { id: 'casio-mujer', nombre: 'Casio mujer, cuero café', desc: 'Caja delgada tono oro rosa, esfera champán con índices finos y correa de cuero café.' },
   { id: 'curren-cuadrado', nombre: 'Curren cuadrado, correa blanca', desc: 'Caja cuadrada dorada, esfera crema con cristales y correa de silicona blanca con relieve.' },
+  { id: 'festina-azul', nombre: 'Festina acero, esfera azul', desc: 'Caja delgada de acero, esfera azul rayos de sol, índices de bastón, fecha a las 4:30 y brazalete de eslabones.' },
+  { id: 'gshock-rojo', nombre: 'Casio G-Shock rojo', desc: 'Resina roja antigolpes, pulsadores con guarda, dos pantallas digitales y agujas luminosas con segundero rojo.' },
+  { id: 'casio-a158', nombre: 'Casio digital de acero', desc: 'El clásico digital: caja rectangular delgada, pantalla con alarma y cronómetro, y brazalete de eslabones.' },
 ];
 /* Vitrina: fotos y precios tal como aparecen en el Instagram de la tienda (precio null = no publicado). */
 const PRODUCTOS = [
@@ -277,6 +281,9 @@ function estudio() {
   $('#estudioCentro').addEventListener('click', () => visor?.reset());
   $('#estudioPantalla').addEventListener('click', async () => { try { document.fullscreenElement ? await document.exitFullscreen() : await escena.requestFullscreen(); } catch {} });
   // en escritorio, el estudio se abre solo al llegar a la sección
+  // ?modelo=id (desde el catálogo): abre ese reloj en el estudio
+  const pedido = new URLSearchParams(location.search).get('modelo');
+  if (pedido && MODELOS.some(m => m.id === pedido)) { estudioAbrir(pedido); return; }
   if (!celular && !reduce && !ahorro()) {
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); abrir3d(); } }, { rootMargin: '30% 0px' });
     io.observe(escena);
@@ -358,7 +365,7 @@ function cursor() {
 document.documentElement.classList.remove('sin-js');
 const retraso = telon();
 titular(retraso);
-vitrina(); enlacesWa(); cabecera(); escenas();
+vitrina(); enlacesWa(); cabecera(); escenas(); montarCarro();
 esfera(); mapa(); estudio();
 // los modelos 3D se cargan cuando termina el telón, para que la entrada no se trabe en equipos lentos
 setTimeout(() => { portada3d(); protagonista(); }, retraso ? retraso + 900 : 0);

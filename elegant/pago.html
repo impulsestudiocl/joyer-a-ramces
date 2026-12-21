@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resultado del pago · Relojería Elegant</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0c0b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/elegant.css">
+</head>
+<body class="pag-pago">
+<header class="cab solida">
+  <a class="marca" href="index.html" aria-label="Elegant, inicio">
+    <span class="marca-mono">E</span>
+    <span class="marca-txt"><b>ELEGANT</b><small>Relojería y joyería · desde 1980</small></span>
+  </a>
+</header>
+<main class="pago">
+  <section class="pago-caja" id="caja" aria-live="polite">
+    <h1 id="titulo">Revisando tu pago…</h1>
+    <p id="bajada"></p>
+    <dl class="comprobante" id="comprobante" hidden></dl>
+    <div class="pago-acc" id="acc"></div>
+  </section>
+</main>
+<script type="module">
+  import { vaciar, waLink, clp } from './assets/carro.js';
+  const q = new URLSearchParams(location.search), $ = s => document.querySelector(s);
+  const estado = q.get('estado') || 'error', orden = q.get('orden') || '';
+  const TIPO = { VD: 'Débito', VN: 'Crédito', VC: 'Crédito en cuotas', SI: '3 cuotas sin interés', S2: '2 cuotas sin interés', NC: 'Cuotas sin interés', VP: 'Prepago' };
+  const filas = [
+    ['Comercio', 'Relojería y Joyería Elegant'], ['Orden de compra', orden], ['Monto', q.get('monto') ? clp(+q.get('monto')) : ''],
+    ['Código de autorización', q.get('auth')], ['Fecha', q.get('fecha') ? new Date(q.get('fecha')).toLocaleString('es-CL', { timeZone: 'America/Santiago' }) : ''],
+    ['Tipo de pago', TIPO[q.get('tipo')] || q.get('tipo')], ['Cuotas', +q.get('cuotas') > 0 ? q.get('cuotas') : ''], ['Tarjeta', q.get('tarjeta') ? `**** ${q.get('tarjeta')}` : ''],
+    ['Detalle', q.get('detalle')],
+  ].filter(f => f[1]);
+  const pintarComprobante = () => {
+    const dl = $('#comprobante'); dl.hidden = false;
+    for (const [k, v] of filas) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; dl.append(dt, dd); }
+  };
+  const t = { aprobado: ['¡Pago aprobado!', 'Gracias por tu compra. Te escribiremos por WhatsApp o correo para coordinar el retiro o el despacho. Guarda este comprobante.'],
+    rechazado: ['El pago fue rechazado', 'Transbank no autorizó la transacción. No se hizo ningún cargo. Puedes intentarlo de nuevo con otra tarjeta.'],
+    anulado: ['Cancelaste el pago', 'No se hizo ningún cargo. Tu carro sigue guardado por si quieres intentarlo otra vez.'],
+    tiempo: ['Se acabó el tiempo para pagar', 'La sesión de Webpay expiró y no se hizo ningún cargo. Tu carro sigue guardado.'],
+    error: ['No pudimos confirmar el pago', 'Si ves un cargo en tu cuenta, escríbenos con tu número de orden y lo revisamos.'] }[estado] || [];
+  $('#titulo').textContent = t[0]; $('#bajada').textContent = t[1];
+  $('#caja').classList.add(estado === 'aprobado' ? 'ok' : 'no');
+  if (estado === 'aprobado') { vaciar(); pintarComprobante(); }
+  else if (orden) filas.splice(2), pintarComprobante();
+  const wa = waLink(`Hola, ${estado === 'aprobado' ? 'acabo de pagar' : 'tuve un problema al pagar'} en la página. Orden ${orden || '(sin número)'}.`);
+  $('#acc').innerHTML = (estado === 'aprobado'
+    ? `<a class="btn btn-oro" href="${wa}">Coordinar por WhatsApp</a><a class="btn btn-borde" href="catalogo.html">Seguir mirando</a>`
+    : `<a class="btn btn-oro" href="catalogo.html#carro">Volver a intentar</a><a class="btn btn-borde" href="${wa}">Escribir por WhatsApp</a>`);
+</script>
+</body>
+</html>

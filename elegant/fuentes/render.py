@@ -5,6 +5,8 @@ BLEND, OUT, RES, SAMPLES = a[0], a[1], int(a[2]), int(a[3])
 view = a[4] if len(a) > 4 else 'tres-cuartos'
 bpy.ops.wm.open_mainfile(filepath=BLEND)
 sc = bpy.context.scene
+for m in bpy.data.materials:
+    if m.name.startswith('Cristal zafiro'): m.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value = .035
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SAMPLES
 sc.cycles.use_denoising = True
 sc.render.resolution_x = sc.render.resolution_y = RES

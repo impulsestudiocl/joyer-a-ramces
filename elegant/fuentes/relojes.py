@@ -324,12 +324,106 @@ def curren_cuadrado(P):
     sil = mat('Silicona blanca', (.93, .93, .92), 0, .55)
     strap(P, sil, P['oro'], lug_y=19.2, w0=22, w1=18, th=3.0, R=(21.5, 23.0, -8.0), ridges=26)
 
+def festina_azul(P):
+    # Festina de hombre: acero 40 mm, caja delgada, esfera azul rayos de sol, índices de bastón y fecha a las 4:30
+    lathe('Caja', [(0,-1.4),(15.8,-1.4),(18.0,-1.0),(19.4,-.1),(20.0,1.4),(20.0,3.6),(19.6,4.6),(18.6,5.4),(17.4,5.75),(17.0,5.5)], P['acero'])
+    lathe('Fondo', [(0,-1.9),(9,-1.85),(14.8,-1.65),(15.8,-1.4)], P['fondo'])
+    dial_m = mat('Esfera azul rayos de sol', (.02, .06, .24), .55, .24, coat=.7)
+    lathe('Esfera', [(0,4.3),(17.0,4.3),(17.0,5.5)], dial_m)
+    blanco = mat('Impreso blanco', (.92,.92,.94), 0, .5)
+    minute_track(P, 16.1, 4.32, blanco, ln=.7, wd=.14)
+    for i in range(12):
+        a = i/12*TAU; r = 13.6
+        if i == 0:
+            for dx in (-.75, .75): box(f'idx0{dx}', (.8, 4.0, .5), (dx, r, 4.55), P['acero'], bevel=.12)
+        else:
+            box(f'idx{i}', (.9, 3.4, .5), (r*math.sin(a), r*math.cos(a), 4.55), P['acero'], bevel=.12, rotz=-a)
+    a = TAU * 4.5 / 12
+    dw = box('marcoFecha', (3.0, 2.6, .3), (11.0*math.sin(a), 11.0*math.cos(a), 4.45), P['acero'], bevel=.1, rotz=-a + math.pi/2)
+    box('discoFecha', (2.5, 2.1, .32), (11.0*math.sin(a), 11.0*math.cos(a), 4.48), P['blanco'], rotz=-a + math.pi/2)
+    text('NumFecha', '21', (11.0*math.sin(a), 11.0*math.cos(a), 4.66), 1.6, P['tinta'], rotz=-a + math.pi/2, extrude=.01)
+    text('Marca', 'FESTINA', (0, 7.4, 4.32), 1.6, blanco, extrude=.01)
+    hands(P, 5.1, 9.4, 14.6, 15.6, P['acero'], shape='baton', w=.75)
+    lathe('Cristal', [(0,6.3),(10,6.25),(17.2,6.0),(17.2,5.5)], P['cristal'], segs=96)
+    crown(P['acero'], x=20.1, z=2.2, r=2.2, L=2.6)
+    lugs(P['acero'], xs=9.4, y=20.4, size=(3.0, 8.2, 3.8), z=1.6)
+    bracelet(P, (P['acero'], P['acero_sat']), w0=21, w1=18, N=34, center_ratio=.3)
+
+def gshock_rojo(P):
+    # G-Shock analógico-digital de resina roja, 53 mm, esfera negra con dos pantallas y cuatro pulsadores
+    resina = mat('Resina roja', (.36, .012, .016), 0, .38)
+    negro = mat('Esfera negra', (.025, .025, .028), .2, .4)
+    gris = mat('Detalle acero', (.72, .72, .74), 1, .25, 'metal')
+    lcd = mat('Pantalla LCD', (.30, .31, .29), 0, .3, coat=.5)
+    c = rounded_rect_prism('Caja', 52, 50, 16, -3.0, 6.2, resina, segs=10)
+    md = c.modifiers.new('bev', 'BEVEL'); md.width = 3.0 * MM; md.segments = 5; md.limit_method = 'ANGLE'
+    lathe('Bisel', [(19.5,6.2),(23.2,6.2),(24.0,8.6),(23.4,10.4),(21.0,11.4),(18.8,11.3),(18.2,10.4)], resina, segs=96)
+    lathe('Fondo', [(0,-3.6),(12,-3.55),(17,-3.2),(18,-3.0)], P['fondo'])
+    lathe('Esfera', [(0,6.6),(18.2,6.6),(18.2,10.4)], negro)
+    lathe('Anillo', [(18.2,8.8),(15.8,7.0),(15.8,6.8),(18.2,6.8)], mat('Anillo gris', (.18,.18,.19), .6, .35), segs=96)
+    for i in range(12):
+        a = i/12*TAU; r = 14.6
+        if i in (3, 6, 9): continue
+        box(f'idx{i}', (1.6, 3.2, 1.2), (r*math.sin(a), r*math.cos(a), 7.3), gris, bevel=.3, rotz=-a)
+        box(f'lumeIdx{i}', (.8, 2.2, .1), (r*math.sin(a), r*math.cos(a), 7.95), P['lume'], rotz=-a)
+    box('Pantalla1', (11, 4.6, .4), (0, -8.6, 6.75), lcd, bevel=.3)
+    text('LCD1', 'SUN 6-30', (0, -8.6, 6.98), 2.6, P['tinta'], extrude=.01)
+    box('Pantalla2', (7.2, 4.0, .4), (6.6, 6.6, 6.75), lcd, bevel=.3)
+    text('LCD2', '10:09', (6.6, 6.6, 6.98), 2.2, P['tinta'], extrude=.01)
+    blanco = mat('Impreso blanco', (.9,.9,.9), 0, .5)
+    text('Marca', 'CASIO', (0, 4.4, 6.62), 1.5, blanco, extrude=.01)
+    text('GS', 'G-SHOCK', (0, 21.0, 11.25), 2.6, mat('Grabado', (.85,.85,.85), 0, .5), extrude=.15).rotation_euler.x = -math.radians(24)
+    hands(P, 9.0, 9.6, 14.8, 16.0, gris, m_sec=mat('Segundero rojo', (.8,.06,.05), .3, .35), lume=P['lume'], shape='baton', w=1.3)
+    cyl('Cubo', 2.0, 1.2, (0, 0, 9.6), gris, segs=32)
+    lathe('Cristal', [(0,11.2),(12,11.15),(18.6,10.9),(18.6,10.3)], P['cristal'], segs=96)
+    for k, ang in enumerate((60, 120, 240, 300)):   # pulsadores con guardas de resina
+        a = math.radians(ang); x, y = 26.2*math.sin(a), 26.2*math.cos(a)
+        cyl(f'puls{k}', 1.6, 4.0, (x, y, 2.0), gris, segs=20, rot=(0, math.pi/2, 0)).rotation_euler.z = -a + math.pi/2
+        g = box(f'guarda{k}', (4.0, 9.0, 5.6), (24.6*math.sin(a), 24.6*math.cos(a), 1.6), resina, bevel=1.6, segs=3, rotz=-a)
+        cyl(f'cabeza{k}', 2.3, 1.6, (27.4*math.sin(a), 27.4*math.cos(a), 2.0), gris, segs=24, rot=(0, math.pi/2, 0)).rotation_euler.z = -a + math.pi/2
+    for k, (lbl, ang) in enumerate((('ADJUST', 300), ('RESET', 60), ('MODE', 240), ('START', 120))):
+        a = math.radians(ang)
+        t = text(f'rot{k}', lbl, (21.6*math.sin(a), 21.6*math.cos(a), 10.6), 1.4, mat('Grabado', (.85,.85,.85), 0, .5), rotz=-a + (math.pi if 90 < ang < 270 else 0), extrude=.12)
+    for k, ang in enumerate((90, 270)):   # nervios del bisel
+        a = math.radians(ang)
+        box(f'nervio{k}', (2.4, 10.0, 2.2), (22.4*math.sin(a), 22.4*math.cos(a), 9.8), resina, bevel=.9, segs=3, rotz=-a + math.pi/2)
+    text('Shock', 'SHOCK RESIST', (0, -21.2, 10.8), 1.3, mat('Grabado', (.85,.85,.85), 0, .5), extrude=.12).rotation_euler.x = math.radians(20)
+    strap(P, resina, P['acero'], lug_y=21.5, w0=27, w1=23, th=4.0, R=(25.5, 26.0, -9.0), ridges=30)
+
+def casio_a158(P):
+    # Casio digital clásico de acero: caja rectangular delgada, pantalla con borde negro y brazalete de eslabones
+    W, H = 33.0, 36.0
+    c = rounded_rect_prism('Caja', W, H, 4.0, -1.0, 6.0, P['acero'], segs=8)
+    md = c.modifiers.new('bev', 'BEVEL'); md.width = 1.6 * MM; md.segments = 4; md.limit_method = 'ANGLE'
+    rounded_rect_prism('Fondo', W - 5, H - 6, 3.0, -1.5, -1.0, P['fondo'])
+    rounded_rect_prism('Marco', W - 6.4, H - 9.6, 2.6, 5.6, 6.2, mat('Marco negro', (.02,.02,.025), 0, .35))
+    lcd = mat('Pantalla LCD', (.50, .53, .46), 0, .28, coat=.5)
+    rounded_rect_prism('LCD', 19.0, 10.6, 1.0, 5.8, 6.28, lcd)
+    tinta = mat('Segmentos', (.05, .06, .05), 0, .5)
+    text('Hora', '10:58', (1.2, -1.2, 6.30), 6.4, tinta, extrude=.01)
+    text('Seg', '50', (8.0, -2.2, 6.30), 3.0, tinta, extrude=.01)
+    text('Dia', 'SU  30', (2.0, 3.6, 6.30), 2.2, tinta, extrude=.01)
+    blanco = mat('Impreso blanco', (.9,.9,.9), 0, .5)
+    azul = mat('Impreso azul', (.25,.4,.85), 0, .5)
+    text('Marca', 'CASIO', (-7.4, 9.0, 6.22), 2.0, blanco, extrude=.01)
+    text('Alarm', 'ALARM CHRONO', (4.2, 9.0, 6.22), 1.2, azul, extrude=.01)
+    text('WR', 'WR', (9.6, 7.4, 6.22), 1.4, mat('Impreso rojo', (.85,.1,.08), 0, .5), extrude=.01)
+    text('Resist', 'WATER RESIST', (0, -9.0, 6.22), 1.3, blanco, extrude=.01)
+    text('Light', 'LIGHT', (-9.4, 6.2, 6.22), .9, blanco, extrude=.01)
+    rounded_rect_prism('Cristal', W - 6.6, H - 9.8, 2.5, 6.2, 6.45, P['cristal'])
+    for k, (x, y) in enumerate(((-17.0, 6.5), (-17.0, -6.5), (17.0, 6.5), (17.0, -6.5))):
+        cyl(f'boton{k}', 1.0, 2.2, (x, y, 2.6), P['acero'], segs=16, rot=(0, math.pi/2, 0))
+    bracelet(P, (P['acero_sat'], P['acero']), lug_y=17.6, w0=18, w1=18, N=46, R=(22.5, 23.0, -6.0), center_ratio=.5)
+
 RELOJES = {
     'festina-clasico': festina_clasico,
     'festina-burdeo': festina_burdeo,
     'seiko-azul': seiko_azul,
     'casio-mujer': casio_mujer,
     'curren-cuadrado': curren_cuadrado,
+    'festina-azul': festina_azul,
+    'gshock-rojo': gshock_rojo,
+    'casio-a158': casio_a158,
 }
 
 def build(rid, out):

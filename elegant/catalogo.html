@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es-CL" class="sin-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo de relojes · Relojería Elegant, Maipú</title>
+<meta name="description" content="Todos los relojes de Relojería Elegant en Maipú: Festina, Casio, G-Shock, Seiko, Curren, Lorus, Diesel y Q&Q. Compra en línea con Webpay o consulta por WhatsApp.">
+<meta name="theme-color" content="#0d0c0b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/elegant.css">
+</head>
+<body class="pag-catalogo">
+<div class="hilo" id="hilo" aria-hidden="true"></div>
+
+<header class="cab solida" id="cab">
+  <a class="marca" href="index.html" aria-label="Elegant, inicio">
+    <span class="marca-mono">E</span>
+    <span class="marca-txt"><b>ELEGANT</b><small>Relojería y joyería · desde 1980</small></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Secciones">
+    <a href="catalogo.html" class="activa" aria-current="page">Catálogo</a>
+    <a href="index.html#estudio">Estudio 3D</a>
+    <a href="index.html#joyeria">Joyería</a>
+    <a href="index.html#servicio">Servicio técnico</a>
+    <a href="index.html#visitanos">Visítanos</a>
+  </nav>
+  <button class="carro-btn" type="button" data-carro-abrir aria-label="Abrir el carro">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+    <span class="carro-n" data-carro-n hidden>0</span>
+  </button>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span></button>
+</header>
+
+<main>
+  <section class="cat-hero">
+    <div class="ancho">
+      <h1 class="titulo-mascara"><span>Catálogo <em>de relojes</em></span></h1>
+      <p class="reveal">Todos los relojes que la tienda ha mostrado en su Instagram, con las fotos tomadas en la vitrina. Los que tienen precio publicado se pueden comprar aquí mismo con Webpay. Para los demás, pregúntanos el precio por WhatsApp.</p>
+    </div>
+  </section>
+
+  <section class="claro cat-cuerpo">
+    <div class="ancho">
+      <div class="cat-barra">
+        <label class="buscar"><span class="sr-only">Buscar</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input type="search" id="q" placeholder="Buscar: dorado, cuero, cronógrafo…" autocomplete="off">
+        </label>
+        <label class="sel"><span>Para</span>
+          <select id="fGenero"><option value="">Todos</option><option value="hombre">Hombre</option><option value="mujer">Mujer</option><option value="unisex">Unisex</option></select>
+        </label>
+        <label class="sel"><span>Estilo</span>
+          <select id="fEstilo"><option value="">Todos</option><option value="clasico">Clásico</option><option value="deportivo">Deportivo</option><option value="cronografo">Cronógrafo</option><option value="digital">Digital</option><option value="moda">Moda</option><option value="joya">Con cristales</option></select>
+        </label>
+        <label class="sel"><span>Ordenar</span>
+          <select id="fOrden"><option value="">Destacados</option><option value="precio-asc">Precio: menor a mayor</option><option value="precio-desc">Precio: mayor a menor</option><option value="nombre">Marca y nombre</option></select>
+        </label>
+        <label class="check"><input type="checkbox" id="fPrecio"> Solo con precio (compra en línea)</label>
+      </div>
+      <div class="filtros" role="group" aria-label="Filtrar por marca" id="filtros"></div>
+      <p class="cat-conteo" id="conteo" aria-live="polite"></p>
+      <div class="vitrina cat-grilla" id="grilla"></div>
+      <div class="cat-vacio" id="vacio" hidden>
+        <p>No encontramos relojes con esos filtros.</p>
+        <button class="btn btn-borde" type="button" id="limpiar">Quitar filtros</button>
+      </div>
+      <p class="nota cat-pie">Fotos de la vitrina tomadas de @relojeriaelegant.cl. Precios publicados por la tienda; pueden cambiar y se confirman al pagar. Stock sujeto a disponibilidad.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="ancho pie-fila">
+    <a class="marca" href="index.html"><span class="marca-mono">E</span><span class="marca-txt"><b>ELEGANT</b><small>Relojería y joyería · desde 1980</small></span></a>
+    <p>Av. 5 de Abril 33, local 1901, Maipú · de 10:00 a 18:00 · WhatsApp +56 9 4848 2156. Pagos con Webpay Plus de Transbank.</p>
+  </div>
+</footer>
+
+<a class="wa-flot" data-wa="Hola, vengo desde el catálogo de su página." href="https://wa.me/56948482156" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+</a>
+
+<dialog class="vista" id="vista">
+  <button class="vista-x" id="vistaX" aria-label="Cerrar">×</button>
+  <img id="vistaImg" src="assets/img/cat/festina-dorado.webp" alt="">
+  <div class="vista-txt">
+    <p class="marca-p" id="vistaMarca"></p><h3 id="vistaNombre"></h3><p id="vistaDesc"></p><p class="precio" id="vistaPrecio"></p>
+    <div class="vista-acc" id="vistaAcc"></div>
+  </div>
+</dialog>
+
+<script type="module" src="assets/catalogo.js"></script>
+</body>
+</html>

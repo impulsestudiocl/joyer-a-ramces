@@ -33,8 +33,8 @@ p{margin:0 0 1em}
 
 /* botones */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 1.6em;border-radius:999px;font:600 .95rem/1 var(--sans);text-decoration:none;cursor:pointer;border:0;transition:transform .25s,box-shadow .25s,background .25s,color .25s}
-.btn-oro{background:var(--grad);color:#1d160b;box-shadow:0 10px 30px -12px rgba(217,181,111,.7)}
-.btn-oro:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(217,181,111,.85)}
+.btn-oro{background:var(--grad);color:#1d160b;box-shadow:0 10px 24px -14px rgba(0,0,0,.55)}
+.btn-oro:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(0,0,0,.6)}
 .btn-borde{border:1px solid rgba(217,181,111,.55);color:var(--oro-claro);background:transparent}
 .btn-borde:hover{background:rgba(217,181,111,.12)}
 .claro .btn-borde{color:var(--tinta);border-color:rgba(27,24,20,.35)}
